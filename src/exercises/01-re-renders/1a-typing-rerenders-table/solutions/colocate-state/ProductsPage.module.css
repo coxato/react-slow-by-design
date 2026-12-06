@@ -19,6 +19,14 @@
   color: var(--color-text-muted);
 }
 
+.formTitle {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
 .form {
   display: grid;
   grid-template-columns: minmax(200px, 2fr) minmax(100px, 1fr) auto;

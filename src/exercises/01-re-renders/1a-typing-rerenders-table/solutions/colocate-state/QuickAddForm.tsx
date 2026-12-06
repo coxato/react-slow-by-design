@@ -30,6 +30,7 @@ export function QuickAddForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} aria-label="Quick add product">
+      <h3 className={styles.formTitle}>Quick add</h3>
       <Input label="Product name" value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Studio Desk Lamp" />
       <Input label="Price" value={price} onChange={(event) => setPrice(event.target.value)} inputMode="decimal" placeholder="0.00" />
       <Button type="submit" variant="primary" disabled={addProduct.isPending}>

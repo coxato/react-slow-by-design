@@ -14,6 +14,7 @@ interface QuickAddFormProps {
 export function QuickAddForm({ name, price, onNameChange, onPriceChange, onSubmit, isSaving }: QuickAddFormProps) {
   return (
     <form className={styles.form} onSubmit={onSubmit} aria-label="Quick add product">
+      <h3 className={styles.formTitle}>Quick add</h3>
       <Input label="Product name" value={name} onChange={(event) => onNameChange(event.target.value)} placeholder="e.g. Studio Desk Lamp" />
       <Input
         label="Price"

@@ -7,7 +7,7 @@ You work on the admin panel of an online shop. The products page shows the whole
 
 ## Symptom
 
-Typing in the "Product name" field feels sticky. Letters appear late, and fast typing sometimes drops into a burst.
+Typing in the "Product name" field of the Quick add form feels sticky. (The field only adds a new product; it does not filter the table.) Letters appear late, and fast typing sometimes drops into a burst.
 
 Try it: open DevTools → Performance, set CPU to 4× slowdown, and type a product name. Watch the "Render commits" panel in the HUD while you type.
 
