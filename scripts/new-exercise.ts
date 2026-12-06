@@ -9,8 +9,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { EXERCISES_DIR, listExercises, ROOT } from './lib/exercises';
-import { bold, cyan, green, red } from './lib/output';
+import { EXERCISES_DIR, listExercises, ROOT } from './lib/exercises.ts';
+import { bold, cyan, green, red } from './lib/output.ts';
 
 const TEMPLATE_DIR = path.join(ROOT, 'scripts/templates/exercise');
 const DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const;

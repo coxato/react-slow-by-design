@@ -1,6 +1,6 @@
 import { startVitest, type TestCase, type TestModule } from 'vitest/node';
 import path from 'node:path';
-import { ROOT } from './exercises';
+import { ROOT } from './exercises.ts';
 
 export interface CaseResult {
   name: string;

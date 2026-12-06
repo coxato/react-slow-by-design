@@ -8,9 +8,9 @@
  */
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { listExercises } from './lib/exercises';
-import { bold, dim, green, red } from './lib/output';
-import { runTests, type FileResult } from './lib/run-tests';
+import { listExercises } from './lib/exercises.ts';
+import { bold, dim, green, red } from './lib/output.ts';
+import { runTests, type FileResult } from './lib/run-tests.ts';
 
 const exercises = listExercises();
 const problemFiles = exercises.map((exercise) => path.join(exercise.dir, 'checks.test.tsx'));

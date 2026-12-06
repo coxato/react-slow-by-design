@@ -3,9 +3,9 @@
  * pnpm check --all  → your progress: ✓/✗ for every exercise
  */
 import path from 'node:path';
-import { findExercise, listExercises, unknownExerciseMessage } from './lib/exercises';
-import { bold, cyan, dim, green, pad, red, yellow } from './lib/output';
-import { runTests, type FileResult } from './lib/run-tests';
+import { findExercise, listExercises, unknownExerciseMessage } from './lib/exercises.ts';
+import { bold, cyan, dim, green, pad, red, yellow } from './lib/output.ts';
+import { runTests, type FileResult } from './lib/run-tests.ts';
 
 function checksFile(dir: string) {
   return path.join(dir, 'checks.test.tsx');

@@ -6,8 +6,8 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
-import { findExercise, ROOT, unknownExerciseMessage } from './lib/exercises';
-import { bold, cyan, dim, green, red, yellow } from './lib/output';
+import { findExercise, ROOT, unknownExerciseMessage } from './lib/exercises.ts';
+import { bold, cyan, dim, green, red, yellow } from './lib/output.ts';
 
 const REFS = ['upstream/main', 'origin/main', 'main'];
 

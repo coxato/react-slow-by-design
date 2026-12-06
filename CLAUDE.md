@@ -46,6 +46,8 @@ Problem realistic and noticeably slow with 4× throttling (HUD numbers in README
 - jsdom has no layout: `mockLayout()` for virtualized lists (verified with TanStack Virtual), `simulateScroll()`, `observeMax()` / `observeCount()`.
 - Latency is seeded. Use `latencySeed` in a check when a race must really happen (see 2a), and document why.
 - Vitest sets `process.exitCode = 1` when tests fail; scripts that expect failures exit explicitly.
+- Scripts run with plain `node` (native TypeScript type stripping), not tsx: tsx rewrites `import.meta` in `@vitejs/plugin-react`'s compiler preset and breaks compiled files in `pnpm check`. Use `.ts` extensions in script imports and erasable syntax only.
+- `"use memo"` works at **function level** in annotation mode. A module-level `"use memo"` does nothing in annotation mode (verified with the dev server).
 - `useVirtualizer` triggers the `react-hooks/incompatible-library` **warning**. It is expected and educational; it is not an error.
 
 ## Conventions

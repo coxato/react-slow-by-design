@@ -1,10 +1,11 @@
-allowBuilds:
-  esbuild: true
+# pnpm 12 settings. Keep installs free of interactive prompts (CI, Codespaces, StackBlitz).
+# Versions newer than pnpm's minimum release age, pinned on purpose.
 minimumReleaseAgeExclude:
   - '@tanstack/query-core@5.108.6'
   - '@tanstack/query-devtools@5.108.6'
   - '@tanstack/react-query-devtools@5.108.6'
   - '@tanstack/react-query@5.108.6'
+# Dependencies may not install agent skills into this repo.
 permissions:
   '@reduxjs/toolkit':
     skills: false
