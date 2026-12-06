@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the app, the HUD, a script or an exercise does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please check that the bug is not the slowness an exercise is about. 🙂
+  - type: input
+    id: exercise
+    attributes:
+      label: Exercise
+      description: The exercise id (e.g. 2a), or "none" for the app, HUD or scripts.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open /exercises/2a
+        2. Type …
+        3. …
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you run it?
+      options:
+        - Locally
+        - GitHub Codespaces
+        - StackBlitz
+        - GitHub Pages demo
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Browser, OS and Node version
+      placeholder: Chrome 140, macOS 26, Node 24.11
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or console errors
+      description: Paste the output of `pnpm check <id>` or the browser console, if any.
+      render: shell

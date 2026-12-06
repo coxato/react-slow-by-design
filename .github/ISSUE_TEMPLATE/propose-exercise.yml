@@ -1,0 +1,57 @@
+name: Propose an exercise
+description: An idea for a new exercise. Agree on the scenario and the goal before building it.
+labels: [exercise-proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Great exercises are realistic, slow for a real reason, and have a goal you can **count** (renders, requests, DOM nodes, calls), not time.
+        See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) for the rules.
+  - type: input
+    id: title
+    attributes:
+      label: Title (the symptom, not the fix)
+      placeholder: The autocomplete that lags behind the keyboard
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      placeholder: 2 · Input responsiveness (or a new module)
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      description: The realistic screen and what makes it slow (2–4 sentences).
+    validations:
+      required: true
+  - type: textarea
+    id: goals
+    attributes:
+      label: Measurable goals
+      description: What will the checks count? Give rough numbers for the problem and the goal.
+      placeholder: |
+        - `SuggestionItem` commits while typing 10 characters: 5,000 today, goal 0
+        - Requests while typing: 12 today, goal ≤ 2
+    validations:
+      required: true
+  - type: textarea
+    id: solutions
+    attributes:
+      label: Possible solutions and trade-offs
+      description: Two or more approaches, and when you would choose each.
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I'd like to build this exercise myself.

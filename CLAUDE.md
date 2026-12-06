@@ -1,0 +1,53 @@
+# CLAUDE.md
+
+React Slow by Design: hands-on React performance exercises. Each exercise is a realistic screen that is slow on purpose; learners fix `problem/`, `pnpm check <id>` verifies, the HUD switch compares with `solutions/`. Full spec: `SPEC.md`. Contributor guide: `CONTRIBUTING.md`.
+
+## Environment
+
+- Node 24 (`.nvmrc`). Some dependencies need Node ≥ 22.22 (React Router 8, jsdom 31). With nvm: `source ~/.nvm/nvm.sh && nvm use 24` before pnpm commands.
+- pnpm 12 via Corepack (`packageManager`). pnpm 12 asks for approval of build scripts and dependency "skills": decisions live in `pnpm-workspace.yaml` (`allowBuilds`, `permissions`). Keep installs prompt-free.
+- Exact versions everywhere (`.npmrc` → `save-exact`). TypeScript stays on 6.0.x until typescript-eslint supports 7.
+
+## Commands
+
+`pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm test` (infra + smoke) · `pnpm check <id>` / `--all` · `pnpm reset <id>` · `pnpm verify:problems` (every problem fails, every solution passes) · `pnpm new:exercise`.
+
+Run one suite directly: `pnpm vitest run --project checks|solutions|infra <path>`.
+
+## Rules (SPEC §2)
+
+1. Exercises are independent: own screen, data, checks, providers. Share only `src/shared/`.
+2. Goals are numbers. Checks count (commits, requests, DOM nodes, calls); never assert milliseconds.
+3. Checks go through a small contract (`useRenderTracker`, `trackWork`, `data-testid`s/roles, default export). Any valid fix must pass. If a valid solution can't pass, change the scenario, not the check.
+4. Problem code looks real: no hint comments, no `TODO: optimize`. Artificial CPU cost only via `simulateWork(ms)`.
+5. ≥ 2 solutions where sensible, each with `NOTES.md` (what changed, why it passes, trade-offs, when to choose, numbers).
+6. React Compiler in annotation mode (`"use memo"`); `REACT_COMPILER=all` → compiler's `infer` mode.
+7. Solutions live on `main` in `solutions/<approach>/`, full copies; never import across `problem/` ↔ `solutions/`.
+8. No spoilers in visible text: README hints/spoilers are collapsed `<details>`; titles, summaries, tags, "What you'll learn" never name the fix.
+9. No StrictMode around exercises. No `eslint-disable` in `problem/` or `solutions/` (inline config is ignored there). If a planted problem trips a lint rule, redesign the problem.
+
+## Solutions and the switch (SPEC §5)
+
+- The HUD lists Problem + every `solutions/*/meta.ts`. Switching remounts the exercise with a fresh DB and counters and the same API settings; the version is in `?v=solution:<approach>`.
+- `pnpm reset <id>` restores `problem/` from `upstream/main`, `origin/main` or `main`.
+
+## Exercise anatomy (SPEC §6)
+
+`README.md` (exact template, enforced by `src/app/smoke.test.tsx`), `meta.ts` (`defineExercise`), optional `handlers.ts`, `problem/index.tsx` (default export, own providers), `checks.ts` (`defineChecks(load)`), `checks.test.tsx`, `solutions/<approach>/{index.tsx, meta.ts, NOTES.md, solution.test.tsx}`.
+
+## Definition of done (SPEC §12.2)
+
+Problem realistic and noticeably slow with 4× throttling (HUD numbers in README) · lint + typecheck clean, no disables · `pnpm check <id>` fails with measured-vs-goal messages · every solution passes, has NOTES, appears in the switch · README follows §6.5 exactly · direct URL works for problem and each solution · `pnpm verify:problems` passes.
+
+## Testing gotchas (learned the hard way)
+
+- Testing Library only advances *Jest* fake timers; `src/shared/test/setup.ts` installs a `jest` shim. Without it, `user-event` and `waitFor` hang under `vi.useFakeTimers()`.
+- With fake timers, Node's fetch → MSW pipeline needs real event-loop turns. Use `advanceTime(ms)` (10 ms steps + real yields) and `typeSlowly()`; user-event's `delay` option alone lets no answers land between keys.
+- jsdom has no layout: `mockLayout()` for virtualized lists (verified with TanStack Virtual), `simulateScroll()`, `observeMax()` / `observeCount()`.
+- Latency is seeded. Use `latencySeed` in a check when a race must really happen (see 2a), and document why.
+- Vitest sets `process.exitCode = 1` when tests fail; scripts that expect failures exit explicitly.
+- `useVirtualizer` triggers the `react-hooks/incompatible-library` **warning**. It is expected and educational; it is not an error.
+
+## Conventions
+
+Conventional Commits (`feat(ex-2a): …`, `chore(infra): …`), small commits, one PR per exercise. English with short sentences everywhere.
