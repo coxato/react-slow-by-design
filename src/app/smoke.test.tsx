@@ -1,0 +1,142 @@
+/**
+ * Smoke tests for every exercise (run by `pnpm test` and CI):
+ * every problem and solution renders, metas are valid, READMEs follow the
+ * template, and code never crosses the problem/solutions line.
+ */
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import { validateExerciseMeta } from '@shared/exercise';
+import { mockLayout } from '@shared/test';
+import { exercises } from './catalog';
+
+const readmes = import.meta.glob<string>('/src/exercises/*/*/README.md', { query: '?raw', import: 'default', eager: true });
+const notes = import.meta.glob<string>('/src/exercises/*/*/solutions/*/NOTES.md', { query: '?raw', import: 'default', eager: true });
+const checkTests = import.meta.glob('/src/exercises/*/*/checks.test.tsx');
+const solutionTests = import.meta.glob('/src/exercises/*/*/solutions/*/solution.test.tsx');
+const sources = import.meta.glob<string>('/src/exercises/*/*/{problem,solutions}/**/*.{ts,tsx}', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const moduleReadmes = import.meta.glob<string>('/src/exercises/*/README.md', { query: '?raw', import: 'default', eager: true });
+
+const README_SECTIONS = [
+  'Scenario',
+  'Symptom',
+  'Your goal',
+  'How to measure',
+  "Contract (don't change these)",
+  "What you'll learn",
+  'Helpful to know',
+  'Hints',
+  'Spoilers',
+  'Solutions',
+];
+const HINTS = ['Hint 1 · Where to look', 'Hint 2 · The cause', 'Hint 3 · The direction'];
+const SPOILERS = ['🧰 Tools & approaches', '⚖️ When NOT to use them', '📚 Further reading'];
+
+function section(markdown: string, heading: string, next: string): string {
+  const start = markdown.indexOf(`\n## ${heading}\n`);
+  const end = markdown.indexOf(`\n## ${next}\n`, start + 1);
+  return markdown.slice(start, end === -1 ? undefined : end);
+}
+
+function summaries(markdown: string): string[] {
+  return [...markdown.matchAll(/<summary>(.*?)<\/summary>/g)].map((match) => match[1]);
+}
+
+it('finds at least one exercise', () => {
+  expect(exercises.length).toBeGreaterThan(0);
+});
+
+describe.each(exercises.map((exercise) => [exercise.meta.id, exercise] as const))('%s', (_id, exercise) => {
+  it('has a valid meta.ts', () => {
+    expect(validateExerciseMeta(exercise.meta, exercise.folderName, exercise.moduleFolderName)).toEqual([]);
+  });
+
+  it('has checks and at least one solution with meta, NOTES.md and solution.test.tsx', () => {
+    expect(checkTests[`${exercise.dir}/checks.test.tsx`]).toBeDefined();
+    expect(exercise.solutions.length).toBeGreaterThan(0);
+    for (const solution of exercise.solutions) {
+      const dir = `${exercise.dir}/solutions/${solution.approach}`;
+      expect(solution.meta.title.trim(), `${dir}/meta.ts title`).not.toBe('');
+      expect(solution.meta.summary.trim(), `${dir}/meta.ts summary`).not.toBe('');
+      expect(notes[`${dir}/NOTES.md`]?.trim(), `${dir}/NOTES.md`).toBeTruthy();
+      expect(solutionTests[`${dir}/solution.test.tsx`], `${dir}/solution.test.tsx`).toBeDefined();
+    }
+  });
+
+  it('has a README that follows the template (SPEC §6.5)', () => {
+    const readme = readmes[`${exercise.dir}/README.md`];
+    expect(readme, 'README.md').toBeDefined();
+    const lines = readme.split('\n');
+    expect(lines[0]).toBe(`# ${exercise.meta.id} · ${exercise.meta.title}`);
+    expect(lines[1]).toMatch(/^> ⏱ \d+ min · [🟢🟡🔴] (Beginner|Intermediate|Advanced) · /u);
+    const headings = lines.filter((line) => line.startsWith('## ')).map((line) => line.slice(3));
+    expect(headings).toEqual(README_SECTIONS);
+
+    const hints = section(readme, 'Hints', 'Spoilers');
+    expect(summaries(hints)).toEqual(HINTS);
+    const spoilers = section(readme, 'Spoilers', 'Solutions');
+    expect(spoilers).toContain('> Try first! These sections name the tools and techniques.');
+    expect(summaries(spoilers)).toEqual(SPOILERS);
+    // Everything in the spoiler and hint sections, apart from the intro, is collapsed.
+    const outside = spoilers
+      .replace(/<details>[\s\S]*?<\/details>/g, '')
+      .replace('## Spoilers', '')
+      .replace('> Try first! These sections name the tools and techniques.', '')
+      .trim();
+    expect(outside).toBe('');
+    expect(section(readme, 'Solutions', '\0')).toContain(
+      'Use the Problem/Solution switch in the HUD, or open `solutions/` (each has a NOTES.md).',
+    );
+  });
+
+  it('keeps problem and solutions apart, with no lint disables and no StrictMode', () => {
+    for (const [path, code] of Object.entries(sources)) {
+      if (!path.startsWith(`${exercise.dir}/`)) continue;
+      if (path.includes('/solutions/')) expect(code, path).not.toMatch(/from ['"][^'"]*\/problem/);
+      if (path.includes('/problem/')) expect(code, path).not.toMatch(/from ['"][^'"]*solutions\//);
+      expect(code, path).not.toMatch(/eslint-disable/);
+      expect(code, path).not.toMatch(/StrictMode/);
+    }
+  });
+
+  const versions = [
+    { name: 'problem', load: exercise.loadProblem },
+    ...exercise.solutions.map((solution) => ({ name: `solution ${solution.approach}`, load: solution.load })),
+  ];
+  it.each(versions.map((version) => [version.name, version] as const))('%s renders', async (_name, version) => {
+    mockLayout({ viewport: { width: 1000, height: 600 }, itemSize: { height: 40 } });
+    const { default: Component } = await version.load();
+    const { container } = render(
+      <MemoryRouter>
+        <Component />
+      </MemoryRouter>,
+    );
+    expect(container.innerHTML).not.toBe('');
+    // Let the first data load finish, so nothing runs after the test ends.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  });
+});
+
+it('every module folder has a README with a "# Module N · Title" heading', () => {
+  const folders = new Set(exercises.map((exercise) => exercise.moduleFolderName));
+  for (const folder of folders) {
+    const readme = moduleReadmes[`/src/exercises/${folder}/README.md`];
+    expect(readme, `${folder}/README.md`).toBeDefined();
+    expect(readme.split('\n')[0]).toMatch(/^# Module \d+ · .+/);
+  }
+});
+
+it('renders the home page with every exercise', () => {
+  return import('./HomePage').then(({ HomePage }) => {
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>,
+    );
+    for (const exercise of exercises) expect(screen.getByText(exercise.meta.title)).toBeInTheDocument();
+  });
+});
