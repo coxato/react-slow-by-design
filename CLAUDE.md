@@ -53,3 +53,13 @@ Problem realistic and noticeably slow with 4× throttling (HUD numbers in README
 ## Conventions
 
 Conventional Commits (`feat(ex-2a): …`, `chore(infra): …`), small commits, one PR per exercise. English with short sentences everywhere.
+
+## Decisions made in Phase 1 (deviations from SPEC)
+
+- Repo/package name `react-slow-by-design` (owner `coxato`).
+- Clean URLs: `BrowserRouter` with base path; Pages serves `404.html` (copy of `index.html`) for deep links.
+- 3a: `pagination` solution replaced by `hand-written-windowing` (pagination can't pass a solution-agnostic scroll check; discussed in NOTES).
+- `REACT_COMPILER=all` maps to the compiler's `infer` mode (`all` compiles every top-level function and is not recommended).
+- MSW 3.x (latest) instead of 2.x; TypeScript 6.0 (typescript-eslint limit); pnpm 12; scripts run with `node`, not tsx.
+- `engines.node` is `>=22.22.2` (React Router 8 / jsdom 31 minimum), not `>=22`.
+- Code of conduct reports go through GitHub (no email yet).
