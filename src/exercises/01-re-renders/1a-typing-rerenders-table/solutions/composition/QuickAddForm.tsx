@@ -14,18 +14,28 @@ interface QuickAddFormProps {
 export function QuickAddForm({ name, price, onNameChange, onPriceChange, onSubmit, isSaving }: QuickAddFormProps) {
   return (
     <form className={styles.form} onSubmit={onSubmit} aria-label="Quick add product">
-      <h3 className={styles.formTitle}>Quick add</h3>
-      <Input label="Product name" value={name} onChange={(event) => onNameChange(event.target.value)} placeholder="e.g. Studio Desk Lamp" />
-      <Input
-        label="Price"
-        value={price}
-        onChange={(event) => onPriceChange(event.target.value)}
-        inputMode="decimal"
-        placeholder="0.00"
-      />
-      <Button type="submit" variant="primary" disabled={isSaving}>
-        {isSaving ? 'Adding…' : 'Add product'}
-      </Button>
+      <div className={styles.formHeader}>
+        <span className={styles.formIcon} aria-hidden="true">
+          +
+        </span>
+        <div>
+          <h3 className={styles.formTitle}>Add a new product</h3>
+          <p className={styles.formHint}>It is saved to the catalog and shows up at the top of the table.</p>
+        </div>
+      </div>
+      <div className={styles.formFields}>
+        <Input label="Product name" value={name} onChange={(event) => onNameChange(event.target.value)} placeholder="e.g. Studio Desk Lamp" />
+        <Input
+          label="Price"
+          value={price}
+          onChange={(event) => onPriceChange(event.target.value)}
+          inputMode="decimal"
+          placeholder="0.00"
+        />
+        <Button type="submit" variant="primary" disabled={isSaving}>
+          {isSaving ? 'Adding…' : 'Add product'}
+        </Button>
+      </div>
     </form>
   );
 }
