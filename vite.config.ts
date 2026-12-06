@@ -2,6 +2,8 @@
 import { defineConfig } from 'vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import babel from '@rolldown/plugin-babel';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 /**
  * React Compiler
@@ -15,6 +17,10 @@ const compileEverything = process.env.REACT_COMPILER === 'all';
 /** GitHub Pages serves the app from /<repo>/. Set BASE_PATH when building for it. */
 const base = process.env.BASE_PATH ?? '/';
 
+/** github.com URL from package.json → repository.url (used for links in the app). */
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { repository: { url: string } };
+const repositoryUrl = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
+
 const sharedTest = {
   environment: 'jsdom',
   setupFiles: ['./src/shared/test/setup.ts'],
@@ -23,6 +29,20 @@ const sharedTest = {
 
 export default defineConfig({
   base,
+  build: {
+    // The fake backend ships seeded data generators (faker's English locale is
+    // most of the bundle). Bundle size is out of scope for this lab.
+    chunkSizeWarningLimit: 2000,
+  },
+  define: {
+    __REPOSITORY_URL__: JSON.stringify(repositoryUrl),
+  },
+  resolve: {
+    alias: {
+      '@shared': fileURLToPath(new URL('./src/shared', import.meta.url)),
+      '@app': fileURLToPath(new URL('./src/app', import.meta.url)),
+    },
+  },
   plugins: [
     react(),
     babel({

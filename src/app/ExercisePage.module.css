@@ -1,0 +1,109 @@
+.layout {
+  min-height: 100vh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.back {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: var(--text-lg);
+  min-width: 0;
+}
+
+.id {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  margin-right: var(--space-1);
+}
+
+.badges {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panelToggle {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panelToggle:hover {
+  background: var(--color-surface-2);
+}
+
+.body,
+.bodyWithPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bodyWithPanel {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+}
+
+@media (max-width: 960px) {
+  .bodyWithPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.exercise {
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+
+.crash {
+  padding: var(--space-5);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-3);
+  background: var(--color-danger-soft);
+}
+
+.crash pre {
+  white-space: pre-wrap;
+}
