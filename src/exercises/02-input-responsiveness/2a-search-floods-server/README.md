@@ -46,7 +46,7 @@ The checks rely on these. Everything else is yours to change.
 
 ## Helpful to know
 
-- [4a · Every component fetches its own copy](../../04-server-state/) introduces TanStack Query basics. You don't need it first. (Module 4 is coming soon.)
+- 4a · Every component fetches its own copy (module 4, coming soon) introduces TanStack Query basics. You don't need it first.
 
 ## Hints
 
