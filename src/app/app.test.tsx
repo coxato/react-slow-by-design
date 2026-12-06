@@ -34,6 +34,15 @@ describe('app shell', () => {
     expect(await screen.findByRole('complementary', { name: 'Instructions' })).toBeInTheDocument();
   });
 
+  it('renders README tables and keeps hints collapsed', async () => {
+    await renderAt(`/exercises/${exercise.meta.id}`);
+    const panel = await screen.findByRole('complementary', { name: 'Instructions' });
+    // "Your goal" is a GFM table: it must render as a table, not as pipe text.
+    await waitFor(() => expect(panel.querySelector('table')).not.toBeNull());
+    expect(panel.textContent).not.toContain('| --- |');
+    for (const details of panel.querySelectorAll('details')) expect(details.open).toBe(false);
+  });
+
   it('falls back to the problem for an unknown version', async () => {
     await renderAt(`/exercises/${exercise.meta.id}?v=solution:does-not-exist`);
     await waitFor(() => expect(hudBridge.getState().exercise?.currentVersion).toBe('problem'));

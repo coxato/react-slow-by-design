@@ -1,6 +1,7 @@
 import { useEffect, useState, type AnchorHTMLAttributes } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
+import remarkGfm from 'remark-gfm';
 import { Link } from 'react-router';
 import { REPOSITORY_URL } from './repo';
 import type { ExerciseEntry } from './catalog';
@@ -56,7 +57,7 @@ export function ReadmePanel({ exercise }: { exercise: ExerciseEntry }) {
         <p className={styles.loading}>Loading instructions…</p>
       ) : (
         <div className={styles.markdown}>
-          <Markdown rehypePlugins={[rehypeRaw]} components={createComponents(exercise)}>
+          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={createComponents(exercise)}>
             {markdown}
           </Markdown>
         </div>
