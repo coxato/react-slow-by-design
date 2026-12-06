@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@tanstack/query-core@5.108.6'
+  - '@tanstack/query-devtools@5.108.6'
+  - '@tanstack/react-query-devtools@5.108.6'
+  - '@tanstack/react-query@5.108.6'
+permissions:
+  '@reduxjs/toolkit':
+    skills: false
