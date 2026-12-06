@@ -29,4 +29,4 @@ When several parts of a component need the same state (so you can't push it down
 | `ProductRow` commits, typing 10 characters | 20,000 | 0 |
 | `ProductTable` commits, typing 10 characters | 10 | 0 |
 
-Render counts are exact (from `pnpm check 1a`). Measure keystroke timing on your machine with the HUD's "Slowest interaction" and 4× CPU throttling.
+Render counts are exact (from `pnpm check 1a`). Measure keystroke timing on your machine with the HUD's "Slowest interaction".

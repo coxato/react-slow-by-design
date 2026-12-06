@@ -3,13 +3,13 @@
 
 ## Scenario
 
-You work on the admin panel of an online shop. The products page shows the whole catalog: 2,000 products in one table, with prices, stock badges and a small sales chart per row. Last sprint, the team added a "Quick add" form above the table, so people can add a product without leaving the page.
+You work on the admin panel of an online shop. The products page shows the whole catalog: 2,000 products in one table, with prices, stock badges and a small sales chart per row. Last sprint, the team added an "Add a new product" form above the table, so people can add a product without leaving the page.
 
 ## Symptom
 
-Typing in the "Product name" field of the Quick add form feels sticky. (The field only adds a new product; it does not filter the table.) Letters appear late, and fast typing sometimes drops into a burst.
+Typing in the "Product name" field of the "Add a new product" form feels sticky. (The field only creates a new product; it does not filter the table.) Letters appear late, and fast typing sometimes drops into a burst.
 
-Try it: open DevTools → Performance, set CPU to 4× slowdown, and type a product name. Watch the "Render commits" panel in the HUD while you type.
+Try it: type a product name and watch the "Render commits" panel in the HUD while you type.
 
 ## Your goal
 
@@ -24,7 +24,7 @@ Run `pnpm check 1a` to see your numbers.
 ## How to measure
 
 1. In the HUD, click **Reset**, then type 10 characters in "Product name". Read `ProductRow` and `ProductTable` under **Render commits**.
-2. Watch **Slowest interaction** in the HUD. With 4× CPU throttling, each keystroke is easy to feel.
+2. Watch **Slowest interaction** in the HUD. A fast laptop can hide the lag: in DevTools → Performance, set CPU to **4× slowdown** to feel each keystroke the way many phones would.
 3. In React DevTools → Profiler, turn on "Highlight updates when components render" (settings ⚙️). Type and watch what flashes.
 4. Record a Profiler session while you type a few letters. Click one commit and look at which components rendered, and why ("Why did this render?" needs to be on in the Profiler settings).
 

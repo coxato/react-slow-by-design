@@ -84,8 +84,6 @@ A floating panel on top of every exercise. It runs in its own React root, so it 
 
 Press **Alt+P** to show or hide it. Drag it by its title.
 
-> 💡 Enable **4× CPU throttling** in DevTools → Performance. Your laptop is much faster than most of your users' phones.
-
 ## Commands
 
 | Command | What it does |

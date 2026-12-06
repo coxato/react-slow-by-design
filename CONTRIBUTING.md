@@ -104,6 +104,8 @@ Keep it small. Everything else is free to change.
 Use the Problem/Solution switch in the HUD, or open `solutions/` (each has a NOTES.md).
 ```
 
+Mention CPU throttling once, in **How to measure** (the HUD already shows a tip). Don't repeat it in the Symptom or the solution notes.
+
 Leave a blank line after each `<summary>…</summary>` line and before `</details>`, so the Markdown inside renders (on GitHub and in the app).
 
 ### Visibility rules

@@ -7,7 +7,7 @@ The operations team checks orders all day. Their orders page loads the last 12 m
 
 ## Symptom
 
-Open the exercise with 4× CPU throttling. The table takes a long time to show up after the spinner. Click a column header to sort: the page freezes before the arrow changes. Scrolling is fine once the table is there. The cost is in creating and updating the rows.
+The table takes a long time to show up after the spinner. Click a column header to sort: the page freezes before the arrow changes. Scrolling is fine once the table is there. The cost is in creating and updating the rows.
 
 ## Your goal
 

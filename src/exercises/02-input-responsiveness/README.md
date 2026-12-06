@@ -17,4 +17,4 @@ More exercises in this module are coming soon.
 - Network answers can arrive in any order. Only the answer to the latest question should reach the screen.
 - Cancel work nobody is waiting for anymore (`AbortController`).
 - React can keep input fast while a slow render catches up (`useDeferredValue`, `useTransition`).
-- Measure input delay with INP and with CPU throttling, not on your fast laptop alone.
+- Measure input delay with INP, not by feel on a fast laptop alone.
