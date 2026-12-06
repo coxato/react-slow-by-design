@@ -9,6 +9,12 @@ import { setSimulatedWorkScale } from '../perf/simulateWork';
 import { restoreLayoutMocks } from './layout';
 import { server } from './server';
 
+// Testing Library only knows how to advance *Jest* fake timers. Without this
+// shim, user-event and waitFor hang when a test uses Vitest's fake timers.
+Object.assign(globalThis, {
+  jest: { advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms) },
+});
+
 beforeAll(() => {
   server.listen({ onUnhandledFrame: 'error' });
 });

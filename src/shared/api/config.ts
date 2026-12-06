@@ -38,16 +38,16 @@ export const apiConfig = {
   failNext(count = 1) {
     pendingFailures += count;
   },
-  /** Back to the given settings, with the random sequence restarted (same seed). */
-  reset(next: ApiSettings = DEFAULT_API_SETTINGS) {
+  /** Back to the given settings, with the random sequence restarted. */
+  reset(next: ApiSettings = DEFAULT_API_SETTINGS, seed = SEED) {
     settings = { ...next };
-    random = createRandom(SEED);
+    random = createRandom(seed);
     pendingFailures = 0;
     notify();
   },
   /** Restarts only the random sequence, keeping settings (used when an exercise remounts). */
-  reseed() {
-    random = createRandom(SEED);
+  reseed(seed = SEED) {
+    random = createRandom(seed);
     pendingFailures = 0;
   },
   subscribe(listener: () => void): () => void {

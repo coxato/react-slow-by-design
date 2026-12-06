@@ -1,5 +1,7 @@
 import { render, type RenderResult } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
+
+type UserEventOptions = NonNullable<Parameters<typeof userEvent.setup>[0]>;
 import type { ComponentType } from 'react';
 import { MemoryRouter } from 'react-router';
 import { vi } from 'vitest';
@@ -14,6 +16,13 @@ export interface RenderExerciseOptions {
   path?: string;
   /** API settings for this test (usually the exercise's `meta.api`). */
   api?: Partial<ApiSettings>;
+  /**
+   * Seed of the random latency sequence. Checks may pick one so that a race
+   * really happens (everything is deterministic, so this is calibration).
+   */
+  latencySeed?: number;
+  /** user-event options, e.g. `{ delay: 40 }` for 40 ms between keystrokes. */
+  userOptions?: Omit<UserEventOptions, 'advanceTimers'>;
 }
 
 export interface RenderExerciseResult extends RenderResult {
@@ -32,8 +41,12 @@ export interface RenderExerciseResult extends RenderResult {
  */
 export async function renderExercise(load: ExerciseLoader, options: RenderExerciseOptions = {}): Promise<RenderExerciseResult> {
   if (options.api) apiConfig.set(options.api);
+  if (options.latencySeed !== undefined) apiConfig.reseed(options.latencySeed);
   const { default: Exercise } = await load();
-  const user = vi.isFakeTimers() ? userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) }) : userEvent.setup();
+  const user = userEvent.setup({
+    ...options.userOptions,
+    ...(vi.isFakeTimers() ? { advanceTimers: vi.advanceTimersByTime.bind(vi) } : {}),
+  });
   const result = render(
     <MemoryRouter initialEntries={[options.path ?? '/']}>
       <Exercise />

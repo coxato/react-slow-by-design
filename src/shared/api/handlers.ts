@@ -2,6 +2,7 @@ import type { HttpHandler } from 'msw/http';
 import { CURRENT_USER_ID, getFeedPage, type Note, type Product, type User } from '../data';
 import { db } from './db';
 import { apiRoute, json, noContent, notFound } from './route';
+import { searchCatalog } from './search';
 
 function int(value: string | null, fallback: number): number {
   const parsed = Number.parseInt(value ?? '', 10);
@@ -50,19 +51,9 @@ export const sharedHandlers: HttpHandler[] = [
   }),
 
   // Search -----------------------------------------------------------------
-  apiRoute('get', '/search', ({ url }) => {
-    const query = (url.searchParams.get('q') ?? '').trim().toLowerCase();
-    const limit = int(url.searchParams.get('limit'), 20);
-    const words = query.split(/\s+/).filter(Boolean);
-    const items =
-      words.length === 0
-        ? []
-        : db.products.filter((product) => {
-            const haystack = `${product.name} ${product.category}`.toLowerCase();
-            return words.every((word) => haystack.includes(word));
-          });
-    return json({ query, total: items.length, items: items.slice(0, limit) });
-  }),
+  apiRoute('get', '/search', ({ url }) =>
+    json(searchCatalog(db.products, url.searchParams.get('q') ?? '', int(url.searchParams.get('limit'), 20))),
+  ),
 
   // Orders -----------------------------------------------------------------
   apiRoute('get', '/orders', () => json({ items: db.orders, total: db.orders.length })),

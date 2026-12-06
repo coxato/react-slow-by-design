@@ -26,12 +26,41 @@ function setScroll(target: Element | Window, value: number) {
   }
 }
 
-/** Advances time: fake timers if they are on, otherwise real waiting. */
+// Node's setImmediate (tests run in Node), captured before any test turns fake timers on.
+const realSetImmediate = (globalThis as unknown as { setImmediate: (callback: () => void) => unknown }).setImmediate;
+
+/** Lets the real event loop turn (I/O such as Node's fetch pipeline needs it). */
+async function realYield(turns = 3): Promise<void> {
+  for (let turn = 0; turn < turns; turn++) await new Promise<void>((resolve) => realSetImmediate(() => resolve()));
+}
+
+const STEP_MS = 10;
+
+/**
+ * Advances time: fake timers if they are on, otherwise real waiting.
+ *
+ * With fake timers, time moves in 10 ms steps, and the real event loop gets a
+ * few turns between steps. So a request sent at t=0 with 300 ms latency gets
+ * its answer at t≈300 ms, like in a browser, even when the request is only
+ * created by a timer that fires during this call.
+ */
 export async function advanceTime(ms: number): Promise<void> {
-  await act(async () => {
-    if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(ms);
-    else await new Promise((resolve) => setTimeout(resolve, ms));
-  });
+  if (!vi.isFakeTimers()) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, ms));
+    });
+    return;
+  }
+  let remaining = ms;
+  while (remaining > 0) {
+    const step = Math.min(STEP_MS, remaining);
+    await act(async () => {
+      await realYield();
+      await vi.advanceTimersByTimeAsync(step);
+      await realYield();
+    });
+    remaining -= step;
+  }
 }
 
 /**
