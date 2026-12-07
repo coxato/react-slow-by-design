@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { hudBridge } from '@shared/hud/bridge';
 import { Hud } from '@shared/hud/Hud';
+import { renderHighlighter } from '@shared/hud/highlight/highlighter';
 import { App } from './App';
 import { exercises } from './catalog';
 
@@ -69,14 +70,50 @@ describe('app shell', () => {
       (version) => selected.push(version),
     );
     render(<Hud />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Approach A' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Solution 1: Approach A' }));
     expect(screen.getByText('Show a solution? You can keep trying first.')).toBeInTheDocument();
     expect(selected).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Show solution' }));
     expect(selected).toEqual(['solution:a']);
     // Remembered: no question the second time.
-    fireEvent.click(screen.getByRole('radio', { name: 'Approach A' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Solution 1: Approach A' }));
     expect(selected).toEqual(['solution:a', 'solution:a']);
+    expect(screen.getByRole('radio', { name: 'Your code (problem)' })).toHaveAttribute('aria-checked', 'true');
     hudBridge.setExercise(null, null);
+  });
+
+  it('HUD: says clearly when a solution is running, with a way back', () => {
+    const selected: string[] = [];
+    hudBridge.setExercise(
+      {
+        id: 'test-2',
+        title: 'Test',
+        versions: [
+          { version: 'problem', label: 'Problem' },
+          { version: 'solution:a', label: 'Approach A' },
+          { version: 'solution:b', label: 'Approach B' },
+        ],
+        currentVersion: 'solution:b',
+        defaultApi: { latencyMs: 0, errorRate: 0 },
+      },
+      (version) => selected.push(version),
+    );
+    render(<Hud />);
+    expect(screen.getByRole('radio', { name: 'Solution 2: Approach B' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Showing solution 2, not your code.');
+    fireEvent.click(screen.getByRole('button', { name: 'Back to your code' }));
+    expect(selected).toEqual(['problem']);
+    hudBridge.setExercise(null, null);
+  });
+
+  it('HUD: Highlight renders is off by default and toggles the highlighter', () => {
+    render(<Hud />);
+    const toggle = screen.getByRole('switch', { name: 'Highlight renders' });
+    expect(toggle).not.toBeChecked();
+    expect(renderHighlighter.isEnabled()).toBe(false);
+    fireEvent.click(toggle);
+    expect(renderHighlighter.isEnabled()).toBe(true);
+    fireEvent.click(toggle);
+    expect(renderHighlighter.isEnabled()).toBe(false);
   });
 });

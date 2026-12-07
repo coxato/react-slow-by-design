@@ -4,6 +4,7 @@ import { requestLog, type RequestLogEntry } from '../api/requestLog';
 import { perfRegistry, type PerfSnapshot } from '../perf/registry';
 import { readStorage, writeStorage } from '../storage';
 import { hudBridge, type HudExercise } from './bridge';
+import { renderHighlighter } from './highlight/highlighter';
 import { readVitals, resetVitals, startVitals, type VitalsSnapshot } from './vitals';
 import styles from './Hud.module.css';
 
@@ -153,7 +154,7 @@ export function Hud() {
       </header>
 
       <div className={styles.body}>
-        {bridge.exercise ? <VersionSwitch exercise={bridge.exercise} /> : null}
+        {bridge.exercise ? <VersionSwitch key={bridge.exercise.id} exercise={bridge.exercise} /> : null}
         <RendersSection perf={readings.perf} />
         <RequestsSection count={readings.requestCount} last={readings.lastRequests} />
         <VitalsSection vitals={readings.vitals} />
@@ -165,11 +166,15 @@ export function Hud() {
 }
 
 function VersionSwitch({ exercise }: { exercise: HudExercise }) {
-  const [pending, setPending] = useState<string | null>(null);
   const consentKey = `solution-consent:${exercise.id}`;
+  const [pending, setPending] = useState<string | null>(null);
+  const [consented, setConsented] = useState(() => readStorage(consentKey, false));
+  const [problem, ...solutions] = exercise.versions;
+  const current = exercise.currentVersion;
+  const runningSolution = solutions.findIndex((item) => item.version === current);
 
   const choose = (version: string) => {
-    if (version !== 'problem' && !readStorage(consentKey, false)) {
+    if (version !== problem.version && !consented) {
       setPending(version);
       return;
     }
@@ -178,28 +183,57 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
 
   const confirm = () => {
     writeStorage(consentKey, true);
+    setConsented(true);
     if (pending) hudBridge.selectVersion(pending);
     setPending(null);
   };
 
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Version · {exercise.id}</h2>
-      <div className={styles.segmented} role="radiogroup" aria-label="Problem or solution">
-        {exercise.versions.map((item) => (
-          <button
-            key={item.version}
-            type="button"
-            role="radio"
-            aria-checked={exercise.currentVersion === item.version}
-            className={exercise.currentVersion === item.version ? styles.segmentActive : styles.segment}
-            onClick={() => choose(item.version)}
-            title={item.label}
-          >
-            {item.label}
-          </button>
-        ))}
+      <h2 className={styles.sectionTitle}>Running · {exercise.id}</h2>
+      <div className={styles.versions} role="radiogroup" aria-label="Which code is running">
+        <button
+          type="button"
+          role="radio"
+          aria-checked={current === problem.version}
+          aria-label="Your code (problem)"
+          className={current === problem.version ? styles.versionMineActive : styles.versionMine}
+          onClick={() => choose(problem.version)}
+        >
+          <span className={styles.radioDot} aria-hidden="true" />
+          <span className={styles.versionText}>
+            <span className={styles.versionLabel}>Your code</span>
+            <span className={styles.versionDetail}>problem/ · the folder you edit</span>
+          </span>
+        </button>
+
+        {solutions.length > 0 ? (
+          <div className={styles.solutionsGroup}>
+            <p className={styles.solutionsHeading}>
+              Reference solutions <span className={styles.spoilerTag}>{consented ? 'spoilers' : '🔒 spoilers'}</span>
+            </p>
+            {solutions.map((item, index) => (
+              <button
+                key={item.version}
+                type="button"
+                role="radio"
+                aria-checked={current === item.version}
+                aria-label={`Solution ${index + 1}: ${item.label}`}
+                className={current === item.version ? styles.versionSolutionActive : styles.versionSolution}
+                onClick={() => choose(item.version)}
+                title={item.label}
+              >
+                <span className={styles.radioDot} aria-hidden="true" />
+                <span className={styles.versionText}>
+                  <span className={styles.versionDetail}>Solution {index + 1}</span>
+                  <span className={styles.versionLabel}>{item.label}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
+
       {pending ? (
         <div className={styles.confirm} role="alertdialog" aria-label="Show a solution?">
           <p>Show a solution? You can keep trying first.</p>
@@ -213,7 +247,43 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
           </div>
         </div>
       ) : null}
+
+      {runningSolution >= 0 ? (
+        <div className={styles.solutionBanner} role="status">
+          <span>
+            Showing <strong>solution {runningSolution + 1}</strong>, not your code.
+          </span>
+          <button type="button" className={styles.textButton} onClick={() => choose(problem.version)}>
+            Back to your code
+          </button>
+        </div>
+      ) : null}
     </section>
+  );
+}
+
+function HighlightSwitch() {
+  const enabled = useSyncExternalStore(renderHighlighter.subscribe, renderHighlighter.isEnabled, renderHighlighter.isEnabled);
+  return (
+    <>
+      <label className={styles.switchRow}>
+        <span>Highlight renders</span>
+        <input
+          type="checkbox"
+          role="switch"
+          className={styles.switch}
+          checked={enabled}
+          onChange={(event) => renderHighlighter.setEnabled(event.target.checked)}
+        />
+      </label>
+      {enabled ? (
+        <p className={styles.note}>
+          Every component that renders gets an outline: <span className={styles.once}>once</span>,{' '}
+          <span className={styles.few}>2–4×</span>, <span className={styles.many}>5×+</span> in a row. Drawing them takes time
+          too, so turn this off when you read timings.
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -223,6 +293,7 @@ function RendersSection({ perf }: { perf: PerfSnapshot }) {
   return (
     <section className={styles.section}>
       <h2 className={styles.sectionTitle}>Render commits</h2>
+      <HighlightSwitch />
       {commits.length === 0 ? <p className={styles.empty}>No tracked renders yet.</p> : null}
       <ul className={styles.list}>
         {commits.map(([name, count]) => (

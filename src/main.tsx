@@ -1,3 +1,5 @@
+// First import on purpose: React must find the render-highlight hook when it starts.
+import '@shared/hud/highlight/install';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { startMockApi } from '@shared/api/browser';
