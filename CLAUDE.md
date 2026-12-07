@@ -49,6 +49,7 @@ Problem realistic and noticeably slow with 4× throttling (HUD numbers in README
 - Scripts run with plain `node` (native TypeScript type stripping), not tsx: tsx rewrites `import.meta` in `@vitejs/plugin-react`'s compiler preset and breaks compiled files in `npm run check`. Use `.ts` extensions in script imports and erasable syntax only.
 - `"use memo"` works at **function level** in annotation mode. A module-level `"use memo"` does nothing in annotation mode (verified with the dev server).
 - "Highlight renders" (HUD) uses React's DevTools global hook, which React reads once at startup. `import '@shared/hud/highlight/install'` must stay the **first import** of `src/main.tsx`. Tests read fibers from the container instead (see `highlight.test.tsx`).
+- The fake API prefers MSW's service worker. Where it can't register (StackBlitz's embedded preview refuses it, and MSW 3 then crashes on `.message.includes`), `startMockApi` falls back to in-page interception (`msw/experimental` + `@mswjs/interceptors`) and the HUD says so. Covered by `*.startup.test.ts` (Vitest project `startup`, no shared setup).
 - `useVirtualizer` triggers the `react-hooks/incompatible-library` **warning**. It is expected and educational; it is not an error.
 
 ## Conventions

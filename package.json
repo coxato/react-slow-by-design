@@ -19,7 +19,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "test": "vitest run --project infra",
+    "test": "vitest run --project infra --project startup",
     "check": "node --disable-warning=ExperimentalWarning scripts/check.ts",
     "reset": "node --disable-warning=ExperimentalWarning scripts/reset.ts",
     "new:exercise": "node --disable-warning=ExperimentalWarning scripts/new-exercise.ts",
@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "10.6.0",
+    "@mswjs/interceptors": "0.45.15",
     "@reduxjs/toolkit": "2.16.0",
     "@tanstack/react-pacer": "0.24.1",
     "@tanstack/react-query": "5.108.6",

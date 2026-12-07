@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from 'react';
 import { apiConfig, describeLatency, type Latency } from '../api/config';
+import { getMockApiMode } from '../api/mode';
 import { requestLog, type RequestLogEntry } from '../api/requestLog';
 import { perfRegistry, type PerfSnapshot } from '../perf/registry';
 import { readStorage, writeStorage } from '../storage';
@@ -410,6 +411,12 @@ function ApiSection({ exercise }: { exercise: HudExercise | null }) {
   return (
     <section className={styles.section}>
       <h2 className={styles.sectionTitle}>Fake API</h2>
+      {getMockApiMode() === 'in-page' ? (
+        <p className={styles.note}>
+          Running inside the page (no service worker here), so DevTools → Network won't list these requests. The Requests
+          panel above still does. To see them in DevTools, open the app in its own browser tab.
+        </p>
+      ) : null}
       <label className={styles.control}>
         <span>Latency</span>
         <select

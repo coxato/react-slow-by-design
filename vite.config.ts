@@ -1,5 +1,5 @@
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
+import { configDefaults } from 'vitest/config';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import babel from '@rolldown/plugin-babel';
 import { readFileSync } from 'node:fs';
@@ -61,7 +61,17 @@ export default defineConfig({
           ...sharedTest,
           name: 'infra',
           include: ['src/shared/**/*.test.{ts,tsx}', 'src/app/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
+          exclude: [...configDefaults.exclude, '**/*.startup.test.ts'],
           testTimeout: 30_000,
+        },
+      },
+      {
+        // Startup code that must run like a fresh browser tab: no shared setup.
+        extends: true,
+        test: {
+          name: 'startup',
+          environment: 'jsdom',
+          include: ['src/**/*.startup.test.ts'],
         },
       },
       {
