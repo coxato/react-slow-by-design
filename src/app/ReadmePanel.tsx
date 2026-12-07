@@ -66,16 +66,24 @@ function TaskCard({ exercise }: { exercise: ExerciseEntry }) {
     <section className={styles.task} aria-label="Your task">
       <h2 className={styles.taskTitle}>Your task</h2>
       <ol className={styles.taskSteps}>
-        <li>Try the screen and measure the problem (steps below).</li>
         <li>
-          Fix it by editing only this folder in your editor:
+          <strong>Try it:</strong>{' '}
+          <Markdown allowedElements={['strong', 'em', 'code']} unwrapDisallowed>
+            {exercise.meta.tryIt}
+          </Markdown>{' '}
+          <span className={styles.taskMore}>More ways to measure are under “How to measure” below.</span>
+        </li>
+        <li>
+          <strong>Fix it</strong> by editing only this folder in your editor:
           <CopyableCode text={folder} />
         </li>
         <li>
-          Check your fix in a terminal:
+          <strong>Check your fix</strong> in a terminal:
           <CopyableCode text={`pnpm check ${exercise.meta.id}`} />
         </li>
-        <li>Stuck? The hints are at the end of these instructions. Reference solutions are in the HUD.</li>
+        <li>
+          <strong>Stuck?</strong> The hints are at the end of these instructions. Reference solutions are in the HUD.
+        </li>
       </ol>
     </section>
   );

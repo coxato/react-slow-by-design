@@ -47,6 +47,7 @@ src/exercises/<NN-module>/<id>-<slug>/
 ```
 
 - **Ids:** module number + letter (`2c`). The folder is `<id>-<slug>`.
+- **`tryIt` in `meta.ts`** is the first step learners read: one concrete action on the screen and the HUD panel to watch ("Type a product name… watch `ProductRow` under **Render commits**"). Never "try the screen", never the fix.
 - **Discovery is automatic** (`import.meta.glob`). Adding an exercise or a solution never requires editing a central list.
 - **Imports:** use `@shared/...` for shared code (`@shared/perf`, `@shared/api`, `@shared/ui`, `@shared/data`, `@shared/test`).
 - **Exercise API routes** in `handlers.ts` must use paths no other exercise uses (e.g. `/ex-5b/...`).

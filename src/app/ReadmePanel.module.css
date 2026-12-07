@@ -38,6 +38,10 @@
   padding-left: var(--space-5);
 }
 
+.taskMore {
+  color: var(--color-text-muted);
+}
+
 .copyable {
   display: flex;
   align-items: center;

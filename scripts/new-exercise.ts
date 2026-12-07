@@ -4,7 +4,7 @@
  * Creates a new exercise from scripts/templates/exercise. Asks a few
  * questions, or takes them as flags:
  *   pnpm new:exercise --id 2d --slug slow-autocomplete --title "The autocomplete that lags" \
- *     --summary "…" --difficulty intermediate --minutes 40 [--module-name input-responsiveness]
+ *     --summary "…" --try-it "…" --difficulty intermediate --minutes 40 [--module-name input-responsiveness]
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -75,6 +75,7 @@ try {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`"${slug}" is not kebab-case.`);
   const title = await ask('title', 'Title, the symptom, never the fix');
   const summary = await ask('summary', 'One-sentence summary of the symptom');
+  const tryIt = await ask('try-it', 'What to do on the screen to feel it, and which HUD panel to watch');
   const difficulty = (await ask('difficulty', `Difficulty (${DIFFICULTIES.join(' | ')})`, 'intermediate')) as (typeof DIFFICULTIES)[number];
   if (!DIFFICULTIES.includes(difficulty)) throw new Error(`"${difficulty}" is not a difficulty.`);
   const minutes = await ask('minutes', 'Minutes', '40');
@@ -90,6 +91,7 @@ try {
     SLUG: slug,
     TITLE: escape(title),
     SUMMARY: escape(summary),
+    TRY_IT: escape(tryIt),
     DIFFICULTY: difficulty,
     DIFFICULTY_ICON: DIFFICULTY_ICON[difficulty],
     DIFFICULTY_LABEL: DIFFICULTY_LABEL[difficulty],

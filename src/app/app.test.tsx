@@ -46,6 +46,8 @@ describe('app shell', () => {
     const task = screen.getByRole('region', { name: 'Your task' });
     expect(task).toHaveTextContent(`${exercise.dir.replace(/^\//, '')}/problem/`);
     expect(task).toHaveTextContent(`pnpm check ${exercise.meta.id}`);
+    // Step 1 is the exercise's own "try it" (rendered without the Markdown marks).
+    expect(task).toHaveTextContent(`Try it: ${exercise.meta.tryIt.replace(/\*\*|`/g, '')}`);
   });
 
   it('falls back to the problem for an unknown version', async () => {

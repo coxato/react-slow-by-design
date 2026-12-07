@@ -12,6 +12,12 @@ export interface ExerciseMeta {
   title: string;
   /** Visible. One or two sentences about the symptom. */
   summary: string;
+  /**
+   * Visible as step 1 of "Your task". One or two sentences: what to do on the
+   * screen and which HUD panel to watch. Symptom only, never the fix.
+   * `**bold**` and `code` work.
+   */
+  tryIt: string;
   difficulty: Difficulty;
   minutes: number;
   /** Visible on the home page. The area, never the fix. */
@@ -63,6 +69,7 @@ export function validateExerciseMeta(meta: ExerciseMeta, folderName: string, mod
   if (Number.parseInt(moduleFolderName, 10) !== meta.module) problems.push(`module folder "${moduleFolderName}" does not match module ${meta.module}`);
   if (!meta.title.trim()) problems.push('title is empty');
   if (!meta.summary.trim()) problems.push('summary is empty');
+  if (!meta.tryIt?.trim()) problems.push('tryIt is empty');
   if (!['beginner', 'intermediate', 'advanced'].includes(meta.difficulty)) problems.push(`difficulty "${meta.difficulty}" is not valid`);
   if (!(meta.minutes >= 10 && meta.minutes <= 120)) problems.push(`minutes ${meta.minutes} is out of range`);
   if (meta.tags.length === 0) problems.push('tags are empty');
