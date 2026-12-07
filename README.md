@@ -76,11 +76,12 @@ Exercises are independent. Start anywhere.
 A floating panel on top of every exercise. It runs in its own React root, so it never shows up in your measurements.
 
 - **Render commits** per tracked component, and **tracked calls** of expensive functions
+- **Highlight renders** (off by default): outlines every component as it renders, right on the page
 - **Requests** to the fake API: count + the last 20 (method, path, duration, status)
 - **FPS**, **long tasks** (Chromium), **slowest interaction**, and **INP**
 - **Fake API** controls: latency (0 / 150 / 600 / 1500 ms / random) and error rate
 - **Reset** counters
-- **Problem/Solution switch**: run a reference solution in place of the problem, with a fresh database and counters and the same API settings, so the numbers are directly comparable. The choice is in the URL (`?v=solution:<approach>`), so you can share a before/after link.
+- **Running**: switch between **Your code** (the `problem/` folder you edit) and the **reference solutions** (spoilers, so it asks once first). A solution runs with a fresh database and counters and the same API settings, so the numbers are directly comparable. The choice is in the URL (`?v=solution:<approach>`), so you can share a before/after link.
 
 Press **Alt+P** to show or hide it. Drag it by its title.
 

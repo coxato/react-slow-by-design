@@ -25,8 +25,8 @@ Run `pnpm check 1a` to see your numbers.
 
 1. In the HUD, click **Reset**, then type 10 characters in "Product name". Read `ProductRow` and `ProductTable` under **Render commits**.
 2. Watch **Slowest interaction** in the HUD. A fast laptop can hide the lag: in DevTools → Performance, set CPU to **4× slowdown** to feel each keystroke the way many phones would.
-3. In React DevTools → Profiler, turn on "Highlight updates when components render" (settings ⚙️). Type and watch what flashes.
-4. Record a Profiler session while you type a few letters. Click one commit and look at which components rendered, and why ("Why did this render?" needs to be on in the Profiler settings).
+3. Turn on **Highlight renders** in the HUD and type. Every component that renders gets an outline; the color shows how many times in a row.
+4. In React DevTools → Profiler, record a session while you type a few letters. Click one commit and look at which components rendered, and why ("Why did this render?" needs to be on in the Profiler settings).
 
 ## Contract (don't change these)
 
