@@ -1,4 +1,10 @@
 # pnpm 12 settings. Keep installs free of interactive prompts (CI, Codespaces, StackBlitz).
+
+# A single-package project. Older pnpm versions (e.g. the one StackBlitz runs)
+# refuse a workspace file without a packages list.
+packages:
+  - '.'
+
 # Versions newer than pnpm's minimum release age, pinned on purpose.
 minimumReleaseAgeExclude:
   - '@tanstack/query-core@5.108.6'
