@@ -64,3 +64,5 @@ Conventional Commits (`feat(ex-2a): …`, `chore(infra): …`), small commits, o
 - MSW 3.x (latest) instead of 2.x; TypeScript 6.0 (typescript-eslint limit); pnpm 12; scripts run with `node`, not tsx.
 - `engines.node` is `>=22.22.2` (React Router 8 / jsdom 31 minimum), not `>=22`.
 - Code of conduct reports go through GitHub (no email yet).
+- README "Solutions" line (SPEC §6.5) now points to the HUD's **Running** section instead of a "Problem/Solution switch". The smoke test enforces the new text.
+- The HUD hides solution titles until the learner agrees to see solutions (titles name the fix).

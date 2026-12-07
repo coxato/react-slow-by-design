@@ -56,7 +56,7 @@ async function checkOne(id: string): Promise<number> {
   console.log('');
   if (ok) {
     console.log(green(bold(`🎉 All ${total} goals reached. Nice work!`)));
-    console.log('Compare with the solutions using the switch in the HUD.\n');
+    console.log('Compare with the reference solutions: in the HUD, under Running.\n');
     return 0;
   }
   console.log(`${bold(`${passed} of ${total} goals reached.`)} Keep going! The README has hints (collapsed) when you need them.\n`);

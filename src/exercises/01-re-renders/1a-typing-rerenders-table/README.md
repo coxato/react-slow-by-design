@@ -111,4 +111,4 @@ Make the keystroke update something that sits *below* the page, or next to the t
 
 Please give it a real try first: the struggle is where the learning happens.
 
-Use the Problem/Solution switch in the HUD, or open `solutions/` (each has a NOTES.md).
+In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).

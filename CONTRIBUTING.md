@@ -101,7 +101,7 @@ Keep it small. Everything else is free to change.
 <details><summary>📚 Further reading</summary>…</details>
 
 ## Solutions
-Use the Problem/Solution switch in the HUD, or open `solutions/` (each has a NOTES.md).
+In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).
 ```
 
 Mention CPU throttling once, in **How to measure** (the HUD already shows a tip). Don't repeat it in the Symptom or the solution notes.

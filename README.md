@@ -38,7 +38,7 @@ Open the URL Vite prints, pick an exercise, and start.
 2. **Measure** it with the **Perf HUD** (the floating panel) and browser DevTools.
 3. **Fix** it by editing the exercise's `problem/` folder. Nothing else.
 4. **Verify** it with `pnpm check <id>`. It turns green when you reach the goal.
-5. **Compare** your result with the reference solutions using the HUD's **Problem/Solution switch**.
+5. **Compare** your result with the reference solutions: in the HUD, under **Running**, switch from **Your code** to a solution.
 
 Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000 (goal: 0)`.
 
@@ -106,7 +106,7 @@ Press **Alt+P** to show or hide it. Drag it by its title.
 - `pnpm reset 2a` brings back the original slow version (from `upstream/main`, `origin/main` or `main`).
 - Compare with the solutions using the HUD switch, or read `solutions/<approach>/NOTES.md`.
 
-🙏 **Please try before you peek.** The solutions are right next to the problem (so the switch works everywhere), and the README hints are collapsed. The struggle is where the learning happens. Use the hints one at a time.
+🙏 **Please try before you peek.** The solutions are right next to the problem (so the HUD can run them anywhere, even online), and the README hints are collapsed. The struggle is where the learning happens. Use the hints one at a time.
 
 ### Online editors
 
