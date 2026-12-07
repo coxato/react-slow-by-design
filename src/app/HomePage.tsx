@@ -18,7 +18,7 @@ export function HomePage() {
         <h1 className={styles.title}>Every screen here is slow on purpose.</h1>
         <p className={styles.lead}>
           Feel the problem in the browser, measure it with the Perf HUD, fix it in the exercise's <code>problem/</code> folder,
-          verify it with <code>pnpm check &lt;id&gt;</code>, then compare with the reference solutions.
+          verify it with <code>pnpm check &lt;id&gt;</code>, then compare with the reference solutions in the HUD.
         </p>
         <p className={styles.meta}>
           <span>

@@ -102,7 +102,11 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
             {DIFFICULTY_ICON[meta.difficulty]} {DIFFICULTY_LABEL[meta.difficulty]}
           </Badge>
           <Badge>⏱ {meta.minutes} min</Badge>
-          {version !== PROBLEM_VERSION ? <Badge tone="warning">Solution: {solution?.meta.title}</Badge> : null}
+          {version !== PROBLEM_VERSION && solution ? (
+            <Badge tone="warning">
+              Showing solution {exercise.solutions.indexOf(solution) + 1}: {solution.meta.title}
+            </Badge>
+          ) : null}
         </span>
         <span className={styles.actions}>
           <label className={styles.done}>

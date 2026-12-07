@@ -218,15 +218,20 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
                 type="button"
                 role="radio"
                 aria-checked={current === item.version}
-                aria-label={`Solution ${index + 1}: ${item.label}`}
+                // The title names the fix, so it stays hidden until the learner chooses to see solutions.
+                aria-label={consented ? `Solution ${index + 1}: ${item.label}` : `Solution ${index + 1} (hidden)`}
                 className={current === item.version ? styles.versionSolutionActive : styles.versionSolution}
                 onClick={() => choose(item.version)}
-                title={item.label}
+                title={consented ? item.label : undefined}
               >
                 <span className={styles.radioDot} aria-hidden="true" />
                 <span className={styles.versionText}>
                   <span className={styles.versionDetail}>Solution {index + 1}</span>
-                  <span className={styles.versionLabel}>{item.label}</span>
+                  {consented ? (
+                    <span className={styles.versionLabel}>{item.label}</span>
+                  ) : (
+                    <span className={styles.versionHidden}>Name hidden until you choose to see solutions</span>
+                  )}
                 </span>
               </button>
             ))}

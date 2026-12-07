@@ -245,6 +245,11 @@
   white-space: nowrap;
 }
 
+.versionHidden {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
 .versionDetail {
   font-size: var(--text-xs);
   color: var(--color-text-muted);

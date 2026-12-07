@@ -89,7 +89,7 @@ describe.each(exercises.map((exercise) => [exercise.meta.id, exercise] as const)
       .trim();
     expect(outside).toBe('');
     expect(section(readme, 'Solutions', '\0')).toContain(
-      'Use the Problem/Solution switch in the HUD, or open `solutions/` (each has a NOTES.md).',
+      'In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).',
     );
   });
 

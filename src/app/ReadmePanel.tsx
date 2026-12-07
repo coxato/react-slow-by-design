@@ -38,6 +38,49 @@ function createComponents(exercise: ExerciseEntry): Components {
   };
 }
 
+function CopyableCode({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // No clipboard access (e.g. plain http): the text is still selectable.
+    }
+  };
+  return (
+    <span className={styles.copyable}>
+      <code>{text}</code>
+      <button type="button" className={styles.copyButton} onClick={copy} aria-label={`Copy ${text}`}>
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+    </span>
+  );
+}
+
+/** What to do, in four steps, before the long instructions. */
+function TaskCard({ exercise }: { exercise: ExerciseEntry }) {
+  const folder = `${exercise.dir.replace(/^\//, '')}/problem/`;
+  return (
+    <section className={styles.task} aria-label="Your task">
+      <h2 className={styles.taskTitle}>Your task</h2>
+      <ol className={styles.taskSteps}>
+        <li>Try the screen and measure the problem (steps below).</li>
+        <li>
+          Fix it by editing only this folder in your editor:
+          <CopyableCode text={folder} />
+        </li>
+        <li>
+          Check your fix in a terminal:
+          <CopyableCode text={`pnpm check ${exercise.meta.id}`} />
+        </li>
+        <li>Stuck? The hints are at the end of these instructions. Reference solutions are in the HUD.</li>
+      </ol>
+    </section>
+  );
+}
+
 export function ReadmePanel({ exercise }: { exercise: ExerciseEntry }) {
   const [markdown, setMarkdown] = useState<string | null>(null);
 
@@ -53,6 +96,7 @@ export function ReadmePanel({ exercise }: { exercise: ExerciseEntry }) {
 
   return (
     <aside className={styles.panel} aria-label="Instructions">
+      <TaskCard exercise={exercise} />
       {markdown === null ? (
         <p className={styles.loading}>Loading instructions…</p>
       ) : (

@@ -26,7 +26,7 @@ describe('app shell', () => {
 
   it('opens an exercise directly by URL, with a solution selected', async () => {
     await renderAt(`/exercises/${exercise.meta.id}?v=${solution.version}`);
-    expect(await screen.findByText(`Solution: ${solution.meta.title}`)).toBeInTheDocument();
+    expect(await screen.findByText(`Showing solution 1: ${solution.meta.title}`)).toBeInTheDocument();
     await waitFor(() => expect(hudBridge.getState().exercise?.currentVersion).toBe(solution.version));
     expect(hudBridge.getState().exercise?.versions.map((item) => item.version)).toEqual([
       'problem',
@@ -42,6 +42,10 @@ describe('app shell', () => {
     await waitFor(() => expect(panel.querySelector('table')).not.toBeNull());
     expect(panel.textContent).not.toContain('| --- |');
     for (const details of panel.querySelectorAll('details')) expect(details.open).toBe(false);
+    // The task card says where to edit and how to check.
+    const task = screen.getByRole('region', { name: 'Your task' });
+    expect(task).toHaveTextContent(`${exercise.dir.replace(/^\//, '')}/problem/`);
+    expect(task).toHaveTextContent(`pnpm check ${exercise.meta.id}`);
   });
 
   it('falls back to the problem for an unknown version', async () => {
@@ -70,11 +74,14 @@ describe('app shell', () => {
       (version) => selected.push(version),
     );
     render(<Hud />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Solution 1: Approach A' }));
+    // Solution names are spoilers: hidden until the learner agrees.
+    expect(screen.queryByText('Approach A')).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'Solution 1 (hidden)' }));
     expect(screen.getByText('Show a solution? You can keep trying first.')).toBeInTheDocument();
     expect(selected).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Show solution' }));
     expect(selected).toEqual(['solution:a']);
+    expect(screen.getByText('Approach A')).toBeInTheDocument();
     // Remembered: no question the second time.
     fireEvent.click(screen.getByRole('radio', { name: 'Solution 1: Approach A' }));
     expect(selected).toEqual(['solution:a', 'solution:a']);
@@ -98,6 +105,7 @@ describe('app shell', () => {
       },
       (version) => selected.push(version),
     );
+    localStorage.setItem('rsbd:solution-consent:test-2', 'true');
     render(<Hud />);
     expect(screen.getByRole('radio', { name: 'Solution 2: Approach B' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('status')).toHaveTextContent('Showing solution 2, not your code.');
