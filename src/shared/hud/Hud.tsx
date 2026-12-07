@@ -76,6 +76,12 @@ export function Hud() {
     resetVitals();
   }, [bridge.runId]);
 
+  const hasExercise = bridge.exercise !== null;
+  useEffect(() => {
+    // Outlines belong to an exercise: leaving it turns them off.
+    if (!hasExercise) renderHighlighter.setEnabled(false);
+  }, [hasExercise]);
+
   useEffect(() => {
     if (!open) return;
     const timer = window.setInterval(() => setReadings(read()), POLL_MS);
@@ -124,6 +130,9 @@ export function Hud() {
     resetVitals();
     setReadings(read());
   };
+
+  // Nothing to measure outside an exercise (home page, not found).
+  if (!bridge.exercise) return null;
 
   if (!open) {
     return (

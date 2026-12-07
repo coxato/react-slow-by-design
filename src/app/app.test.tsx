@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { hudBridge } from '@shared/hud/bridge';
@@ -116,8 +116,18 @@ describe('app shell', () => {
     hudBridge.setExercise(null, null);
   });
 
+  it('HUD: hidden outside an exercise (home page, not found)', () => {
+    hudBridge.setExercise(null, null);
+    const { container } = render(<Hud />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('HUD: Highlight renders is off by default and toggles the highlighter', () => {
-    render(<Hud />);
+    hudBridge.setExercise(
+      { id: 'test-3', title: 'Test', versions: [{ version: 'problem', label: 'Problem' }], currentVersion: 'problem', defaultApi: { latencyMs: 0, errorRate: 0 } },
+      () => {},
+    );
+    const view = render(<Hud />);
     const toggle = screen.getByRole('switch', { name: 'Highlight renders' });
     expect(toggle).not.toBeChecked();
     expect(renderHighlighter.isEnabled()).toBe(false);
@@ -125,5 +135,11 @@ describe('app shell', () => {
     expect(renderHighlighter.isEnabled()).toBe(true);
     fireEvent.click(toggle);
     expect(renderHighlighter.isEnabled()).toBe(false);
+
+    // Leaving the exercise hides the HUD and turns highlighting off.
+    fireEvent.click(toggle);
+    act(() => hudBridge.setExercise(null, null));
+    expect(renderHighlighter.isEnabled()).toBe(false);
+    expect(view.container).toBeEmptyDOMElement();
   });
 });
