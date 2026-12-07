@@ -36,7 +36,13 @@ export function OrdersTable({ orders, sort, onSort }: OrdersTableProps) {
             >
               <button type="button" className={styles.sortButton} onClick={() => onSort(column.key)}>
                 {column.label}
-                <span aria-hidden="true">{sort.key === column.key ? (sort.direction === 'asc' ? ' ↑' : ' ↓') : ''}</span>
+                {sort.key === column.key ? (
+                  <span aria-hidden="true">{sort.direction === 'asc' ? ' ↑' : ' ↓'}</span>
+                ) : (
+                  <span aria-hidden="true" className={styles.sortHint}>
+                    {' ↕'}
+                  </span>
+                )}
               </button>
             </div>
           ))}

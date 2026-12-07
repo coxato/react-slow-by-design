@@ -26,7 +26,7 @@ export function OrdersPage() {
     <div className={styles.page}>
       <header>
         <h2 className={styles.title}>Orders</h2>
-        <p className={styles.subtitle}>{orders.length.toLocaleString('en-US')} orders in the last 12 months</p>
+        <p className={styles.subtitle}>{orders.length.toLocaleString('en-US')} orders in the last 12 months · click a column header to sort</p>
       </header>
       <OrdersTable orders={orders} sort={sort} onSort={(key: SortKey) => setSort(nextSort(sort, key))} />
     </div>

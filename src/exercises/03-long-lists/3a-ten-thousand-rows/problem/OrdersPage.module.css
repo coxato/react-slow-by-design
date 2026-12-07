@@ -72,6 +72,14 @@
   color: var(--color-text);
 }
 
+.sortHint {
+  opacity: 0.45;
+}
+
+.sortButton:hover .sortHint {
+  opacity: 1;
+}
+
 .right {
   text-align: right;
 }
