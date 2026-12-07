@@ -19,7 +19,7 @@ Try it: type a product name and watch the "Render commits" panel in the HUD whil
 | `ProductTable` commits while typing 10 characters | 0 | 10 |
 | Submitting the form adds a row with the right name and price | yes | yes |
 
-Run `pnpm check 1a` to see your numbers.
+Run `npm run check 1a` to see your numbers.
 
 ## How to measure
 

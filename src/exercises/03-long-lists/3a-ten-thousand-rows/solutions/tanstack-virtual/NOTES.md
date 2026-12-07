@@ -32,7 +32,7 @@ Most of the time, once a list really needs virtualization. Especially with varia
 | Most order rows in the DOM at once | 10,000 | ~35 |
 | `OrderRow` commits per sort | 10,000 | ~35 |
 
-Counts come from `pnpm check 3a` and the HUD (viewport 600 px, rows 40 px).
+Counts come from `npm run check 3a` and the HUD (viewport 600 px, rows 40 px).
 
 ## About react-window
 

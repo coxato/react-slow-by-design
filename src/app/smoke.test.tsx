@@ -1,5 +1,5 @@
 /**
- * Smoke tests for every exercise (run by `pnpm test` and CI):
+ * Smoke tests for every exercise (run by `npm test` and CI):
  * every problem and solution renders, metas are valid, READMEs follow the
  * template, and code never crosses the problem/solutions line.
  */

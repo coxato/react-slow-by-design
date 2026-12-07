@@ -1,11 +1,10 @@
 {
   "name": "React Slow by Design",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
-  "containerEnv": {
-    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
-  },
-  "postCreateCommand": "sudo corepack enable && pnpm install",
-  "forwardPorts": [5173],
+  "postCreateCommand": "npm install",
+  "forwardPorts": [
+    5173
+  ],
   "portsAttributes": {
     "5173": {
       "label": "React Slow by Design",
@@ -14,10 +13,15 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["dbaeumer.vscode-eslint", "vitest.explorer"]
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "vitest.explorer"
+      ]
     },
     "codespaces": {
-      "openFiles": ["README.md"]
+      "openFiles": [
+        "README.md"
+      ]
     }
   }
 }

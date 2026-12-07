@@ -1,7 +1,7 @@
 /**
  * Assertions that print "measured vs goal", e.g.
  * `ProductRow commits while typing: 20000 (goal: 0)`.
- * `pnpm check` shows these messages as they are.
+ * `npm run check` shows these messages as they are.
  */
 export class GoalError extends Error {
   constructor(message: string) {

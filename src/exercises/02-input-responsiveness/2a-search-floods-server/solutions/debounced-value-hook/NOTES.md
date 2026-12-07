@@ -33,4 +33,4 @@ When you need one simple debounced value and want no extra dependency. It is als
 | Results after typing stops | results for "wireless " | results for "wireless headphones" |
 | Times the list went empty while typing | 6 | 0 |
 
-Counts come from `pnpm check 2a` (latency 100–900 ms, seeded). In the browser, type at your own speed: with pauses longer than 300 ms you will see a few more requests, which is expected.
+Counts come from `npm run check 2a` (latency 100–900 ms, seeded). In the browser, type at your own speed: with pauses longer than 300 ms you will see a few more requests, which is expected.

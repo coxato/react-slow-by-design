@@ -29,4 +29,4 @@ First. Ask "who needs this state?" before anything else. Here only the form need
 | `ProductRow` commits, typing 10 characters | 20,000 | 0 |
 | `ProductTable` commits, typing 10 characters | 10 | 0 |
 
-Render counts are exact (they come from `pnpm check 1a`). Measure keystroke timing on your machine with the HUD's "Slowest interaction".
+Render counts are exact (they come from `npm run check 1a`). Measure keystroke timing on your machine with the HUD's "Slowest interaction".

@@ -45,7 +45,7 @@ describe('app shell', () => {
     // The task card says where to edit and how to check.
     const task = screen.getByRole('region', { name: 'Your task' });
     expect(task).toHaveTextContent(`${exercise.dir.replace(/^\//, '')}/problem/`);
-    expect(task).toHaveTextContent(`pnpm check ${exercise.meta.id}`);
+    expect(task).toHaveTextContent(`npm run check ${exercise.meta.id}`);
     // Step 1 is the exercise's own "try it" (rendered without the Markdown marks).
     expect(task).toHaveTextContent(`Try it: ${exercise.meta.tryIt.replace(/\*\*|`/g, '')}`);
   });

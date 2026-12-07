@@ -30,4 +30,4 @@ When you need more than a plain debounced value (flush on submit, leading edge, 
 | Results after typing stops | results for "wireless " | results for "wireless headphones" |
 | Times the list went empty while typing | 6 | 0 |
 
-Counts come from `pnpm check 2a` (latency 100–900 ms, seeded).
+Counts come from `npm run check 2a` (latency 100–900 ms, seeded).

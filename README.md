@@ -16,18 +16,17 @@ Made for React developers with about a year of experience or more.
 
 ## Quick start
 
-**Online, no install:** click **Open in StackBlitz** or **Open in GitHub Codespaces** above. The app starts with `pnpm dev`.
+**Online, no install:** click **Open in StackBlitz** or **Open in GitHub Codespaces** above. The app starts with `npm run dev`.
 
-**Locally** (Node 22.22+ or 24, pnpm via Corepack):
+**Locally** (Node 22.22+ or 24; npm comes with Node):
 
 ```bash
 # Fork the repo on GitHub first, then:
 git clone https://github.com/<you>/react-slow-by-design.git
 cd react-slow-by-design
 git switch -c my-work
-corepack enable
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 Open the URL Vite prints, pick an exercise, and start.
@@ -37,7 +36,7 @@ Open the URL Vite prints, pick an exercise, and start.
 1. **Feel** the symptom in the browser: typing lags, the page freezes, results flicker.
 2. **Measure** it with the **Perf HUD** (the floating panel) and browser DevTools.
 3. **Fix** it by editing the exercise's `problem/` folder. Nothing else.
-4. **Verify** it with `pnpm check <id>`. It turns green when you reach the goal.
+4. **Verify** it with `npm run check <id>`. It turns green when you reach the goal.
 5. **Compare** your result with the reference solutions: in the HUD, under **Running**, switch from **Your code** to a solution.
 
 Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000 (goal: 0)`.
@@ -89,21 +88,21 @@ Press **Alt+P** to show or hide it. Drag it by its title.
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | Start the app |
-| `pnpm check <id>` | Check your fix, e.g. `pnpm check 2a`: one line per goal, measured vs goal |
-| `pnpm check --all` | Your progress: ✓/✗ for every exercise |
-| `pnpm reset <id>` | Restore the original slow version of an exercise (asks first) |
-| `pnpm test` | Infra and smoke tests |
-| `pnpm verify:problems` | For maintainers: every problem fails, every solution passes |
-| `pnpm new:exercise` | For contributors: scaffold a new exercise |
-| `pnpm lint` / `pnpm typecheck` / `pnpm build` | The usual |
+| `npm run dev` | Start the app |
+| `npm run check <id>` | Check your fix, e.g. `npm run check 2a`: one line per goal, measured vs goal |
+| `npm run check all` | Your progress: ✓/✗ for every exercise |
+| `npm run reset <id>` | Restore the original slow version of an exercise (asks first) |
+| `npm test` | Infra and smoke tests |
+| `npm run verify:problems` | For maintainers: every problem fails, every solution passes |
+| `npm run new:exercise` | For contributors: scaffold a new exercise |
+| `npm run lint` / `npm run typecheck` / `npm run build` | The usual |
 
 ## How to work
 
 - Fork, clone, and work on a branch: `git switch -c my-work`.
 - **Edit only the exercise's `problem/` folder.** Each README has a short **Contract** section: a few names and test ids the checks rely on. Keep those; change everything else as you like.
-- Run `pnpm check 2a` as often as you like.
-- `pnpm reset 2a` brings back the original slow version (from `upstream/main`, `origin/main` or `main`).
+- Run `npm run check 2a` as often as you like.
+- `npm run reset 2a` brings back the original slow version (from `upstream/main`, `origin/main` or `main`).
 - Compare with the solutions using the HUD switch, or read `solutions/<approach>/NOTES.md`.
 
 🙏 **Please try before you peek.** The solutions are right next to the problem (so the HUD can run them anywhere, even online), and the README hints are collapsed. The struggle is where the learning happens. Use the hints one at a time.
@@ -112,8 +111,8 @@ Press **Alt+P** to show or hide it. Drag it by its title.
 
 <!-- TODO(phase 3): verify both editors end to end and update this section. -->
 
-- **GitHub Codespaces:** a full Linux machine with Node 24 and git, so `pnpm dev`, `pnpm check` and `pnpm reset` work as they do locally.
-- **StackBlitz:** `pnpm dev` and `pnpm check` run in the browser. `pnpm reset` needs git, which StackBlitz doesn't have: reopen the original project link, or use the editor's file history to undo changes.
+- **GitHub Codespaces:** a full Linux machine with Node 24 and git, so `npm run dev`, `npm run check` and `npm run reset` work as they do locally.
+- **StackBlitz:** `npm run dev` and `npm run check` run in the browser. `npm run reset` needs git, which StackBlitz doesn't have: reopen the original project link, or use the editor's file history to undo changes.
 
 ## React Compiler
 
@@ -122,8 +121,8 @@ The [React Compiler](https://react.dev/learn/react-compiler) is installed in **a
 To see what the compiler fixes on its own, start the app with it fully on:
 
 ```bash
-REACT_COMPILER=all pnpm dev
-REACT_COMPILER=all pnpm check 1a
+REACT_COMPILER=all npm run dev
+REACT_COMPILER=all npm run check 1a
 ```
 
 ## FAQ
@@ -145,7 +144,7 @@ Yes. The checks test behaviour and numbers, not code. Any valid approach passes.
 
 ## Contributing
 
-New exercises, fixes and ideas are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) first, then use `pnpm new:exercise`. Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
+New exercises, fixes and ideas are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) first, then use `npm run new:exercise`. Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 

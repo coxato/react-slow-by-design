@@ -23,4 +23,4 @@ TODO: when to pick this over the other solutions.
 | --- | --- | --- |
 | TODO | TODO | TODO |
 
-Counts come from `pnpm check {{ID}}`. Note machine and CPU throttling for any timing.
+Counts come from `npm run check {{ID}}`. Note machine and CPU throttling for any timing.

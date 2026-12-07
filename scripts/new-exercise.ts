@@ -1,9 +1,9 @@
 /**
- * pnpm new:exercise
+ * npm run new:exercise
  *
  * Creates a new exercise from scripts/templates/exercise. Asks a few
  * questions, or takes them as flags:
- *   pnpm new:exercise --id 2d --slug slow-autocomplete --title "The autocomplete that lags" \
+ *   npm run new:exercise -- --id 2d --slug slow-autocomplete --title "The autocomplete that lags" \
  *     --summary "…" --try-it "…" --difficulty intermediate --minutes 40 [--module-name input-responsiveness]
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -108,10 +108,10 @@ try {
 
 Next steps:
   1. Build a realistic slow screen in ${cyan(`${rel}/problem/`)}
-  2. Write the checks in ${cyan(`${rel}/checks.ts`)}, then ${cyan(`pnpm check ${id}`)} must fail
+  2. Write the checks in ${cyan(`${rel}/checks.ts`)}, then ${cyan(`npm run check ${id}`)} must fail
   3. Add solutions in ${cyan(`${rel}/solutions/<approach>/`)} (rename example-approach)
   4. Fill in the README (exact headings, 3 hints, spoilers collapsed)
-  5. ${cyan('pnpm verify:problems')} must pass. See CONTRIBUTING.md for the definition of done.
+  5. ${cyan('npm run verify:problems')} must pass. See CONTRIBUTING.md for the definition of done.
 `);
 } catch (error) {
   console.error(red(error instanceof Error ? error.message : String(error)));

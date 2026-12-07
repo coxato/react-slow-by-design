@@ -1,5 +1,6 @@
 /**
- * pnpm reset <id> [--yes]
+ * npm run reset <id>            (asks first)
+ * npm run reset <id> -- --yes   (no question)
  *
  * Restores <exercise>/problem/ to the original slow version from the first
  * ref that exists: upstream/main, origin/main, main.
@@ -30,7 +31,7 @@ const id = args.find((arg) => !arg.startsWith('-'));
 const yes = args.includes('--yes') || args.includes('-y');
 
 if (!id) {
-  console.log(`Usage: pnpm reset <id> [--yes]   e.g. ${cyan('pnpm reset 2a')}`);
+  console.log(`Usage: npm run reset <id>   e.g. ${cyan('npm run reset 2a')}`);
   process.exit(1);
 }
 
@@ -43,11 +44,11 @@ if (!exercise) {
 const problemPath = `${exercise.relDir}/problem`;
 
 if (!git(['--version']).ok) {
-  noGitHelp('git is not available here, so pnpm reset cannot restore files.');
+  noGitHelp('git is not available here, so npm run reset cannot restore files.');
   process.exit(1);
 }
 if (!git(['rev-parse', '--is-inside-work-tree']).ok) {
-  noGitHelp('This folder is not a git repository, so pnpm reset cannot restore files.');
+  noGitHelp('This folder is not a git repository, so npm run reset cannot restore files.');
   process.exit(1);
 }
 
@@ -77,7 +78,7 @@ console.log('');
 
 if (!yes) {
   if (!process.stdin.isTTY) {
-    console.log('Run again with --yes to confirm.');
+    console.log(`Run again with ${cyan(`npm run reset ${id} -- --yes`)} to confirm.`);
     process.exit(1);
   }
   const prompt = createInterface({ input: process.stdin, output: process.stdout });

@@ -7,12 +7,11 @@ Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md). Write in plain Englis
 ## Setup
 
 ```bash
-corepack enable
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
-Node 22.22+ (24 recommended, see `.nvmrc`). pnpm comes from `packageManager` in `package.json`.
+Node 22.22+ (24 recommended, see `.nvmrc`), with the npm that comes with it. Commit `package-lock.json` changes.
 
 ## Principles (non-negotiable)
 
@@ -37,7 +36,7 @@ src/exercises/<NN-module>/<id>-<slug>/
 ├── problem/               # the ONLY folder learners edit
 │   └── index.tsx          # default export: the exercise root (creates its own providers)
 ├── checks.ts              # export function defineChecks(load)
-├── checks.test.tsx        # defineChecks(() => import('./problem'))      → pnpm check <id>
+├── checks.test.tsx        # defineChecks(() => import('./problem'))      → npm run check <id>
 └── solutions/
     └── <approach>/
         ├── index.tsx      # a FULL copy of the fixed exercise (never import from ../../problem)
@@ -66,7 +65,7 @@ Keep it small. Everything else is free to change.
 ### Writing checks
 
 - Use `renderExercise(load, { api, latencySeed, userOptions })` from `@shared/test`. It returns `{ user, perf, api }`.
-- Report numbers with `expectGoal(label, measured).toBe / toBeAtMost / toBeAtLeast / toBeBetween(…)` and behaviour with `expectBehaviour(label, ok, measured, goal)`. They print `Label: measured (goal: …)`, which `pnpm check` shows as is. `pnpm verify:problems` fails if a problem fails with any other kind of error.
+- Report numbers with `expectGoal(label, measured).toBe / toBeAtMost / toBeAtLeast / toBeBetween(…)` and behaviour with `expectBehaviour(label, ok, measured, goal)`. They print `Label: measured (goal: …)`, which `npm run check` shows as is. `npm run verify:problems` fails if a problem fails with any other kind of error.
 - **Time:** with `vi.useFakeTimers()`, move time with `advanceTime(ms)` (it lets network answers land like in a browser) and type with `typeSlowly(user, element, text, { delayMs })`.
 - **Lists:** jsdom has no layout. Call `mockLayout({ viewport, itemSize })` before rendering, scroll with `simulateScroll(…)`, and count DOM nodes over time with `observeMax(selector)` / `observeCount(selector)`.
 - **Races:** latency is random but seeded. If a race must happen for the problem to fail, pick a `latencySeed` that produces it and explain it in a comment. That is calibration, not cheating: any valid solution still passes.
@@ -75,7 +74,7 @@ Keep it small. Everything else is free to change.
 
 ## README template (exact headings and order)
 
-`pnpm test` checks this structure.
+`npm test` checks this structure.
 
 ```md
 # 2a · The search box that floods the server
@@ -128,19 +127,19 @@ Exactly 3 hints, each giving away a bit more:
 ## Definition of done (per exercise)
 
 - [ ] The problem renders, looks realistic, and its slowness is noticeable in the browser with 4× CPU throttling (expected HUD numbers are in the README).
-- [ ] `pnpm lint` and `pnpm typecheck` pass with no disable comments in `problem/` or `solutions/` (inline ESLint config is ignored there anyway).
-- [ ] `pnpm check <id>` fails on the problem, with measured-vs-goal messages.
+- [ ] `npm run lint` and `npm run typecheck` pass with no disable comments in `problem/` or `solutions/` (inline ESLint config is ignored there anyway).
+- [ ] `npm run check <id>` fails on the problem, with measured-vs-goal messages.
 - [ ] Every solution passes, has a `NOTES.md`, and shows up in the HUD switch.
 - [ ] The README follows the template exactly: 3 hints (where to look → cause → direction), spoilers collapsed, no visible text names the fix, the contract is complete and minimal.
 - [ ] It works when opened directly by URL on a fresh load (problem and each solution, e.g. `/exercises/2a?v=solution:pacer`), and does not depend on other exercises.
-- [ ] `pnpm verify:problems` passes.
+- [ ] `npm run verify:problems` passes.
 
 ## Pull requests
 
 - **One PR per exercise**, containing the problem, checks, README and all solutions.
-- Start with `pnpm new:exercise`. It creates the folder from the template with every file in place.
+- Start with `npm run new:exercise`. It creates the folder from the template with every file in place.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat(ex-2a): add search flooding exercise`, `feat(ex-2a): add pacer solution`, `fix(hud): …`, `chore(infra): …`, `docs: …`.
-- Before you push: `pnpm lint && pnpm typecheck && pnpm test && pnpm verify:problems`.
+- Before you push: `npm run lint && npm run typecheck && npm test && npm run verify:problems`.
 
 ## Ideas for exercises
 

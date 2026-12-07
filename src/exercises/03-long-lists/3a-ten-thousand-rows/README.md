@@ -17,7 +17,7 @@ The table takes a long time to show up after the spinner. Click a column header 
 | Row 5,000 is in the DOM after scrolling to it | yes | yes |
 | After sorting by total, the first row has the smallest total and the last row (index 9,999) the largest | yes | yes |
 
-Run `pnpm check 3a` to see your numbers.
+Run `npm run check 3a` to see your numbers.
 
 ## How to measure
 

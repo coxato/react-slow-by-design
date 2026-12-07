@@ -1,5 +1,5 @@
 /**
- * pnpm verify:problems
+ * npm run verify:problems
  *
  * For every exercise:
  * - the problem FAILS its checks, with measured-vs-goal messages (GoalError), and

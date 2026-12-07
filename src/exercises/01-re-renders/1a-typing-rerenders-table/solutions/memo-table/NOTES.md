@@ -33,4 +33,4 @@ When you can't move the state (for example, a third-party component owns it, or 
 | `ProductRow` commits, typing 10 characters | 20,000 | 0 |
 | `ProductTable` commits, typing 10 characters | 10 | 0 |
 
-Render counts are exact (from `pnpm check 1a`).
+Render counts are exact (from `npm run check 1a`).

@@ -34,7 +34,7 @@ For a simple fixed-height list when you want no dependency, or to learn how virt
 | --- | --- | --- |
 | Most order rows in the DOM at once | 10,000 | ~35 |
 
-Counts come from `pnpm check 3a` (viewport 600 px, rows 40 px).
+Counts come from `npm run check 3a` (viewport 600 px, rows 40 px).
 
 ## What about `content-visibility: auto`?
 

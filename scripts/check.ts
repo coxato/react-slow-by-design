@@ -1,6 +1,6 @@
 /**
- * pnpm check <id>   → runs the exercise's checks against your code in problem/
- * pnpm check --all  → your progress: ✓/✗ for every exercise
+ * npm run check <id>   → runs the exercise's checks against your code in problem/
+ * npm run check all  → your progress: ✓/✗ for every exercise
  */
 import path from 'node:path';
 import { findExercise, listExercises, unknownExerciseMessage } from './lib/exercises.ts';
@@ -13,8 +13,8 @@ function checksFile(dir: string) {
 
 function printUsage() {
   console.log(`Usage:
-  pnpm check <id>     Check one exercise, e.g. ${cyan('pnpm check 2a')}
-  pnpm check --all    Show your progress on every exercise`);
+  npm run check <id>     Check one exercise, e.g. ${cyan('npm run check 2a')}
+  npm run check all    Show your progress on every exercise`);
 }
 
 function summarize(result: FileResult) {
@@ -45,7 +45,7 @@ async function checkOne(id: string): Promise<number> {
       console.log(`  ${red('✗')} ${testCase.name}`);
       for (const message of testCase.messages) console.log(`      ${yellow(message)}`);
       if (!testCase.goalErrorsOnly) {
-        console.log(dim(`      (Unexpected error. Full output: pnpm vitest run --project checks ${exercise.relDir})`));
+        console.log(dim(`      (Unexpected error. Full output: npx vitest run --project checks ${exercise.relDir})`));
       }
     } else {
       console.log(`  ${dim('–')} ${testCase.name} ${dim(`(${testCase.state})`)}`);
@@ -92,7 +92,8 @@ async function checkAll(): Promise<number> {
 
 const args = process.argv.slice(2);
 let exitCode: number;
-if (args.includes('--all')) {
+// `npm run check all`, or `npm run check -- --all` (npm keeps flags without `--` for itself).
+if (args.includes('all') || args.includes('--all')) {
   exitCode = await checkAll();
 } else if (args[0] && !args[0].startsWith('-')) {
   exitCode = await checkOne(args[0]);

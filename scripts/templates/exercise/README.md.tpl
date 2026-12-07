@@ -15,7 +15,7 @@ TODO: what the user feels, and what to try in the browser.
 | --- | --- | --- |
 | TODO | TODO | TODO |
 
-Run `pnpm check {{ID}}` to see your numbers.
+Run `npm run check {{ID}}` to see your numbers.
 
 ## How to measure
 

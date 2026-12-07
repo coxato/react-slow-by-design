@@ -47,5 +47,5 @@ body:
     id: output
     attributes:
       label: Output or console errors
-      description: Paste the output of `pnpm check <id>` or the browser console, if any.
+      description: Paste the output of `npm run check <id>` or the browser console, if any.
       render: shell

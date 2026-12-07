@@ -19,7 +19,7 @@ The fake API answers in 100–900 ms (random), like a busy real server.
 | Results shown after typing stops | exactly the results for "wireless headphones" | results for an older query |
 | Times the results list goes empty while typing | 0 | 6 |
 
-Run `pnpm check 2a` to see your numbers.
+Run `npm run check 2a` to see your numbers.
 
 ## How to measure
 

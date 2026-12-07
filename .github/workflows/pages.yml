@@ -20,17 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
-      - run: pnpm install --frozen-lockfile
+      - run: npm ci
 
       - name: Build with the Pages base path
-        run: pnpm build
+        run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
 

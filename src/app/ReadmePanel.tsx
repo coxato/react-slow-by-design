@@ -79,7 +79,7 @@ function TaskCard({ exercise }: { exercise: ExerciseEntry }) {
         </li>
         <li>
           <strong>Check your fix</strong> in a terminal:
-          <CopyableCode text={`pnpm check ${exercise.meta.id}`} />
+          <CopyableCode text={`npm run check ${exercise.meta.id}`} />
         </li>
         <li>
           <strong>Stuck?</strong> The hints are at the end of these instructions. Reference solutions are in the HUD.
