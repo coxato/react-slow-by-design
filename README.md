@@ -7,6 +7,8 @@
 [![CI](https://github.com/coxato/react-slow-by-design/actions/workflows/ci.yml/badge.svg)](https://github.com/coxato/react-slow-by-design/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
+**[▶ Live demo](https://coxato.github.io/react-slow-by-design/)**: try the slow screens and the Perf HUD in your browser. To fix the exercises in the code, use StackBlitz, Codespaces or your own fork ([Quick start](#quick-start)).
+
 <!-- GIF placeholder: typing in exercise 1a with the HUD open, then switching to a solution. -->
 > 🎬 _Demo GIF coming soon._
 
