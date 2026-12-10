@@ -67,3 +67,4 @@ Conventional Commits (`feat(ex-2a): …`, `chore(infra): …`), small commits, o
 - Code of conduct reports go through GitHub (no email yet).
 - README "Solutions" line (SPEC §6.5) now points to the HUD's **Running** section instead of a "Problem/Solution switch". The smoke test enforces the new text.
 - The HUD hides solution titles until the learner agrees to see solutions (titles name the fix).
+- The GitHub Pages build sets `VITE_ONLINE_DEMO=true`. The app then shows a closable banner (`src/app/OnlineDemoBanner.tsx`) that links to StackBlitz, Codespaces, forking and the Quick start, because a static site can't run `npm run check`. Preview it locally with `VITE_ONLINE_DEMO=true npm run dev`.

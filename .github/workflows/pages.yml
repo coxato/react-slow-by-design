@@ -31,6 +31,8 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Shows the "online demo" banner with links to StackBlitz, Codespaces and forking.
+          VITE_ONLINE_DEMO: 'true'
 
       # Clean URLs: GitHub Pages serves 404.html for unknown paths, so a
       # direct link to /exercises/2a still loads the app.

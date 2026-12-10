@@ -1,0 +1,75 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--alert-color) 40%, transparent);
+  border-left: 4px solid var(--alert-color);
+  border-radius: var(--radius-2);
+  font-size: var(--text-md);
+}
+
+.info {
+  --alert-color: var(--color-info);
+  background: var(--color-info-soft);
+}
+
+.success {
+  --alert-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.warning {
+  --alert-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.danger {
+  --alert-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.icon {
+  flex: none;
+  color: var(--alert-color);
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+/* The tone colors the border, icon and title; the text stays readable. */
+.body {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.title {
+  font-weight: 700;
+  color: var(--alert-color);
+}
+
+.close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) 0 0;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: color-mix(in srgb, var(--alert-color) 15%, transparent);
+  color: var(--color-text);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

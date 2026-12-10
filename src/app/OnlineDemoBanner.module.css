@@ -1,0 +1,17 @@
+.wrapper {
+  padding: var(--space-3) var(--space-5) 0;
+}
+
+.text {
+  margin-top: var(--space-1);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
