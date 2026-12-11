@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { hudBridge } from '@shared/hud/bridge';
 import { Hud } from '@shared/hud/Hud';
 import { renderHighlighter } from '@shared/hud/highlight/highlighter';
+import { perfRegistry } from '@shared/perf/registry';
 import { App } from './App';
 import { exercises } from './catalog';
 
@@ -48,6 +49,18 @@ describe('app shell', () => {
     expect(task).toHaveTextContent(`npm run check ${exercise.meta.id}`);
     // Step 1 is the exercise's own "try it" (rendered without the Markdown marks).
     expect(task).toHaveTextContent(`Try it: ${exercise.meta.tryIt.replace(/\*\*|`/g, '')}`);
+  });
+
+  it('keeps page re-renders (instructions panel, Done) out of the exercise render counts', async () => {
+    await renderAt('/exercises/1a');
+    await screen.findAllByTestId('product-row', {}, { timeout: 10_000 });
+    const before = perfRegistry.snapshot().commits;
+    fireEvent.click(screen.getByRole('button', { name: 'Hide instructions' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show instructions' }));
+    const done = screen.getByRole('checkbox', { name: 'Done' });
+    fireEvent.click(done);
+    fireEvent.click(done);
+    expect(perfRegistry.snapshot().commits).toEqual(before);
   });
 
   it('falls back to the problem for an unknown version', async () => {

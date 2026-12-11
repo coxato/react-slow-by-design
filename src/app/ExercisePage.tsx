@@ -87,6 +87,17 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
 
   const Component = loaded?.version === version ? loaded.Component : null;
   const isDone = Boolean(progress[meta.id]);
+  // The same element across shell re-renders (panel, "Done"), so React skips
+  // the exercise and its render counts stay the learner's own.
+  const stage = useMemo(
+    () =>
+      Component ? (
+        <ExerciseErrorBoundary key={version}>
+          <Component />
+        </ExerciseErrorBoundary>
+      ) : null,
+    [Component, version],
+  );
 
   return (
     <div className={styles.layout}>
@@ -121,11 +132,7 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
 
       <div className={panelOpen ? styles.bodyWithPanel : styles.body}>
         <section className={styles.exercise} aria-label="Exercise">
-          {Component ? (
-            <ExerciseErrorBoundary key={version}>
-              <Component />
-            </ExerciseErrorBoundary>
-          ) : (
+          {stage ?? (
             <div className={styles.loading}>
               <Spinner size="large" />
             </div>
