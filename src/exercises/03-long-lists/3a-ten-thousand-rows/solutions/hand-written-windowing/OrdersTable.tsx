@@ -48,6 +48,7 @@ export function OrdersTable({ orders, sort, onSort }: OrdersTableProps) {
           ))}
         </div>
       </div>
+      {/* Keep: the checks scroll this element. */}
       <div role="rowgroup" ref={viewportRef} className={styles.viewport} data-testid="list-viewport" onScroll={onScroll}>
         <div className={styles.spacer} style={{ height: totalHeight }}>
           {orders.slice(start, end).map((order, offset) => {

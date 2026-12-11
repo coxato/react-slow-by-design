@@ -13,7 +13,8 @@ export function SearchResults({ results }: { results: SearchResponse }) {
       <p className={styles.count}>
         Showing {results.items.length} of {results.total} results for “{results.query}”
       </p>
-      <ul className={styles.results} data-testid="search-results">
+      <ul className={styles.results}>
+        {/* Keep: the checks read data-testid and data-product-id on each result. */}
         {results.items.map((product) => (
           <li key={product.id} className={styles.result} data-testid="search-result" data-product-id={product.id}>
             <span className={styles.name}>{product.name}</span>

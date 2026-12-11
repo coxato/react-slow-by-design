@@ -67,5 +67,6 @@ Conventional Commits (`feat(ex-2a): …`, `chore(infra): …`), small commits, o
 - Code of conduct reports go through GitHub (no email yet).
 - README "Solutions" line (SPEC §6.5) now points to the HUD's **Running** section instead of a "Problem/Solution switch". The smoke test enforces the new text.
 - The HUD hides solution titles until the learner agrees to see solutions (titles name the fix).
+- Short instructions (learner feedback, 2026-12-11): "How to measure" is one visible paragraph plus a collapsed `Optional · More ways to measure` block; the Contract list is collapsed; every contract line in code has a `// Keep: <why>` comment. The smoke test enforces all three.
 - 1a also checks the submit (`ProductTable` ≤ 1 commit when adding a product): moving only the draft left the mutation's pending flag re-rendering the table twice.
 - The GitHub Pages build sets `VITE_ONLINE_DEMO=true`. The app then shows a closable banner (`src/app/OnlineDemoBanner.tsx`) that links to StackBlitz, Codespaces, forking and the Quick start, because a static site can't run `npm run check`. Preview it locally with `VITE_ONLINE_DEMO=true npm run dev`.

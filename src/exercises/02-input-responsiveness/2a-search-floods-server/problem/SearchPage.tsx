@@ -41,6 +41,7 @@ export function SearchPage() {
         <span aria-hidden="true" className={styles.icon}>
           ⌕
         </span>
+        {/* Keep: the checks find the search box by its aria-label. */}
         <input
           type="search"
           aria-label="Search products"

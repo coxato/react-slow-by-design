@@ -23,19 +23,29 @@ Run `npm run check 2a` to see your numbers.
 
 ## How to measure
 
-1. Open the HUD and look at **Requests**. Click **Reset**, then type "wireless". Count the requests and read the query of each one.
-2. Watch the order in which answers arrive. Requests that are still pending show `…` instead of a duration.
-3. In DevTools → Network, filter by `search` and watch the waterfall while you type.
-4. Try the latency presets in the HUD: with **1500 ms** the problem is easy to see; with **0 ms** it almost hides.
+In the HUD, click **Reset**, then type "wireless". Under **Requests**, count the requests and watch the order the answers arrive in (pending ones show `…`).
+
+<details>
+<summary>Optional · More ways to measure</summary>
+
+- **Change the latency.** Try the latency presets in the HUD: with **1500 ms** the problem is easy to see; with **0 ms** it almost hides.
+- **Use the Network panel.** In DevTools → Network, filter by `search` and watch the waterfall while you type.
+
+</details>
 
 ## Contract (don't change these)
 
-The checks rely on these. Everything else is yours to change.
+The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.
+
+<details>
+<summary>What the checks rely on</summary>
 
 - `problem/index.tsx` default-exports the exercise root.
 - The search input has the accessible name **Search products** (for example `aria-label="Search products"`).
 - Each result has `data-testid="search-result"` and `data-product-id` set to the product's id.
 - Searches use `GET /api/search?q=…` (the `searchProducts` function in `api.ts`). The results must be the ones the server returns for the query.
+
+</details>
 
 ## What you'll learn
 

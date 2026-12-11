@@ -5,6 +5,7 @@ import { ProductRow } from './ProductRow';
 import styles from './ProductsPage.module.css';
 
 export function ProductTable({ products }: { products: Product[] }) {
+  // Keep: the HUD and the checks count this component's renders.
   useRenderTracker('ProductTable');
   return (
     <div className={`${tableStyles.wrapper} ${styles.tableWrapper}`}>

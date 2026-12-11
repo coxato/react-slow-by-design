@@ -19,8 +19,10 @@ interface OrderRowProps {
 }
 
 export function OrderRow({ order, index }: OrderRowProps) {
+  // Keep: the HUD counts this component's renders.
   useRenderTracker('OrderRow');
   return (
+    // Keep: the checks find rows by data-testid and data-index.
     <div role="row" aria-rowindex={index + 2} data-testid="order-row" data-index={index} className={styles.row}>
       <div role="cell" className={styles.mono}>
         #{order.number}
@@ -39,6 +41,7 @@ export function OrderRow({ order, index }: OrderRowProps) {
       <div role="cell" className={styles.right}>
         {order.items}
       </div>
+      {/* Keep: the checks read the total here. */}
       <div role="cell" className={styles.right} data-testid="order-total">
         {formatMoney(order.total)}
       </div>

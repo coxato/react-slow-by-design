@@ -25,20 +25,31 @@ Run `npm run check 1a` to see your numbers.
 
 ## How to measure
 
-1. In the HUD, click **Reset**, then type 10 characters in "Product name". Read `ProductRow` and `ProductTable` under **Render commits**.
-2. Watch **Slowest interaction** in the HUD. A fast laptop can hide the lag: in DevTools → Performance, set CPU to **4× slowdown** to feel each keystroke the way many phones would.
-3. Turn on **Highlight renders** in the HUD and type. Every component that renders gets an outline; the color shows how many times in a row.
-4. In React DevTools → Profiler, record a session while you type a few letters. Click one commit and look at which components rendered, and why ("Why did this render?" needs to be on in the Profiler settings).
+In the HUD, click **Reset**, type 10 characters in "Product name", and read `ProductRow` and `ProductTable` under **Render commits**. Then click **Reset**, add a product, and read them again.
+
+<details>
+<summary>Optional · More ways to measure</summary>
+
+- **Feel the lag.** A fast laptop hides it. In DevTools → Performance, set CPU to **4× slowdown**, type, and watch **Slowest interaction** in the HUD.
+- **See what renders.** Turn on **Highlight renders** in the HUD and type. Every component that renders gets an outline; the color shows how many times in a row.
+- **Ask React why.** In React DevTools → Profiler, record while you type a few letters. Click a commit and read "Why did this render?" (turn it on in the Profiler settings).
+
+</details>
 
 ## Contract (don't change these)
 
-The checks rely on these. Everything else is yours to change.
+The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.
+
+<details>
+<summary>What the checks rely on</summary>
 
 - `problem/index.tsx` default-exports the exercise root.
 - The table component calls `useRenderTracker('ProductTable')`.
 - The row component calls `useRenderTracker('ProductRow')`, and each row element has `data-testid="product-row"`.
 - The form has fields labelled **Product name** and **Price**, and a button named **Add product**.
 - After a successful submit, the new product shows up as a row with its name and its price formatted like `$24.99`.
+
+</details>
 
 ## What you'll learn
 

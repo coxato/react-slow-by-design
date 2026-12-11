@@ -7,8 +7,10 @@ import { StockBadge } from './StockBadge';
 import styles from './ProductsPage.module.css';
 
 export function ProductRow({ product }: { product: Product }) {
+  // Keep: the HUD and the checks count this component's renders.
   useRenderTracker('ProductRow');
   return (
+    // Keep: the checks find rows by this data-testid.
     <tr data-testid="product-row">
       <td>
         <span className={styles.productName}>{product.name}</span>

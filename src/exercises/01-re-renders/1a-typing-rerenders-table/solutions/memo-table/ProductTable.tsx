@@ -10,6 +10,7 @@ import styles from './ProductsPage.module.css';
  * React compares the props and skips the table if `products` is the same array.
  */
 export const ProductTable = memo(function ProductTable({ products }: { products: Product[] }) {
+  // Keep: the HUD and the checks count this component's renders.
   useRenderTracker('ProductTable');
   return (
     <div className={`${tableStyles.wrapper} ${styles.tableWrapper}`}>

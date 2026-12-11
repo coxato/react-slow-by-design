@@ -50,7 +50,7 @@
 }
 
 .row {
-  height: 40px;
+  height: 40px; /* Keep: the checks assume 40 px rows. */
   border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }

@@ -198,6 +198,8 @@ Each README has a **"Contract (don't change these)"** section listing what the c
 
 Keep the contract small. Everything else is free to change.
 
+The README keeps the list collapsed. In the code, each contract line has a `// Keep: <why>` comment, so learners see what to keep where they edit (enforced by the smoke test).
+
 ### 6.4 Checks
 ```ts
 // checks.ts
@@ -223,8 +225,11 @@ defineChecks(() => import('./index'));
 ## Scenario            — the story, 2–4 sentences
 ## Symptom             — what the user feels; what to try in the browser
 ## Your goal           — table: Check | Goal | (what the problem measures today)
-## How to measure      — HUD panels to watch; DevTools steps; suggest 4× CPU throttling
+## How to measure      — one short paragraph: the HUD panels to watch
+<details><summary>Optional · More ways to measure</summary>…DevTools steps; 4× CPU throttling…</details>
 ## Contract (don't change these)
+The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.
+<details><summary>What the checks rely on</summary>…</details>
 ## What you'll learn   — 3–5 skills, phrased without naming the fix
 ## Helpful to know     — links to related exercises (knowledge only)
 

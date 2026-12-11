@@ -19,14 +19,26 @@ Run `npm run check {{ID}}` to see your numbers.
 
 ## How to measure
 
-TODO: HUD panels to watch, DevTools steps. Suggest 4× CPU throttling.
+TODO: one short paragraph: what to do on the screen and which HUD panel to read.
+
+<details>
+<summary>Optional · More ways to measure</summary>
+
+- TODO: DevTools steps. Suggest 4× CPU throttling here (only here).
+
+</details>
 
 ## Contract (don't change these)
 
-The checks rely on these. Everything else is yours to change.
+The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.
+
+<details>
+<summary>What the checks rely on</summary>
 
 - `problem/index.tsx` default-exports the exercise root.
 - TODO: `useRenderTracker('…')` calls, `trackWork('…')` calls, `data-testid`s and roles.
+
+</details>
 
 ## What you'll learn
 

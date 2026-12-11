@@ -23,6 +23,7 @@ export function QuickAddForm({ name, price, onNameChange, onPriceChange, onSubmi
           <p className={styles.formHint}>It is saved to the catalog and shows up at the top of the table.</p>
         </div>
       </div>
+      {/* Keep: the checks use the "Product name" and "Price" labels and the "Add product" button. */}
       <div className={styles.formFields}>
         <Input label="Product name" value={name} onChange={(event) => onNameChange(event.target.value)} placeholder="e.g. Studio Desk Lamp" />
         <Input

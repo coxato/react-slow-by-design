@@ -35,11 +35,27 @@ const README_SECTIONS = [
 ];
 const HINTS = ['Hint 1 · Where to look', 'Hint 2 · The cause', 'Hint 3 · The direction'];
 const SPOILERS = ['🧰 Tools & approaches', '⚖️ When NOT to use them', '📚 Further reading'];
+const MEASURE_MORE = 'Optional · More ways to measure';
+const CONTRACT_LIST = 'What the checks rely on';
+const CONTRACT_INTRO =
+  'The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.';
+/** "How to measure" shows one short paragraph; the rest goes in the optional block. */
+const MEASURE_MAX_CHARS = 400;
+/** Code the checks or the HUD rely on. Each one needs a `Keep:` comment on its line or just above. */
+const CONTRACT_CODE = /useRenderTracker\(|trackWork\(|data-testid=|^export default/;
 
 function section(markdown: string, heading: string, next: string): string {
   const start = markdown.indexOf(`\n## ${heading}\n`);
   const end = markdown.indexOf(`\n## ${next}\n`, start + 1);
   return markdown.slice(start, end === -1 ? undefined : end);
+}
+
+/** A section's text without its heading and without its `<details>` blocks. */
+function visible(sectionText: string, heading: string): string {
+  return sectionText
+    .replace(/<details>[\s\S]*?<\/details>/g, '')
+    .replace(`## ${heading}`, '')
+    .trim();
 }
 
 function summaries(markdown: string): string[] {
@@ -88,6 +104,17 @@ describe.each(exercises.map((exercise) => [exercise.meta.id, exercise] as const)
       .replace('> Try first! These sections name the tools and techniques.', '')
       .trim();
     expect(outside).toBe('');
+
+    // Short on purpose: learners should start fixing within minutes.
+    const measure = section(readme, 'How to measure', "Contract (don't change these)");
+    expect(summaries(measure), 'How to measure: optional block').toEqual([MEASURE_MORE]);
+    const measureText = visible(measure, 'How to measure');
+    expect(measureText, 'How to measure: one paragraph outside <details>').not.toMatch(/\n\s*\n/);
+    expect(measureText.length, `How to measure: at most ${MEASURE_MAX_CHARS} visible characters`).toBeLessThanOrEqual(MEASURE_MAX_CHARS);
+    const contract = section(readme, "Contract (don't change these)", "What you'll learn");
+    expect(summaries(contract), 'Contract: collapsed list').toEqual([CONTRACT_LIST]);
+    expect(visible(contract, "Contract (don't change these)")).toBe(CONTRACT_INTRO);
+
     expect(section(readme, 'Solutions', '\0')).toContain(
       'In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).',
     );
@@ -101,6 +128,20 @@ describe.each(exercises.map((exercise) => [exercise.meta.id, exercise] as const)
       expect(code, path).not.toMatch(/eslint-disable/);
       expect(code, path).not.toMatch(/StrictMode/);
     }
+  });
+
+  it('marks every line the checks or the HUD rely on with a `Keep:` comment', () => {
+    const unmarked: string[] = [];
+    for (const [path, code] of Object.entries(sources)) {
+      if (!path.startsWith(`${exercise.dir}/`) || /\/(meta\.ts|solution\.test\.tsx)$/.test(path)) continue;
+      const lines = code.split('\n');
+      lines.forEach((line, index) => {
+        if (!CONTRACT_CODE.test(line)) return;
+        const nearby = lines.slice(Math.max(0, index - 2), index + 1).join('\n');
+        if (!nearby.includes('Keep:')) unmarked.push(`${path}:${index + 1}  ${line.trim()}`);
+      });
+    }
+    expect(unmarked, 'add a `// Keep: <why>` comment above each of these lines').toEqual([]);
   });
 
   const versions = [

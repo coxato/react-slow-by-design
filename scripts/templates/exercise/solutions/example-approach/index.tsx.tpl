@@ -5,6 +5,7 @@ import { Button } from '@shared/ui';
 // A full copy of the fixed exercise. Never import from ../../problem.
 
 function ExpensiveList() {
+  // Keep: the HUD and the checks count this component's renders.
   useRenderTracker('ExpensiveList');
   return (
     <ul>
@@ -25,6 +26,7 @@ function Counter() {
   );
 }
 
+// Keep: the app and the checks load the exercise from this default export.
 export default function Exercise() {
   return (
     <div>

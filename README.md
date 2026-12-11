@@ -102,7 +102,7 @@ Press **Alt+P** to show or hide it. Drag it by its title.
 ## How to work
 
 - Fork, clone, and work on a branch: `git switch -c my-work`.
-- **Edit only the exercise's `problem/` folder.** Each README has a short **Contract** section: a few names and test ids the checks rely on. Keep those; change everything else as you like.
+- **Edit only the exercise's `problem/` folder.** The checks rely on a few names and test ids. Each one has a `// Keep:` comment in the code (the full list is under **Contract** in each README). Keep those; change everything else as you like.
 - Run `npm run check 2a` as often as you like.
 - `npm run reset 2a` brings back the original slow version (from `upstream/main`, `origin/main` or `main`).
 - Compare with the solutions using the HUD switch, or read `solutions/<approach>/NOTES.md`.

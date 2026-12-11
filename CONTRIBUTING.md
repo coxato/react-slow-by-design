@@ -62,6 +62,8 @@ Each README lists what the checks rely on, under **Contract (don't change these)
 
 Keep it small. Everything else is free to change.
 
+In the README, the list sits in a collapsed `<details>` block, after one fixed intro line (`npm test` checks both). The real guide is the code: every contract line in `problem/` and `solutions/` has a `// Keep: <why>` comment on it or just above it (`{/* Keep: … */}` inside JSX). `npm test` fails on a `useRenderTracker(`, `trackWork(`, `data-testid=` or `export default` in `index.tsx` without one. Lines only the HUD reads (a `useRenderTracker` the checks don't count) get one too: the README tells learners to watch them. A `Keep:` comment says what relies on the line, never how to fix the problem.
+
 ### Writing checks
 
 - Use `renderExercise(load, { api, latencySeed, userOptions })` from `@shared/test`. It returns `{ user, perf, api }`.
@@ -83,8 +85,11 @@ Keep it small. Everything else is free to change.
 ## Scenario            — the story, 2–4 sentences
 ## Symptom             — what the user feels; what to try in the browser
 ## Your goal           — table: Check | Goal | Problem today
-## How to measure      — HUD panels to watch; DevTools steps; suggest 4× CPU throttling
+## How to measure      — one short paragraph: the HUD panels to watch
+<details><summary>Optional · More ways to measure</summary>…DevTools steps; 4× CPU throttling…</details>
 ## Contract (don't change these)
+The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.
+<details><summary>What the checks rely on</summary>…</details>
 ## What you'll learn   — 3–5 skills, phrased without naming the fix
 ## Helpful to know     — links to related exercises (knowledge only)
 
@@ -104,7 +109,7 @@ Keep it small. Everything else is free to change.
 In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).
 ```
 
-Mention CPU throttling once, in **How to measure** (the HUD already shows a tip). Don't repeat it in the Symptom or the solution notes.
+Keep the visible instructions short: learners should start fixing within a few minutes of a 30-minute exercise. **How to measure** shows one paragraph (at most 400 characters) that says what to do on the screen and which HUD panel to read; everything else goes in its optional block. Mention CPU throttling once, in that block (the HUD already shows a tip). Don't repeat it in the Symptom or the solution notes.
 
 Leave a blank line after each `<summary>…</summary>` line and before `</details>`, so the Markdown inside renders (on GitHub and in the app).
 
@@ -130,7 +135,7 @@ Exactly 3 hints, each giving away a bit more:
 - [ ] `npm run lint` and `npm run typecheck` pass with no disable comments in `problem/` or `solutions/` (inline ESLint config is ignored there anyway).
 - [ ] `npm run check <id>` fails on the problem, with measured-vs-goal messages.
 - [ ] Every solution passes, has a `NOTES.md`, and shows up in the HUD switch.
-- [ ] The README follows the template exactly: 3 hints (where to look → cause → direction), spoilers collapsed, no visible text names the fix, the contract is complete and minimal.
+- [ ] The README follows the template exactly: 3 hints (where to look → cause → direction), spoilers collapsed, no visible text names the fix, the contract is complete, minimal and collapsed, and every contract line in the code has a `// Keep:` comment.
 - [ ] It works when opened directly by URL on a fresh load (problem and each solution, e.g. `/exercises/2a?v=solution:pacer`), and does not depend on other exercises.
 - [ ] `npm run verify:problems` passes.
 

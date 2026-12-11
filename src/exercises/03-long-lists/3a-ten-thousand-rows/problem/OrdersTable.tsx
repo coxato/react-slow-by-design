@@ -36,6 +36,7 @@ export function OrdersTable({ orders, sort, onSort }: OrdersTableProps) {
           ))}
         </div>
       </div>
+      {/* Keep: the checks scroll this element. */}
       <div role="rowgroup" className={styles.viewport} data-testid="list-viewport">
         {orders.map((order, index) => (
           <OrderRow key={order.id} order={order} index={index} />

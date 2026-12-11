@@ -21,14 +21,22 @@ Run `npm run check 3a` to see your numbers.
 
 ## How to measure
 
-1. In the DevTools console, run `document.querySelectorAll('[data-testid="order-row"]').length`, and `document.querySelectorAll('*').length` for the whole page.
-2. In the HUD, click **Reset**, then sort by **Total**. Read `OrderRow` under **Render commits**, and **Long tasks** (Chromium).
-3. With 4× CPU throttling, record a Performance profile of a sort. Look at the long "Task" bars and how much time is "Rendering" and "Painting".
-4. DevTools → Performance monitor shows "DOM Nodes" live.
+Count the rows in the DOM: in the DevTools console, run `document.querySelectorAll('[data-testid="order-row"]').length`. Then, in the HUD, click **Reset**, sort by **Total**, and read `OrderRow` under **Render commits** and **Long tasks** (Chromium).
+
+<details>
+<summary>Optional · More ways to measure</summary>
+
+- **Watch the whole page.** `document.querySelectorAll('*').length` counts every element. DevTools → Performance monitor shows "DOM Nodes" live.
+- **Profile a sort.** In DevTools → Performance, set CPU to **4× slowdown** and record a sort. Look at the long "Task" bars, and how much of them is "Rendering" and "Painting".
+
+</details>
 
 ## Contract (don't change these)
 
-The checks rely on these. Everything else is yours to change.
+The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.
+
+<details>
+<summary>What the checks rely on</summary>
 
 - `problem/index.tsx` default-exports the exercise root.
 - The element that scrolls the rows has `data-testid="list-viewport"`.
@@ -37,6 +45,8 @@ The checks rely on these. Everything else is yours to change.
 - The total cell has `data-testid="order-total"` and shows the total formatted like `$1,234.56`.
 - The column header button for the total has the accessible name **Total** (an arrow after it is fine). The first click sorts ascending.
 - Sorting still sorts all 10,000 orders, and the user can scroll to any of them.
+
+</details>
 
 ## What you'll learn
 

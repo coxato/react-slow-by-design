@@ -47,6 +47,7 @@ export function OrdersTable({ orders, sort, onSort }: OrdersTableProps) {
           ))}
         </div>
       </div>
+      {/* Keep: the checks scroll this element. */}
       <div role="rowgroup" ref={viewportRef} className={styles.viewport} data-testid="list-viewport">
         {/* A spacer as tall as all rows, so the scrollbar looks and works as before. */}
         <div className={styles.spacer} style={{ height: virtualizer.getTotalSize() }}>

@@ -20,6 +20,7 @@ export function OrdersPage() {
   }
   if (ordersQuery.isError) return <p role="alert">Could not load orders.</p>;
 
+  // Keep: the HUD counts each sort under "Tracked calls".
   const orders = trackWork('sortOrders', () => sortOrders(ordersQuery.data.items, sort));
 
   return (
