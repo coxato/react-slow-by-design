@@ -8,6 +8,8 @@
 
 On each keystroke, `ProductsPage` still renders. When it reaches `<ProductTable products={…} />`, `memo` compares the new props with the previous ones. `products` comes from the query cache and is the same array as before, so React skips the table and its rows.
 
+The same goes for submitting: the mutation's "saving" flag re-renders the page twice, and `memo` skips the table both times. The table renders once, when the products array changes.
+
 ## Why colocation is usually better
 
 It works today, but it is fragile:
@@ -32,5 +34,7 @@ When you can't move the state (for example, a third-party component owns it, or 
 | --- | --- | --- |
 | `ProductRow` commits, typing 10 characters | 20,000 | 0 |
 | `ProductTable` commits, typing 10 characters | 10 | 0 |
+| `ProductTable` commits, adding a product | 2 | 1 |
+| `ProductRow` commits, adding a product | 4,001 | 2,001 |
 
 Render counts are exact (from `npm run check 1a`).

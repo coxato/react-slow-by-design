@@ -17,6 +17,8 @@ Try it: type a product name and watch the "Render commits" panel in the HUD whil
 | --- | --- | --- |
 | `ProductRow` commits while typing 10 characters | 0 | 20,000 |
 | `ProductTable` commits while typing 10 characters | 0 | 10 |
+| `ProductTable` commits when you add a product | ≤ 1 | 2 |
+| `ProductRow` commits when you add a product | ≤ 2,001 | 4,001 |
 | Submitting the form adds a row with the right name and price | yes | yes |
 
 Run `npm run check 1a` to see your numbers.
@@ -54,21 +56,21 @@ Nothing. This is a good first exercise.
 <details>
 <summary>Hint 1 · Where to look</summary>
 
-Reset the HUD counters and type one letter in "Product name". Compare `ProductRow` with the number of products. Then open `ProductsPage.tsx` and find where each letter you type is stored.
+Reset the HUD counters and type one letter in "Product name". Compare `ProductRow` with the number of products. Then open `ProductsPage.tsx` and find where each letter you type is stored. Do the same for a submit: reset, add a product, and count `ProductTable`.
 
 </details>
 
 <details>
 <summary>Hint 2 · The cause</summary>
 
-Each keystroke updates state in the page component. When a component's state changes, React renders that component again, and by default every component it renders, too. Here that means the table and all 2,000 rows, for a value that only the form needs.
+Each keystroke updates state in the page component. When a component's state changes, React renders that component again, and by default every component it renders, too. Here that means the table and all 2,000 rows, for a value that only the form needs. Saving works the same way: the "saving…" state also lives in the page, so the table renders once when saving starts and once more when it ends.
 
 </details>
 
 <details>
 <summary>Hint 3 · The direction</summary>
 
-Make the keystroke update something that sits *below* the page, or next to the table instead of above it. Then the table is no longer part of what React renders when you type. If the value really must stay high, there is also a way to hand the table to the component that owns it without that component creating the table itself.
+Make the keystroke, and the saving state, update something that sits *below* the page, or next to the table instead of above it. Then the table is no longer part of what React renders when you type. If the value really must stay high, there is also a way to hand the table to the component that owns it without that component creating the table itself.
 
 </details>
 

@@ -1,13 +1,12 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Badge } from '@shared/ui';
-import type { NewProduct } from './api';
+import { createProduct, productsQueryKey, type ProductPage } from './api';
 import { QuickAddForm } from './QuickAddForm';
 import styles from './ProductsPage.module.css';
 
 interface ProductsWorkspaceProps {
   subtitle: string;
-  onAdd: (input: NewProduct) => Promise<unknown>;
-  isSaving: boolean;
   /** The table. Passed in from above, so a draft change does not re-create it. */
   children: ReactNode;
 }
@@ -15,20 +14,32 @@ interface ProductsWorkspaceProps {
 /**
  * The draft stays high here on purpose: the page header shows an
  * "Unsaved draft" badge, so the header and the form both need it.
+ * The save lives here too: its "saving" flag changes twice per submit, and
+ * only the form needs it.
  */
-export function ProductsWorkspace({ subtitle, onAdd, isSaving, children }: ProductsWorkspaceProps) {
+export function ProductsWorkspace({ subtitle, children }: ProductsWorkspaceProps) {
+  const queryClient = useQueryClient();
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
   const hasDraft = name !== '' || price !== '';
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const addProduct = useMutation({
+    mutationFn: createProduct,
+    onSuccess: (created) => {
+      queryClient.setQueryData<ProductPage>(productsQueryKey, (page) =>
+        page ? { items: [created, ...page.items], total: page.total + 1 } : page,
+      );
+      setName('');
+      setPrice('');
+    },
+  });
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = name.trim();
     const parsedPrice = Number.parseFloat(price);
     if (!trimmed || Number.isNaN(parsedPrice)) return;
-    await onAdd({ name: trimmed, price: parsedPrice });
-    setName('');
-    setPrice('');
+    addProduct.mutate({ name: trimmed, price: parsedPrice });
   };
 
   return (
@@ -47,7 +58,7 @@ export function ProductsWorkspace({ subtitle, onAdd, isSaving, children }: Produ
         onNameChange={setName}
         onPriceChange={setPrice}
         onSubmit={handleSubmit}
-        isSaving={isSaving}
+        isSaving={addProduct.isPending}
       />
 
       {children}
