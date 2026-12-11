@@ -13,4 +13,11 @@ export default defineExercise({
   verification: 'automated',
   helpfulToKnow: [],
   api: { latencyMs: 150, errorRate: 0 },
+  translations: {
+    es: {
+      title: 'Escribir vuelve a renderizar toda la tabla',
+      summary: 'Un formulario pequeño encima de una tabla de productos enorme. Cada pulsación en el formulario hace que la página se atasque.',
+      tryIt: 'Escribe el nombre de un producto en el formulario **Add a new product**. En el HUD, mira cómo crece `ProductRow` en **Commits de render** con cada letra.',
+    },
+  },
 });

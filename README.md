@@ -86,6 +86,8 @@ A floating panel on top of every exercise. It runs in its own React root, so it 
 
 Press **Alt+P** to show or hide it. Drag it by its title.
 
+🌐 **English or Spanish.** The **EN | ES** switch at the top of the page changes the instructions and the HUD. The code, the exercise screens and the `npm run check` output stay in English.
+
 ## Commands
 
 | Command | What it does |

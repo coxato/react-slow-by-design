@@ -2,6 +2,22 @@ import type { ApiSettings } from './api/config';
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 
+/** The visible texts of an exercise, in another language. Same rules as the English ones. */
+export interface ExerciseTexts {
+  title: string;
+  summary: string;
+  tryIt: string;
+}
+
+/** The visible texts of a solution, in another language. */
+export interface SolutionTexts {
+  title: string;
+  summary: string;
+}
+
+/** Languages other than English. English lives in the meta itself. */
+export type TranslatedLanguage = 'es';
+
 export interface ExerciseMeta {
   /** Module number + letter, e.g. `2a`. The capstone uses `capstone`. */
   id: string;
@@ -28,6 +44,8 @@ export interface ExerciseMeta {
   helpfulToKnow: string[];
   /** API defaults for this exercise. */
   api: ApiSettings;
+  /** Optional. Missing languages fall back to English. Needed when the exercise has a `README.<lang>.md`. */
+  translations?: Partial<Record<TranslatedLanguage, ExerciseTexts>>;
 }
 
 export interface SolutionMeta {
@@ -35,6 +53,18 @@ export interface SolutionMeta {
   summary: string;
   /** Position in the HUD picker. Lower comes first. Default: folder name order. */
   order?: number;
+  /** Optional. Missing languages fall back to English. */
+  translations?: Partial<Record<TranslatedLanguage, SolutionTexts>>;
+}
+
+/** The exercise's title, summary and "try it" in `language`, or in English. */
+export function exerciseTexts(meta: ExerciseMeta, language: string): ExerciseTexts {
+  return meta.translations?.[language as TranslatedLanguage] ?? { title: meta.title, summary: meta.summary, tryIt: meta.tryIt };
+}
+
+/** The solution's title and summary in `language`, or in English. */
+export function solutionTexts(meta: SolutionMeta, language: string): SolutionTexts {
+  return meta.translations?.[language as TranslatedLanguage] ?? { title: meta.title, summary: meta.summary };
 }
 
 /** Use in `meta.ts`: `export default defineExercise({ … })`. */
@@ -76,5 +106,10 @@ export function validateExerciseMeta(meta: ExerciseMeta, folderName: string, mod
   if (!['automated', 'mixed'].includes(meta.verification)) problems.push(`verification "${meta.verification}" is not valid`);
   for (const id of meta.helpfulToKnow) if (!/^\d[a-z]$/.test(id)) problems.push(`helpfulToKnow "${id}" is not an exercise id`);
   if (!(meta.api.errorRate >= 0 && meta.api.errorRate <= 1)) problems.push('api.errorRate must be between 0 and 1');
+  for (const [language, texts] of Object.entries(meta.translations ?? {})) {
+    for (const field of ['title', 'summary', 'tryIt'] as const) {
+      if (!texts?.[field]?.trim()) problems.push(`translations.${language}.${field} is empty`);
+    }
+  }
   return problems;
 }

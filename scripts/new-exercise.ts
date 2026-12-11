@@ -110,7 +110,8 @@ Next steps:
   1. Build a realistic slow screen in ${cyan(`${rel}/problem/`)}, with a ${cyan('// Keep: <why>')} comment on each line the checks rely on
   2. Write the checks in ${cyan(`${rel}/checks.ts`)}, then ${cyan(`npm run check ${id}`)} must fail
   3. Add solutions in ${cyan(`${rel}/solutions/<approach>/`)} (rename example-approach)
-  4. Fill in the README (exact headings, short "How to measure", contract and spoilers collapsed, 3 hints)
+  4. Fill in the README (exact headings, short "How to measure", contract and spoilers collapsed, 3 hints).
+     Optional: a Spanish README.es.md plus translations.es in meta.ts (see CONTRIBUTING.md)
   5. ${cyan('npm run verify:problems')} must pass. See CONTRIBUTING.md for the definition of done.
 `);
 } catch (error) {

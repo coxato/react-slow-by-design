@@ -31,7 +31,8 @@ Node 22.22+ (24 recommended, see `.nvmrc`), with the npm that comes with it. Com
 ```
 src/exercises/<NN-module>/<id>-<slug>/
 ├── README.md              # follows the template below exactly
-├── meta.ts                # defineExercise({ … })
+├── README.es.md           # optional: Spanish translation (same template, Spanish headings)
+├── meta.ts                # defineExercise({ … }), with optional `translations.es`
 ├── handlers.ts            # optional: exercise-specific API routes (export `handlers`)
 ├── problem/               # the ONLY folder learners edit
 │   └── index.tsx          # default export: the exercise root (creates its own providers)
@@ -40,7 +41,7 @@ src/exercises/<NN-module>/<id>-<slug>/
 └── solutions/
     └── <approach>/
         ├── index.tsx      # a FULL copy of the fixed exercise (never import from ../../problem)
-        ├── meta.ts        # defineSolution({ title, summary, order? })
+        ├── meta.ts        # defineSolution({ title, summary, order?, translations? })
         ├── NOTES.md       # what changed, why it passes, trade-offs, when to choose it, numbers
         └── solution.test.tsx  # defineChecks(() => import('./index'))
 ```
@@ -118,6 +119,17 @@ Leave a blank line after each `<summary>…</summary>` line and before `</detail
 - Everything outside `<details>` must not name the fix: no library names that are the answer, no hook names that are the answer, no technique names that are the answer. In 2a, visible text never says "debounce".
 - Titles, summaries and tags describe the **symptom** or the **area**, never the fix.
 - Module READMEs may name the module's techniques in general (that is the module's topic), but never say which exercise uses which.
+
+### Spanish translation (optional)
+
+The app has an EN | ES switch. It changes the instructions and the HUD. Exercise code, the exercise screens and the `npm run check` output stay in English: the checks find elements by their English labels.
+
+- **README.es.md** next to `README.md`. Without it, the app shows the English README with a "not translated yet" note. When it exists, `npm test` checks it like the English one, with the Spanish headings and fixed lines from `src/app/smoke.test.tsx` (`## Contexto`, `## Síntoma`, `## Tu objetivo`, `## Cómo medir`, …), and the same number of goal rows and contract items as `README.md`.
+- **`translations.es`** in `meta.ts` (`title`, `summary`, `tryIt`) is required when `README.es.md` exists: its first line is `# <id> · <Spanish title>`. Solutions can add `translations: { es: { title, summary } }` for the HUD. `NOTES.md` stays in English.
+- **Module READMEs** can have a `README.es.md` too, starting with `# Módulo N · …`. The home page reads its title and first paragraph.
+- **Spanish from Spain**, with "tú". Name HUD panels exactly as the Spanish HUD shows them (`src/shared/i18n/es.ts`: **Commits de render**, **Peticiones**, **Reiniciar**, **En ejecución**…). Quote the exercise's own on-screen labels in English, as they appear: «Product name».
+- The same visibility rules apply: visible Spanish text never names the fix.
+- App and HUD texts live in `src/shared/i18n/en.ts` and `es.ts`. `es.ts` is typed from `en.ts`, so a missing key fails `npm run typecheck`, and a test checks that each translation keeps its `{{variables}}` and tags.
 
 ### Hint rules
 

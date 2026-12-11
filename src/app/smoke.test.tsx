@@ -6,11 +6,11 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { validateExerciseMeta } from '@shared/exercise';
+import { exerciseTexts, validateExerciseMeta } from '@shared/exercise';
 import { mockLayout } from '@shared/test';
 import { exercises } from './catalog';
 
-const readmes = import.meta.glob<string>('/src/exercises/*/*/README.md', { query: '?raw', import: 'default', eager: true });
+const readmes = import.meta.glob<string>('/src/exercises/*/*/README{,.es}.md', { query: '?raw', import: 'default', eager: true });
 const notes = import.meta.glob<string>('/src/exercises/*/*/solutions/*/NOTES.md', { query: '?raw', import: 'default', eager: true });
 const checkTests = import.meta.glob('/src/exercises/*/*/checks.test.tsx');
 const solutionTests = import.meta.glob('/src/exercises/*/*/solutions/*/solution.test.tsx');
@@ -19,26 +19,81 @@ const sources = import.meta.glob<string>('/src/exercises/*/*/{problem,solutions}
   import: 'default',
   eager: true,
 });
-const moduleReadmes = import.meta.glob<string>('/src/exercises/*/README.md', { query: '?raw', import: 'default', eager: true });
+const moduleReadmes = import.meta.glob<string>('/src/exercises/*/README{,.es}.md', { query: '?raw', import: 'default', eager: true });
 
-const README_SECTIONS = [
-  'Scenario',
-  'Symptom',
-  'Your goal',
-  'How to measure',
-  "Contract (don't change these)",
-  "What you'll learn",
-  'Helpful to know',
-  'Hints',
-  'Spoilers',
-  'Solutions',
+/** The fixed parts of an exercise README (SPEC §6.5), in each language. `README.md` is English; `README.es.md` is optional. */
+interface ReadmeTemplate {
+  file: string;
+  language: 'en' | 'es';
+  sections: string[];
+  levelLine: RegExp;
+  hints: string[];
+  spoilers: string[];
+  spoilerIntro: string;
+  measureMore: string;
+  contractList: string;
+  contractIntro: string;
+  solutionsLine: string;
+  moduleHeading: RegExp;
+}
+
+const TEMPLATES: ReadmeTemplate[] = [
+  {
+    file: 'README.md',
+    language: 'en',
+    sections: [
+      'Scenario',
+      'Symptom',
+      'Your goal',
+      'How to measure',
+      "Contract (don't change these)",
+      "What you'll learn",
+      'Helpful to know',
+      'Hints',
+      'Spoilers',
+      'Solutions',
+    ],
+    levelLine: /^> ⏱ \d+ min · [🟢🟡🔴] (Beginner|Intermediate|Advanced) · /u,
+    hints: ['Hint 1 · Where to look', 'Hint 2 · The cause', 'Hint 3 · The direction'],
+    spoilers: ['🧰 Tools & approaches', '⚖️ When NOT to use them', '📚 Further reading'],
+    spoilerIntro: '> Try first! These sections name the tools and techniques.',
+    measureMore: 'Optional · More ways to measure',
+    contractList: 'What the checks rely on',
+    contractIntro:
+      'The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.',
+    solutionsLine:
+      'In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).',
+    moduleHeading: /^# Module \d+ · .+/,
+  },
+  {
+    file: 'README.es.md',
+    language: 'es',
+    sections: [
+      'Contexto',
+      'Síntoma',
+      'Tu objetivo',
+      'Cómo medir',
+      'Contrato (no lo cambies)',
+      'Qué aprenderás',
+      'Conviene saber',
+      'Pistas',
+      'Spoilers',
+      'Soluciones',
+    ],
+    levelLine: /^> ⏱ \d+ min · [🟢🟡🔴] (Principiante|Intermedio|Avanzado) · /u,
+    hints: ['Pista 1 · Dónde mirar', 'Pista 2 · La causa', 'Pista 3 · Por dónde ir'],
+    spoilers: ['🧰 Herramientas y enfoques', '⚖️ Cuándo NO usarlas', '📚 Para leer más'],
+    spoilerIntro: '> ¡Inténtalo primero! Estas secciones nombran las herramientas y técnicas.',
+    measureMore: 'Opcional · Más formas de medir',
+    contractList: 'En qué se basan las comprobaciones',
+    contractIntro:
+      'Las comprobaciones dependen de unos pocos nombres del código. Cada uno lleva al lado un comentario `Keep:`. Todo lo demás puedes cambiarlo.',
+    solutionsLine:
+      'En el HUD, en **En ejecución**, elige una solución de referencia para ejecutarla en lugar de tu código. O abre `solutions/` (cada una tiene un NOTES.md, en inglés).',
+    moduleHeading: /^# Módulo \d+ · .+/,
+  },
 ];
-const HINTS = ['Hint 1 · Where to look', 'Hint 2 · The cause', 'Hint 3 · The direction'];
-const SPOILERS = ['🧰 Tools & approaches', '⚖️ When NOT to use them', '📚 Further reading'];
-const MEASURE_MORE = 'Optional · More ways to measure';
-const CONTRACT_LIST = 'What the checks rely on';
-const CONTRACT_INTRO =
-  'The checks rely on a few names in the code. Each one has a `Keep:` comment next to it. Everything else is yours to change.';
+const ENGLISH = TEMPLATES[0];
 /** "How to measure" shows one short paragraph; the rest goes in the optional block. */
 const MEASURE_MAX_CHARS = 400;
 /** Code the checks or the HUD rely on. Each one needs a `Keep:` comment on its line or just above. */
@@ -83,42 +138,63 @@ describe.each(exercises.map((exercise) => [exercise.meta.id, exercise] as const)
     }
   });
 
-  it('has a README that follows the template (SPEC §6.5)', () => {
-    const readme = readmes[`${exercise.dir}/README.md`];
-    expect(readme, 'README.md').toBeDefined();
-    const lines = readme.split('\n');
-    expect(lines[0]).toBe(`# ${exercise.meta.id} · ${exercise.meta.title}`);
-    expect(lines[1]).toMatch(/^> ⏱ \d+ min · [🟢🟡🔴] (Beginner|Intermediate|Advanced) · /u);
-    const headings = lines.filter((line) => line.startsWith('## ')).map((line) => line.slice(3));
-    expect(headings).toEqual(README_SECTIONS);
-
-    const hints = section(readme, 'Hints', 'Spoilers');
-    expect(summaries(hints)).toEqual(HINTS);
-    const spoilers = section(readme, 'Spoilers', 'Solutions');
-    expect(spoilers).toContain('> Try first! These sections name the tools and techniques.');
-    expect(summaries(spoilers)).toEqual(SPOILERS);
-    // Everything in the spoiler and hint sections, apart from the intro, is collapsed.
-    const outside = spoilers
-      .replace(/<details>[\s\S]*?<\/details>/g, '')
-      .replace('## Spoilers', '')
-      .replace('> Try first! These sections name the tools and techniques.', '')
-      .trim();
-    expect(outside).toBe('');
-
-    // Short on purpose: learners should start fixing within minutes.
-    const measure = section(readme, 'How to measure', "Contract (don't change these)");
-    expect(summaries(measure), 'How to measure: optional block').toEqual([MEASURE_MORE]);
-    const measureText = visible(measure, 'How to measure');
-    expect(measureText, 'How to measure: one paragraph outside <details>').not.toMatch(/\n\s*\n/);
-    expect(measureText.length, `How to measure: at most ${MEASURE_MAX_CHARS} visible characters`).toBeLessThanOrEqual(MEASURE_MAX_CHARS);
-    const contract = section(readme, "Contract (don't change these)", "What you'll learn");
-    expect(summaries(contract), 'Contract: collapsed list').toEqual([CONTRACT_LIST]);
-    expect(visible(contract, "Contract (don't change these)")).toBe(CONTRACT_INTRO);
-
-    expect(section(readme, 'Solutions', '\0')).toContain(
-      'In the HUD, under **Running**, pick a reference solution to run it in place of your code. Or open `solutions/` (each has a NOTES.md).',
-    );
+  it('has a README.md', () => {
+    expect(readmes[`${exercise.dir}/README.md`], 'README.md').toBeDefined();
   });
+
+  it.each(TEMPLATES.map((template) => [template.file, template] as const))(
+    '%s follows the template (SPEC §6.5), when it exists',
+    (_file, template) => {
+      const readme = readmes[`${exercise.dir}/${template.file}`];
+      if (readme === undefined) return; // Only README.md is required (checked above).
+      if (template.language !== 'en') {
+        expect(exercise.meta.translations?.[template.language], `meta.ts translations.${template.language}`).toBeDefined();
+      }
+      const [heading, contract, learn] = [template.sections[3], template.sections[4], template.sections[5]];
+      const lines = readme.split('\n');
+      expect(lines[0]).toBe(`# ${exercise.meta.id} · ${exerciseTexts(exercise.meta, template.language).title}`);
+      expect(lines[1]).toMatch(template.levelLine);
+      const headings = lines.filter((line) => line.startsWith('## ')).map((line) => line.slice(3));
+      expect(headings).toEqual(template.sections);
+
+      const hints = section(readme, template.sections[7], template.sections[8]);
+      expect(summaries(hints)).toEqual(template.hints);
+      const spoilers = section(readme, template.sections[8], template.sections[9]);
+      expect(spoilers).toContain(template.spoilerIntro);
+      expect(summaries(spoilers)).toEqual(template.spoilers);
+      // Everything in the spoiler section, apart from the intro, is collapsed.
+      expect(visible(spoilers, template.sections[8]).replace(template.spoilerIntro, '').trim()).toBe('');
+
+      // Short on purpose: learners should start fixing within minutes.
+      const measure = section(readme, heading, contract);
+      expect(summaries(measure), `${heading}: optional block`).toEqual([template.measureMore]);
+      const measureText = visible(measure, heading);
+      expect(measureText, `${heading}: one paragraph outside <details>`).not.toMatch(/\n\s*\n/);
+      expect(measureText.length, `${heading}: at most ${MEASURE_MAX_CHARS} visible characters`).toBeLessThanOrEqual(MEASURE_MAX_CHARS);
+      const contractSection = section(readme, contract, learn);
+      expect(summaries(contractSection), `${contract}: collapsed list`).toEqual([template.contractList]);
+      expect(visible(contractSection, contract)).toBe(template.contractIntro);
+
+      expect(section(readme, template.sections[9], '\0')).toContain(template.solutionsLine);
+
+      // A translation says the same as the English README: same goals, same contract.
+      if (template !== ENGLISH) {
+        const english = readmes[`${exercise.dir}/README.md`];
+        const goalRows = (markdown: string, from: string, to: string) =>
+          section(markdown, from, to)
+            .split('\n')
+            .filter((line) => line.startsWith('| ')).length;
+        const bullets = (markdown: string, from: string, to: string) =>
+          section(markdown, from, to)
+            .split('\n')
+            .filter((line) => line.startsWith('- ')).length;
+        expect(goalRows(readme, template.sections[2], heading), 'goal table rows').toBe(
+          goalRows(english, ENGLISH.sections[2], ENGLISH.sections[3]),
+        );
+        expect(bullets(readme, contract, learn), 'contract items').toBe(bullets(english, ENGLISH.sections[4], ENGLISH.sections[5]));
+      }
+    },
+  );
 
   it('keeps problem and solutions apart, with no lint disables and no StrictMode', () => {
     for (const [path, code] of Object.entries(sources)) {
@@ -162,12 +238,14 @@ describe.each(exercises.map((exercise) => [exercise.meta.id, exercise] as const)
   });
 });
 
-it('every module folder has a README with a "# Module N · Title" heading', () => {
+it('every module folder has a README with a "# Module N · Title" heading (and "# Módulo N · …" in README.es.md)', () => {
   const folders = new Set(exercises.map((exercise) => exercise.moduleFolderName));
   for (const folder of folders) {
-    const readme = moduleReadmes[`/src/exercises/${folder}/README.md`];
-    expect(readme, `${folder}/README.md`).toBeDefined();
-    expect(readme.split('\n')[0]).toMatch(/^# Module \d+ · .+/);
+    expect(moduleReadmes[`/src/exercises/${folder}/README.md`], `${folder}/README.md`).toBeDefined();
+    for (const template of TEMPLATES) {
+      const readme = moduleReadmes[`/src/exercises/${folder}/${template.file}`];
+      if (readme !== undefined) expect(readme.split('\n')[0], `${folder}/${template.file}`).toMatch(template.moduleHeading);
+    }
   }
 });
 

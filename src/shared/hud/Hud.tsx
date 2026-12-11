@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { apiConfig, describeLatency, type Latency } from '../api/config';
 import { getMockApiMode } from '../api/mode';
 import { requestLog, type RequestLogEntry } from '../api/requestLog';
 import { perfRegistry, type PerfSnapshot } from '../perf/registry';
+import { formatNumber, useLanguage } from '../i18n';
 import { readStorage, writeStorage } from '../storage';
 import { hudBridge, type HudExercise } from './bridge';
 import { renderHighlighter } from './highlight/highlighter';
@@ -33,13 +35,14 @@ function read(): Readings {
   };
 }
 
-const LATENCY_PRESETS: { label: string; value: Latency | 'default' }[] = [
-  { label: 'Exercise default', value: 'default' },
-  { label: '0 ms', value: 0 },
-  { label: '150 ms', value: 150 },
-  { label: '600 ms', value: 600 },
-  { label: '1500 ms', value: 1500 },
-  { label: 'Random 100–900 ms', value: [100, 900] },
+/** `id` is the <option> value; the label is translated. */
+const LATENCY_PRESETS: { id: string; value: Latency | 'default' }[] = [
+  { id: 'default', value: 'default' },
+  { id: '0', value: 0 },
+  { id: '150', value: 150 },
+  { id: '600', value: 600 },
+  { id: '1500', value: 1500 },
+  { id: 'random-100-900', value: [100, 900] },
 ];
 
 const ERROR_RATES = [0, 0.1, 0.25, 0.5];
@@ -63,6 +66,7 @@ function useApiSettings() {
 }
 
 export function Hud() {
+  const { t } = useTranslation();
   const bridge = useSyncExternalStore(hudBridge.subscribe, hudBridge.getState, hudBridge.getState);
   const [open, setOpen] = useState(() => readStorage('hud:open', true));
   const [position, setPosition] = useState<Position>(() => clampPosition(readStorage('hud:position', defaultPosition())));
@@ -137,14 +141,14 @@ export function Hud() {
 
   if (!open) {
     return (
-      <button type="button" data-perf-hud className={styles.pill} onClick={() => toggle(true)} title="Show the Perf HUD (Alt+P)">
-        Perf HUD <kbd>Alt+P</kbd>
+      <button type="button" data-perf-hud className={styles.pill} onClick={() => toggle(true)} title={t('hud.show')}>
+        {t('hud.label')} <kbd>Alt+P</kbd>
       </button>
     );
   }
 
   return (
-    <aside data-perf-hud className={styles.panel} style={{ left: position.x, top: position.y, width: PANEL_WIDTH }} aria-label="Perf HUD">
+    <aside data-perf-hud className={styles.panel} style={{ left: position.x, top: position.y, width: PANEL_WIDTH }} aria-label={t('hud.label')}>
       <header
         className={styles.header}
         onPointerDown={onPointerDown}
@@ -152,12 +156,12 @@ export function Hud() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        <span className={styles.title}>Perf HUD</span>
+        <span className={styles.title}>{t('hud.label')}</span>
         <span className={styles.headerActions}>
-          <button type="button" className={styles.textButton} onClick={resetCounters} title="Reset counters">
-            Reset
+          <button type="button" className={styles.textButton} onClick={resetCounters} title={t('hud.resetTitle')}>
+            {t('hud.reset')}
           </button>
-          <button type="button" className={styles.iconButton} onClick={() => toggle(false)} aria-label="Hide the Perf HUD (Alt+P)">
+          <button type="button" className={styles.iconButton} onClick={() => toggle(false)} aria-label={t('hud.hide')}>
             ×
           </button>
         </span>
@@ -169,13 +173,14 @@ export function Hud() {
         <RequestsSection count={readings.requestCount} last={readings.lastRequests} />
         <VitalsSection vitals={readings.vitals} />
         <ApiSection exercise={bridge.exercise} />
-        <p className={styles.tip}>Tip: enable 4× CPU throttling in DevTools → Performance.</p>
+        <p className={styles.tip}>{t('hud.tip')}</p>
       </div>
     </aside>
   );
 }
 
 function VersionSwitch({ exercise }: { exercise: HudExercise }) {
+  const { t } = useTranslation();
   const consentKey = `solution-consent:${exercise.id}`;
   const [pending, setPending] = useState<string | null>(null);
   const [consented, setConsented] = useState(() => readStorage(consentKey, false));
@@ -200,27 +205,28 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
 
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Running · {exercise.id}</h2>
-      <div className={styles.versions} role="radiogroup" aria-label="Which code is running">
+      <h2 className={styles.sectionTitle}>{t('hud.running', { id: exercise.id })}</h2>
+      <div className={styles.versions} role="radiogroup" aria-label={t('hud.whichCode')}>
         <button
           type="button"
           role="radio"
           aria-checked={current === problem.version}
-          aria-label="Your code (problem)"
+          aria-label={t('hud.yourCodeLabel')}
           className={current === problem.version ? styles.versionMineActive : styles.versionMine}
           onClick={() => choose(problem.version)}
         >
           <span className={styles.radioDot} aria-hidden="true" />
           <span className={styles.versionText}>
-            <span className={styles.versionLabel}>Your code</span>
-            <span className={styles.versionDetail}>problem/ · the folder you edit</span>
+            <span className={styles.versionLabel}>{t('hud.yourCode')}</span>
+            <span className={styles.versionDetail}>{t('hud.yourCodeDetail')}</span>
           </span>
         </button>
 
         {solutions.length > 0 ? (
           <div className={styles.solutionsGroup}>
             <p className={styles.solutionsHeading}>
-              Reference solutions <span className={styles.spoilerTag}>{consented ? 'spoilers' : '🔒 spoilers'}</span>
+              {t('hud.solutions')}{' '}
+              <span className={styles.spoilerTag}>{consented ? t('hud.spoilers') : `🔒 ${t('hud.spoilers')}`}</span>
             </p>
             {solutions.map((item, index) => (
               <button
@@ -229,18 +235,22 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
                 role="radio"
                 aria-checked={current === item.version}
                 // The title names the fix, so it stays hidden until the learner chooses to see solutions.
-                aria-label={consented ? `Solution ${index + 1}: ${item.label}` : `Solution ${index + 1} (hidden)`}
+                aria-label={
+                  consented
+                    ? t('hud.solutionLabel', { number: index + 1, title: item.label })
+                    : t('hud.solutionHiddenLabel', { number: index + 1 })
+                }
                 className={current === item.version ? styles.versionSolutionActive : styles.versionSolution}
                 onClick={() => choose(item.version)}
                 title={consented ? item.label : undefined}
               >
                 <span className={styles.radioDot} aria-hidden="true" />
                 <span className={styles.versionText}>
-                  <span className={styles.versionDetail}>Solution {index + 1}</span>
+                  <span className={styles.versionDetail}>{t('hud.solution', { number: index + 1 })}</span>
                   {consented ? (
                     <span className={styles.versionLabel}>{item.label}</span>
                   ) : (
-                    <span className={styles.versionHidden}>Name hidden until you choose to see solutions</span>
+                    <span className={styles.versionHidden}>{t('hud.solutionHidden')}</span>
                   )}
                 </span>
               </button>
@@ -250,14 +260,14 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
       </div>
 
       {pending ? (
-        <div className={styles.confirm} role="alertdialog" aria-label="Show a solution?">
-          <p>Show a solution? You can keep trying first.</p>
+        <div className={styles.confirm} role="alertdialog" aria-label={t('hud.confirmLabel')}>
+          <p>{t('hud.confirm')}</p>
           <div className={styles.confirmActions}>
             <button type="button" className={styles.primaryButton} onClick={confirm}>
-              Show solution
+              {t('hud.showSolution')}
             </button>
             <button type="button" className={styles.textButton} onClick={() => setPending(null)}>
-              Keep trying
+              {t('hud.keepTrying')}
             </button>
           </div>
         </div>
@@ -266,10 +276,10 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
       {runningSolution >= 0 ? (
         <div className={styles.solutionBanner} role="status">
           <span>
-            Showing <strong>solution {runningSolution + 1}</strong>, not your code.
+            <Trans i18nKey="hud.showingSolution" values={{ number: runningSolution + 1 }} components={{ strong: <strong /> }} />
           </span>
           <button type="button" className={styles.textButton} onClick={() => choose(problem.version)}>
-            Back to your code
+            {t('hud.backToYourCode')}
           </button>
         </div>
       ) : null}
@@ -278,11 +288,12 @@ function VersionSwitch({ exercise }: { exercise: HudExercise }) {
 }
 
 function HighlightSwitch() {
+  const { t } = useTranslation();
   const enabled = useSyncExternalStore(renderHighlighter.subscribe, renderHighlighter.isEnabled, renderHighlighter.isEnabled);
   return (
     <>
       <label className={styles.switchRow}>
-        <span>Highlight renders</span>
+        <span>{t('hud.highlight')}</span>
         <input
           type="checkbox"
           role="switch"
@@ -293,9 +304,14 @@ function HighlightSwitch() {
       </label>
       {enabled ? (
         <p className={styles.note}>
-          Every component that renders gets an outline: <span className={styles.once}>once</span>,{' '}
-          <span className={styles.few}>2–4×</span>, <span className={styles.many}>5×+</span> in a row. Drawing them takes time
-          too, so turn this off when you read timings.
+          <Trans
+            i18nKey="hud.highlightNote"
+            components={{
+              once: <span className={styles.once} />,
+              few: <span className={styles.few} />,
+              many: <span className={styles.many} />,
+            }}
+          />
         </p>
       ) : null}
     </>
@@ -303,29 +319,31 @@ function HighlightSwitch() {
 }
 
 function RendersSection({ perf }: { perf: PerfSnapshot }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
   const commits = Object.entries(perf.commits).sort((a, b) => b[1] - a[1]);
   const calls = Object.entries(perf.calls).sort((a, b) => b[1] - a[1]);
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Render commits</h2>
+      <h2 className={styles.sectionTitle}>{t('hud.renderCommits')}</h2>
       <HighlightSwitch />
-      {commits.length === 0 ? <p className={styles.empty}>No tracked renders yet.</p> : null}
+      {commits.length === 0 ? <p className={styles.empty}>{t('hud.noRenders')}</p> : null}
       <ul className={styles.list}>
         {commits.map(([name, count]) => (
           <li key={name} className={styles.row}>
             <span className={styles.name}>{name}</span>
-            <span className={styles.value}>{count.toLocaleString('en-US')}</span>
+            <span className={styles.value}>{formatNumber(count, language)}</span>
           </li>
         ))}
       </ul>
       {calls.length > 0 ? (
         <>
-          <h2 className={styles.sectionTitle}>Tracked calls</h2>
+          <h2 className={styles.sectionTitle}>{t('hud.trackedCalls')}</h2>
           <ul className={styles.list}>
             {calls.map(([name, count]) => (
               <li key={name} className={styles.row}>
                 <span className={styles.name}>{name}()</span>
-                <span className={styles.value}>{count.toLocaleString('en-US')}</span>
+                <span className={styles.value}>{formatNumber(count, language)}</span>
               </li>
             ))}
           </ul>
@@ -342,12 +360,13 @@ function statusClass(entry: RequestLogEntry): string {
 }
 
 function RequestsSection({ count, last }: { count: number; last: RequestLogEntry[] }) {
+  const { t } = useTranslation();
   return (
     <section className={styles.section}>
       <h2 className={styles.sectionTitle}>
-        Requests <span className={styles.count}>{count}</span>
+        {t('hud.requests')} <span className={styles.count}>{count}</span>
       </h2>
-      {last.length === 0 ? <p className={styles.empty}>No requests yet.</p> : null}
+      {last.length === 0 ? <p className={styles.empty}>{t('hud.noRequests')}</p> : null}
       <ol className={styles.requests}>
         {last.map((entry) => (
           <li key={entry.id} className={styles.request}>
@@ -366,33 +385,34 @@ function RequestsSection({ count, last }: { count: number; last: RequestLogEntry
 }
 
 function VitalsSection({ vitals }: { vitals: VitalsSnapshot }) {
+  const { t } = useTranslation();
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Responsiveness</h2>
+      <h2 className={styles.sectionTitle}>{t('hud.responsiveness')}</h2>
       <ul className={styles.list}>
         <li className={styles.row}>
-          <span className={styles.name}>FPS (lowest since reset)</span>
+          <span className={styles.name}>{t('hud.fps')}</span>
           <span className={styles.value}>
             {vitals.fps ?? '–'} <span className={styles.muted}>({vitals.minFps ?? '–'})</span>
           </span>
         </li>
         <li className={styles.row}>
-          <span className={styles.name}>Long tasks · longest</span>
+          <span className={styles.name}>{t('hud.longTasks')}</span>
           <span className={styles.value}>
-            {vitals.longTasksSupported ? `${vitals.longTaskCount} · ${vitals.longestTaskMs} ms` : 'Chromium only'}
+            {vitals.longTasksSupported ? `${vitals.longTaskCount} · ${vitals.longestTaskMs} ms` : t('hud.chromiumOnly')}
           </span>
         </li>
         <li className={styles.row}>
-          <span className={styles.name}>Slowest interaction</span>
+          <span className={styles.name}>{t('hud.slowestInteraction')}</span>
           <span className={styles.value}>{vitals.slowest ? `${vitals.slowest.durationMs} ms` : '–'}</span>
         </li>
         {vitals.slowest ? (
           <li className={styles.detail}>
-            {vitals.slowest.type} on {vitals.slowest.target}
+            {t('hud.interactionOn', { type: vitals.slowest.type, target: vitals.slowest.target })}
           </li>
         ) : null}
         <li className={styles.row}>
-          <span className={styles.name}>INP (whole visit)</span>
+          <span className={styles.name}>{t('hud.inp')}</span>
           <span className={vitals.inpMs !== null && vitals.inpMs > 200 ? styles.valueBad : styles.value}>
             {vitals.inpMs === null ? '–' : `${vitals.inpMs} ms`}
           </span>
@@ -403,40 +423,41 @@ function VitalsSection({ vitals }: { vitals: VitalsSnapshot }) {
 }
 
 function ApiSection({ exercise }: { exercise: HudExercise | null }) {
+  const { t } = useTranslation();
   const settings = useApiSettings();
   const preset =
     LATENCY_PRESETS.find((item) => item.value !== 'default' && sameLatency(item.value, settings.latencyMs)) ?? null;
-  const selectedLatency = exercise && sameLatency(exercise.defaultApi.latencyMs, settings.latencyMs) ? 'Exercise default' : (preset?.label ?? 'custom');
+  const selectedLatency = exercise && sameLatency(exercise.defaultApi.latencyMs, settings.latencyMs) ? 'default' : (preset?.id ?? 'custom');
+
+  const presetLabel = (value: Latency | 'default') => {
+    if (value === 'default') return exercise ? t('hud.exerciseDefaultWith', { latency: describeLatency(exercise.defaultApi.latencyMs) }) : t('hud.exerciseDefault');
+    return typeof value === 'number' ? describeLatency(value) : t('hud.random', { min: value[0], max: value[1] });
+  };
 
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Fake API</h2>
-      {getMockApiMode() === 'in-page' ? (
-        <p className={styles.note}>
-          Running inside the page (no service worker here), so DevTools → Network won't list these requests. The Requests
-          panel above still does. To see them in DevTools, open the app in its own browser tab.
-        </p>
-      ) : null}
+      <h2 className={styles.sectionTitle}>{t('hud.fakeApi')}</h2>
+      {getMockApiMode() === 'in-page' ? <p className={styles.note}>{t('hud.inPage')}</p> : null}
       <label className={styles.control}>
-        <span>Latency</span>
+        <span>{t('hud.latency')}</span>
         <select
           value={selectedLatency}
           onChange={(event) => {
-            const item = LATENCY_PRESETS.find((option) => option.label === event.target.value);
+            const item = LATENCY_PRESETS.find((option) => option.id === event.target.value);
             if (!item) return;
             apiConfig.set({ latencyMs: item.value === 'default' ? (exercise?.defaultApi.latencyMs ?? 0) : item.value });
           }}
         >
           {LATENCY_PRESETS.filter((item) => item.value !== 'default' || exercise).map((item) => (
-            <option key={item.label} value={item.label}>
-              {item.value === 'default' && exercise ? `Exercise default (${describeLatency(exercise.defaultApi.latencyMs)})` : item.label}
+            <option key={item.id} value={item.id}>
+              {presetLabel(item.value)}
             </option>
           ))}
           {selectedLatency === 'custom' ? <option value="custom">{describeLatency(settings.latencyMs)}</option> : null}
         </select>
       </label>
       <label className={styles.control}>
-        <span>Error rate</span>
+        <span>{t('hud.errorRate')}</span>
         <select value={String(settings.errorRate)} onChange={(event) => apiConfig.set({ errorRate: Number(event.target.value) })}>
           {ERROR_RATES.map((rate) => (
             <option key={rate} value={String(rate)}>

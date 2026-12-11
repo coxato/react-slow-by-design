@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Alert } from '@shared/ui';
 import { readStorage, writeStorage } from '@shared/storage';
 import { WORKSPACE_LINKS } from './onlineDemo';
@@ -8,6 +9,7 @@ const STORAGE_KEY = 'online-demo-banner-closed';
 
 /** Tells visitors of the hosted demo where they can actually fix the exercises. */
 export function OnlineDemoBanner() {
+  const { t } = useTranslation();
   const [closed, setClosed] = useState(() => readStorage(STORAGE_KEY, false));
   if (closed) return null;
 
@@ -18,30 +20,29 @@ export function OnlineDemoBanner() {
 
   return (
     <div className={styles.wrapper}>
-      <Alert title="You're viewing the online demo" icon="ℹ" onClose={close}>
+      <Alert title={t('banner.title')} icon="ℹ" onClose={close} closeLabel={t('common.close')}>
         <p className={styles.text}>
-          Here you can feel how slow each screen is and measure it with the Perf HUD. To fix the problems in the real code and
-          run <code>npm run check</code>, get your own copy:
+          <Trans i18nKey="banner.text" components={{ code: <code /> }} />
         </p>
         <ul className={styles.links}>
           <li>
             <a href={WORKSPACE_LINKS.stackblitz} target="_blank" rel="noreferrer">
-              Open in StackBlitz
+              {t('banner.stackblitz')}
             </a>
           </li>
           <li>
             <a href={WORKSPACE_LINKS.codespaces} target="_blank" rel="noreferrer">
-              Open in GitHub Codespaces
+              {t('banner.codespaces')}
             </a>
           </li>
           <li>
             <a href={WORKSPACE_LINKS.fork} target="_blank" rel="noreferrer">
-              Fork on GitHub
+              {t('banner.fork')}
             </a>
           </li>
           <li>
             <a href={WORKSPACE_LINKS.quickStart} target="_blank" rel="noreferrer">
-              Clone and run locally
+              {t('banner.local')}
             </a>
           </li>
         </ul>

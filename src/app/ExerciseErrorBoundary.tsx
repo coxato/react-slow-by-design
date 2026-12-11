@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Translation } from 'react-i18next';
 import styles from './ExercisePage.module.css';
 
 interface State {
@@ -19,12 +20,17 @@ export class ExerciseErrorBoundary extends Component<{ children: ReactNode }, St
 
   render() {
     if (!this.state.error) return this.props.children;
+    const { message } = this.state.error;
     return (
-      <div className={styles.crash} role="alert">
-        <h2>The exercise crashed</h2>
-        <pre>{this.state.error.message}</pre>
-        <p>Fix the error and save: the page reloads. The console has the full stack.</p>
-      </div>
+      <Translation>
+        {(t) => (
+          <div className={styles.crash} role="alert">
+            <h2>{t('exercise.crashed')}</h2>
+            <pre>{message}</pre>
+            <p>{t('exercise.crashHelp')}</p>
+          </div>
+        )}
+      </Translation>
     );
   }
 }

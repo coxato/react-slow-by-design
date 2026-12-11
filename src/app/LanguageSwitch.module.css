@@ -1,0 +1,29 @@
+.switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+}
+
+.option,
+.active {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: calc(var(--radius-2) - 2px);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.active {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}

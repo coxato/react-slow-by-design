@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, type ComponentType } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { Badge, Spinner } from '@shared/ui';
-import { DIFFICULTY_ICON, DIFFICULTY_LABEL } from '@shared/exercise';
+import { DIFFICULTY_ICON, exerciseTexts, solutionTexts } from '@shared/exercise';
+import { useLanguage } from '@shared/i18n';
 import { hudBridge } from '@shared/hud/bridge';
 import { readStorage, writeStorage } from '@shared/storage';
 import { findExercise, PROBLEM_VERSION, versionsOf, type ExerciseEntry } from './catalog';
 import { ExerciseErrorBoundary } from './ExerciseErrorBoundary';
+import { LanguageSwitch } from './LanguageSwitch';
 import { NotFound } from './NotFound';
 import { setExerciseDone, useProgress } from './progress';
 import { ReadmePanel } from './ReadmePanel';
@@ -14,8 +17,9 @@ import styles from './ExercisePage.module.css';
 
 export function ExercisePage() {
   const { id } = useParams();
+  const { t } = useTranslation();
   const exercise = findExercise(id);
-  if (!exercise) return <NotFound message={`There is no exercise "${id}".`} />;
+  if (!exercise) return <NotFound message={t('notFound.exercise', { id })} />;
   return <ExerciseView key={exercise.meta.id} exercise={exercise} />;
 }
 
@@ -26,8 +30,11 @@ interface LoadedVersion {
 
 function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
   const { meta } = exercise;
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const texts = exerciseTexts(meta, language);
   const [searchParams, setSearchParams] = useSearchParams();
-  const versions = useMemo(() => versionsOf(exercise), [exercise]);
+  const versions = useMemo(() => versionsOf(exercise, language), [exercise, language]);
   const requested = searchParams.get('v') ?? PROBLEM_VERSION;
   const version = versions.some((item) => item.version === requested) ? requested : PROBLEM_VERSION;
   const solution = exercise.solutions.find((item) => item.version === version);
@@ -67,10 +74,10 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
 
   useEffect(() => {
     hudBridge.setExercise(
-      { id: meta.id, title: meta.title, versions, currentVersion: version, defaultApi: meta.api },
+      { id: meta.id, title: texts.title, versions, currentVersion: version, defaultApi: meta.api },
       selectVersion,
     );
-  }, [meta, versions, version, selectVersion]);
+  }, [meta, texts.title, versions, version, selectVersion]);
 
   useEffect(
     () => () => {
@@ -87,8 +94,8 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
 
   const Component = loaded?.version === version ? loaded.Component : null;
   const isDone = Boolean(progress[meta.id]);
-  // The same element across shell re-renders (panel, "Done"), so React skips
-  // the exercise and its render counts stay the learner's own.
+  // The same element across shell re-renders (language, panel, "Done"), so
+  // React skips the exercise and its render counts stay the learner's own.
   const stage = useMemo(
     () =>
       Component ? (
@@ -103,38 +110,42 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
     <div className={styles.layout}>
       <header className={styles.header}>
         <Link to="/" className={styles.back}>
-          ← All exercises
+          {t('exercise.back')}
         </Link>
         <h1 className={styles.title}>
-          <span className={styles.id}>{meta.id}</span> {meta.title}
+          <span className={styles.id}>{meta.id}</span> {texts.title}
         </h1>
         <span className={styles.badges}>
           <Badge>
-            {DIFFICULTY_ICON[meta.difficulty]} {DIFFICULTY_LABEL[meta.difficulty]}
+            {DIFFICULTY_ICON[meta.difficulty]} {t(`difficulty.${meta.difficulty}`)}
           </Badge>
           <Badge>⏱ {meta.minutes} min</Badge>
           {version !== PROBLEM_VERSION && solution ? (
             <Badge tone="warning">
-              Showing solution {exercise.solutions.indexOf(solution) + 1}: {solution.meta.title}
+              {t('exercise.showingSolution', {
+                number: exercise.solutions.indexOf(solution) + 1,
+                title: solutionTexts(solution.meta, language).title,
+              })}
             </Badge>
           ) : null}
         </span>
         <span className={styles.actions}>
           <label className={styles.done}>
             <input type="checkbox" checked={isDone} onChange={(event) => setExerciseDone(meta.id, event.target.checked)} />
-            Done
+            {t('exercise.done')}
           </label>
           <button type="button" className={styles.panelToggle} onClick={togglePanel} aria-expanded={panelOpen}>
-            {panelOpen ? 'Hide instructions' : 'Show instructions'}
+            {panelOpen ? t('exercise.hideInstructions') : t('exercise.showInstructions')}
           </button>
+          <LanguageSwitch />
         </span>
       </header>
 
       <div className={panelOpen ? styles.bodyWithPanel : styles.body}>
-        <section className={styles.exercise} aria-label="Exercise">
+        <section className={styles.exercise} aria-label={t('exercise.region')}>
           {stage ?? (
             <div className={styles.loading}>
-              <Spinner size="large" />
+              <Spinner size="large" label={t('common.loading')} />
             </div>
           )}
         </section>

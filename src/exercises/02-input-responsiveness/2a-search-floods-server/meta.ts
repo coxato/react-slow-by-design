@@ -13,4 +13,11 @@ export default defineExercise({
   verification: 'automated',
   helpfulToKnow: ['4a'],
   api: { latencyMs: [100, 900], errorRate: 0 },
+  translations: {
+    es: {
+      title: 'El buscador que inunda el servidor',
+      summary: 'Cada pulsación envía una petición, y las respuestas antiguas sobrescriben a las nuevas.',
+      tryIt: 'Escribe **wireless headphones** en el buscador a velocidad normal. Mira **Peticiones** en el HUD, y la lista de resultados mientras escribes y cuando paras.',
+    },
+  },
 });

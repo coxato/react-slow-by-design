@@ -249,6 +249,8 @@ The checks rely on a few names in the code. Each one has a `Keep:` comment next 
 Use the Problem/Solution switch in the HUD, or open `solutions/` (each has a NOTES.md).
 ```
 
+**Translations.** An optional `README.es.md` (Spanish, Spain) follows the same template with Spanish headings, plus `translations.es` in `meta.ts`. Only instructions and HUD/app labels are translated; code and check output stay in English. Details in CONTRIBUTING.md.
+
 **Visibility rules**
 - Everything outside `<details>` must not name the fix: no library names that are the answer, no hook names that are the answer, no technique names that are the answer (e.g. in 2a, visible text never says "debounce").
 - Module READMEs may name the module's techniques in general (that's the module's topic), but never say which exercise uses which.

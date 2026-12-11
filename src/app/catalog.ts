@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { ExerciseMeta, SolutionMeta } from '@shared/exercise';
+import { solutionTexts, type ExerciseMeta, type SolutionMeta, type TranslatedLanguage } from '@shared/exercise';
 
 /**
  * Finds every exercise, solution and README with `import.meta.glob`.
@@ -15,8 +15,18 @@ const solutionMetaModules = import.meta.glob<SolutionMeta>('/src/exercises/*/*/s
   import: 'default',
 });
 const solutionModules = import.meta.glob<{ default: ComponentType }>('/src/exercises/*/*/solutions/*/index.tsx');
-const readmeModules = import.meta.glob<string>('/src/exercises/*/*/README.md', { query: '?raw', import: 'default' });
-const moduleReadmes = import.meta.glob<string>('/src/exercises/*/README.md', { query: '?raw', import: 'default', eager: true });
+// README.md in English, README.es.md (optional) in Spanish.
+const readmeModules = import.meta.glob<string>('/src/exercises/*/*/README{,.es}.md', { query: '?raw', import: 'default' });
+const moduleReadmes = import.meta.glob<string>('/src/exercises/*/README{,.es}.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+/** `README.md` for English, `README.es.md` for Spanish. */
+export function readmeFileName(language: string): string {
+  return language === 'en' ? 'README.md' : `README.${language}.md`;
+}
 
 export const PROBLEM_VERSION = 'problem';
 
@@ -37,7 +47,8 @@ export interface ExerciseEntry {
   moduleFolderName: string;
   loadProblem: Loader;
   solutions: SolutionEntry[];
-  loadReadme: () => Promise<string>;
+  /** The README in `language`, or the English one when it has no translation (`translated: false`). */
+  loadReadme: (language: string) => Promise<{ markdown: string; translated: boolean }>;
 }
 
 export interface ModuleEntry {
@@ -45,6 +56,8 @@ export interface ModuleEntry {
   folderName: string;
   title: string;
   description: string;
+  /** From the module's `README.<lang>.md`, when it exists. */
+  translations: Partial<Record<TranslatedLanguage, { title: string; description: string }>>;
   exercises: ExerciseEntry[];
 }
 
@@ -74,7 +87,12 @@ function buildExercises(): ExerciseEntry[] {
         moduleFolderName: parts[parts.length - 2],
         loadProblem: problemModules[`${dir}/problem/index.tsx`],
         solutions,
-        loadReadme: readmeModules[`${dir}/README.md`] ?? (() => Promise.resolve('')),
+        loadReadme: async (language: string) => {
+          const translated = language !== 'en' ? readmeModules[`${dir}/${readmeFileName(language)}`] : undefined;
+          if (translated) return { markdown: await translated(), translated: true };
+          const english = readmeModules[`${dir}/README.md`];
+          return { markdown: english ? await english() : '', translated: language === 'en' };
+        },
       };
     })
     .filter((entry) => Boolean(entry.loadProblem))
@@ -85,7 +103,7 @@ function buildExercises(): ExerciseEntry[] {
 function parseModuleReadme(markdown: string): { title: string; description: string } {
   const lines = markdown.split('\n');
   const heading = lines.find((line) => line.startsWith('# ')) ?? '';
-  const title = heading.replace(/^#\s+/, '').replace(/^Module\s+\d+\s*·\s*/, '');
+  const title = heading.replace(/^#\s+/, '').replace(/^(Module|Módulo)\s+\d+\s*·\s*/, '');
   const start = lines.indexOf(heading) + 1;
   const paragraph: string[] = [];
   for (const line of lines.slice(start)) {
@@ -111,21 +129,23 @@ export const modules: ModuleEntry[] = (() => {
     .map(([folderName, moduleExercises]) => {
       const readme = moduleReadmes[`/src/exercises/${folderName}/README.md`] ?? '';
       const { title, description } = parseModuleReadme(readme);
+      const spanish = moduleReadmes[`/src/exercises/${folderName}/README.es.md`];
       return {
         number: Number.parseInt(folderName, 10),
         folderName,
         title: title || folderName,
         description,
+        translations: spanish ? { es: parseModuleReadme(spanish) } : {},
         exercises: moduleExercises,
       };
     })
     .sort((a, b) => a.number - b.number);
 })();
 
-/** All versions of an exercise for the HUD switch: problem first, then solutions. */
-export function versionsOf(exercise: ExerciseEntry): { version: string; label: string }[] {
+/** All versions of an exercise for the HUD switch: problem first, then solutions (titles in `language`). */
+export function versionsOf(exercise: ExerciseEntry, language = 'en'): { version: string; label: string }[] {
   return [
     { version: PROBLEM_VERSION, label: 'Problem' },
-    ...exercise.solutions.map((solution) => ({ version: solution.version, label: solution.meta.title })),
+    ...exercise.solutions.map((solution) => ({ version: solution.version, label: solutionTexts(solution.meta, language).title })),
   ];
 }

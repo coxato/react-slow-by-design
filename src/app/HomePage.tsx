@@ -1,12 +1,21 @@
+import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Badge } from '@shared/ui';
-import { DIFFICULTY_ICON, DIFFICULTY_LABEL } from '@shared/exercise';
-import { modules } from './catalog';
+import { DIFFICULTY_ICON, exerciseTexts } from '@shared/exercise';
+import { useLanguage, type Language } from '@shared/i18n';
+import { modules, type ModuleEntry } from './catalog';
+import { LanguageSwitch } from './LanguageSwitch';
 import { useProgress } from './progress';
 import { REPOSITORY_URL } from './repo';
 import styles from './HomePage.module.css';
 
+function moduleTexts(module: ModuleEntry, language: Language) {
+  return (language === 'en' ? undefined : module.translations[language]) ?? { title: module.title, description: module.description };
+}
+
 export function HomePage() {
+  const { t } = useTranslation();
+  const language = useLanguage();
   const progress = useProgress();
   const total = modules.reduce((sum, module) => sum + module.exercises.length, 0);
   const done = modules.reduce((sum, module) => sum + module.exercises.filter((exercise) => progress[exercise.meta.id]).length, 0);
@@ -14,62 +23,68 @@ export function HomePage() {
   return (
     <main className={styles.page}>
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>React Slow by Design</p>
-        <h1 className={styles.title}>Every screen here is slow on purpose.</h1>
+        <div className={styles.topBar}>
+          <p className={styles.eyebrow}>React Slow by Design</p>
+          <LanguageSwitch />
+        </div>
+        <h1 className={styles.title}>{t('home.title')}</h1>
         <p className={styles.lead}>
-          Feel the problem in the browser, measure it with the Perf HUD, fix it in the exercise's <code>problem/</code> folder,
-          verify it with <code>npm run check &lt;id&gt;</code>, then compare with the reference solutions in the HUD.
+          <Trans i18nKey="home.lead" components={{ code: <code /> }} />
         </p>
         <p className={styles.meta}>
-          <span>
-            Progress: {done} / {total}
-          </span>
+          <span>{t('home.progress', { done, total })}</span>
           <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">
-            GitHub repository
+            {t('home.repository')}
           </a>
         </p>
       </header>
 
-      {modules.map((module) => (
-        <section key={module.folderName} className={styles.module} aria-labelledby={`module-${module.number}`}>
-          <h2 id={`module-${module.number}`} className={styles.moduleTitle}>
-            <span className={styles.moduleNumber}>Module {module.number}</span> {module.title}
-          </h2>
-          {module.description ? <p className={styles.moduleDescription}>{module.description}</p> : null}
-          <ul className={styles.grid}>
-            {module.exercises.map(({ meta }) => (
-              <li key={meta.id}>
-                <Link to={`/exercises/${meta.id}`} className={styles.card}>
-                  <span className={styles.cardTop}>
-                    <span className={styles.id}>{meta.id}</span>
-                    {progress[meta.id] ? (
-                      <Badge tone="success" aria-label="Done">
-                        ✓ Done
-                      </Badge>
-                    ) : null}
-                  </span>
-                  <span className={styles.cardTitle}>{meta.title}</span>
-                  <span className={styles.summary}>{meta.summary}</span>
-                  <span className={styles.badges}>
-                    <Badge>
-                      {DIFFICULTY_ICON[meta.difficulty]} {DIFFICULTY_LABEL[meta.difficulty]}
-                    </Badge>
-                    <Badge>⏱ {meta.minutes} min</Badge>
-                    {meta.verification === 'mixed' ? <Badge tone="info">Partly manual</Badge> : null}
-                  </span>
-                  <span className={styles.tags}>
-                    {meta.tags.map((tag) => (
-                      <span key={tag} className={styles.tag}>
-                        #{tag}
+      {modules.map((module) => {
+        const texts = moduleTexts(module, language);
+        return (
+          <section key={module.folderName} className={styles.module} aria-labelledby={`module-${module.number}`}>
+            <h2 id={`module-${module.number}`} className={styles.moduleTitle}>
+              <span className={styles.moduleNumber}>{t('home.module', { number: module.number })}</span> {texts.title}
+            </h2>
+            {texts.description ? <p className={styles.moduleDescription}>{texts.description}</p> : null}
+            <ul className={styles.grid}>
+              {module.exercises.map(({ meta }) => {
+                const { title, summary } = exerciseTexts(meta, language);
+                return (
+                  <li key={meta.id}>
+                    <Link to={`/exercises/${meta.id}`} className={styles.card}>
+                      <span className={styles.cardTop}>
+                        <span className={styles.id}>{meta.id}</span>
+                        {progress[meta.id] ? (
+                          <Badge tone="success" aria-label={t('home.doneLabel')}>
+                            {t('home.done')}
+                          </Badge>
+                        ) : null}
                       </span>
-                    ))}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                      <span className={styles.cardTitle}>{title}</span>
+                      <span className={styles.summary}>{summary}</span>
+                      <span className={styles.badges}>
+                        <Badge>
+                          {DIFFICULTY_ICON[meta.difficulty]} {t(`difficulty.${meta.difficulty}`)}
+                        </Badge>
+                        <Badge>⏱ {meta.minutes} min</Badge>
+                        {meta.verification === 'mixed' ? <Badge tone="info">{t('home.partlyManual')}</Badge> : null}
+                      </span>
+                      <span className={styles.tags}>
+                        {meta.tags.map((tag) => (
+                          <span key={tag} className={styles.tag}>
+                            #{tag}
+                          </span>
+                        ))}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </main>
   );
 }
