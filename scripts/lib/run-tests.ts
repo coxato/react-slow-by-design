@@ -46,8 +46,15 @@ function fileResult(module: TestModule): FileResult {
   };
 }
 
+/** First line of the error and of each `cause` below it, e.g. "Failed to start worker ← <why>". */
 function errorText(error: unknown): string {
-  return firstLine(error instanceof Error ? error.message : String(error));
+  const lines: string[] = [];
+  let current: unknown = error;
+  while (current !== undefined && current !== null && lines.length < 5) {
+    lines.push(firstLine(current instanceof Error ? current.message : String(current)));
+    current = current instanceof Error ? current.cause : undefined;
+  }
+  return lines.join('\n    ← ');
 }
 
 async function runOnce(files: string[], projects: string[], pool?: 'threads') {
@@ -83,6 +90,7 @@ export async function runTests(files: string[], projects: string[]): Promise<Fil
   }
   if (run.results.length === 0) {
     for (const error of run.errors) console.error(`Vitest: ${error}`);
+    if (run.errors.length > 0) console.error(`(Node ${process.version})`);
   }
   return run.results.sort((a, b) => a.file.localeCompare(b.file));
 }
