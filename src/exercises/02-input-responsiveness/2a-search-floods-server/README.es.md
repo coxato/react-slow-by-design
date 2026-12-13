@@ -56,7 +56,7 @@ Las comprobaciones dependen de unos pocos nombres del código. Cada uno lleva al
 
 ## Conviene saber
 
-- 4a (módulo 4, próximamente) presenta lo básico de TanStack Query. No hace falta hacerlo antes.
+- [4a · Cada componente pide su propia copia](../../04-server-state/4a-every-component-fetches/README.es.md) presenta lo básico de TanStack Query. No hace falta hacerlo antes.
 
 ## Pistas
 

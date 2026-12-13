@@ -59,7 +59,7 @@ Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000
 | [3a](src/exercises/03-long-lists/3a-ten-thousand-rows/README.md) | 10,000 rows in the DOM | 🟢 Beginner | 35 min | ✅ Available |
 | 3b | An infinite feed that never stops growing | 🔴 Advanced | 60 min | Coming soon |
 | **Module 4** | **Server state** | | | |
-| 4a | Every component fetches its own copy | 🟢 Beginner | 35 min | Coming soon |
+| [4a](src/exercises/04-server-state/4a-every-component-fetches/README.md) | Every component fetches its own copy | 🟢 Beginner | 35 min | ✅ Available |
 | 4b | A spinner on every click | 🟡 Intermediate | 40 min | Coming soon |
 | 4c | A background refetch re-renders every widget | 🟡 Intermediate | 40 min | Coming soon |
 | **Module 5** | **Mutations and perceived speed** | | | |

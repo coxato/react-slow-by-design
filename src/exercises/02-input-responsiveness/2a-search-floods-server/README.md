@@ -56,7 +56,7 @@ The checks rely on a few names in the code. Each one has a `Keep:` comment next 
 
 ## Helpful to know
 
-- 4a · Every component fetches its own copy (module 4, coming soon) introduces TanStack Query basics. You don't need it first.
+- [4a · Every component fetches its own copy](../../04-server-state/4a-every-component-fetches/README.md) introduces TanStack Query basics. You don't need it first.
 
 ## Hints
 
