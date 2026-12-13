@@ -7,6 +7,7 @@ Cuando cambia el estado, React renderiza el componente que lo guarda y todo lo q
 | Id | Ejercicio | Nivel | Tiempo |
 | --- | --- | --- | --- |
 | [1a](./1a-typing-rerenders-table/README.es.md) | Escribir vuelve a renderizar toda la tabla | 🟢 Principiante | 30 min |
+| [1b](./1b-ticking-context/README.es.md) | Un contexto que hace tictac vuelve a renderizar la app | 🟡 Intermedio | 40 min |
 
 Pronto habrá más ejercicios en este módulo.
 

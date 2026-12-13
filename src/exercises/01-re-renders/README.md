@@ -7,6 +7,7 @@ When state changes, React renders the component that owns it and everything belo
 | Id | Exercise | Level | Time |
 | --- | --- | --- | --- |
 | [1a](./1a-typing-rerenders-table/README.md) | Typing re-renders the whole table | 🟢 Beginner | 30 min |
+| [1b](./1b-ticking-context/README.md) | A ticking context re-renders the app | 🟡 Intermediate | 40 min |
 
 More exercises in this module are coming soon.
 

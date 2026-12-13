@@ -49,7 +49,7 @@ Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000
 | --- | --- | --- | --- | --- |
 | **Module 1** | **Re-renders** | | | |
 | [1a](src/exercises/01-re-renders/1a-typing-rerenders-table/README.md) | Typing re-renders the whole table | 🟢 Beginner | 30 min | ✅ Available |
-| 1b | A ticking context re-renders the app | 🟡 Intermediate | 40 min | Coming soon |
+| [1b](src/exercises/01-re-renders/1b-ticking-context/README.md) | A ticking context re-renders the app | 🟡 Intermediate | 40 min | ✅ Available |
 | 1c | memo that doesn't work, and the React Compiler | 🟡 Intermediate | 45 min | Coming soon |
 | **Module 2** | **Input responsiveness** | | | |
 | [2a](src/exercises/02-input-responsiveness/2a-search-floods-server/README.md) | The search box that floods the server | 🟢 Beginner | 30 min | ✅ Available |
