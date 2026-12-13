@@ -9,3 +9,4 @@ export * from './article';
 export * from './notes';
 export * from './instruments';
 export * from './dashboard';
+export * from './sprint';

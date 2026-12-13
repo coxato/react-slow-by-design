@@ -343,7 +343,7 @@ Deterministic generators (`faker.seed`), created lazily per exercise and cached:
 
 ## 8. Curriculum (v1)
 
-Six modules, 2–3 exercises each, 30–60 minutes per exercise. Numbers below are starting targets. Calibrate them so the problem clearly fails and every listed solution clearly passes.
+Seven modules (Module 7 added later), 2–3 exercises each, 30–60 minutes per exercise. Numbers below are starting targets. Calibrate them so the problem clearly fails and every listed solution clearly passes.
 
 The solution names and techniques below are for the builder. In READMEs they appear only inside the collapsed sections (§6.5).
 
@@ -457,6 +457,16 @@ The solution names and techniques below are for the builder. In READMEs they app
   - `query-batched`: stay in TanStack Query. Buffer messages, flush once per animation frame, store instruments by id, rows `select` their own entry.
   - `redux-normalized`: TanStack Query loads the first snapshot once. A `createEntityAdapter` slice then **owns** the live data (`setAll`, then batched `updateMany`). Rows `useSelector(selectById)`; widgets use memoized selectors.
 - NOTES explain where the line is: solution A is fine at this scale; B scales when the same entities appear in many views and updates never stop. Also explain why handing ownership to Redux here is **not** the "copy query data into Redux" anti-pattern: Redux becomes the single owner of the live data, and the UI no longer reads the query.
+
+
+### Module 7 · Client state (Redux Toolkit, Zustand, plain React)
+
+Added after Phase 2 started (2026-12-13), at the user's request: practice Redux Toolkit normalization and Zustand where they are the right tool, on data the browser owns. Zustand is a dependency used **only** inside `zustand` solutions, with a store created per mount (`createStore` + `useStore` through context), never a module-level store.
+
+**7a · One click re-renders the whole board** (beginner, 35 min)
+- Scenario: a sprint planning board drafted in the browser: 300 task cards in 3 columns and a Team panel. The draft is nested (`columns[].tasks[]`, each task with a copy of its assignee). Every change does `structuredClone(draft)`, edits the copy and stores it.
+- Goals: mark one task as priority → `TaskCard` commits ≤ 1; move one task to the next column → ≤ 1; rename a person with 30 tasks → ≤ 30, and all their cards show the new name.
+- Solutions: `redux-entity-adapter` (tasks/members/columns entity slices, `selectById` per card); `normalized-reducer` (same shape in `useReducer`, copy the path, `memo` cards); `zustand` (store per mount, a selector per card).
 
 ---
 
