@@ -20,6 +20,8 @@ Made for React developers with about a year of experience or more.
 
 **Online, no install:** click **Open in StackBlitz** or **Open in GitHub Codespaces** above. The app starts with `npm run dev`.
 
+> **StackBlitz stuck on the loading screen?** Reload the page. The first load sometimes hangs while it clones the project (we've seen it in Chrome; Safari was fine).
+
 **Locally** (Node 22.22+ or 24; npm comes with Node):
 
 ```bash
@@ -119,7 +121,7 @@ Press **Alt+P** to show or hide it. Drag it by its title.
 <!-- TODO(phase 3): verify both editors end to end and update this section. -->
 
 - **GitHub Codespaces:** a full Linux machine with Node 24 and git, so `npm run dev`, `npm run check` and `npm run reset` work as they do locally.
-- **StackBlitz:** `npm run dev` and `npm run check` run in the browser. `npm run reset` needs git, which StackBlitz doesn't have: reopen the original project link, or use the editor's file history to undo changes.
+- **StackBlitz:** `npm run dev` and `npm run check` run in the browser. If the first load stays on the loading screen, reload the page. `npm run reset` needs git, which StackBlitz doesn't have: reopen the original project link, or use the editor's file history to undo changes.
 
 ## React Compiler
 
