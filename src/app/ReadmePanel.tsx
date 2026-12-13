@@ -8,6 +8,7 @@ import { exerciseTexts } from '@shared/exercise';
 import { useLanguage } from '@shared/i18n';
 import { REPOSITORY_URL } from './repo';
 import type { ExerciseEntry } from './catalog';
+import { hotTransport } from './checks/transport';
 import styles from './ReadmePanel.module.css';
 
 /** `../../04-server-state/4a-…/README.md` (or `README.es.md`) → `/exercises/4a` */
@@ -85,7 +86,8 @@ function TaskCard({ exercise }: { exercise: ExerciseEntry }) {
           <CopyableCode text={folder} />
         </li>
         <li>
-          <Trans i18nKey="task.check" components={strong} />
+          {/* The "Run checks" button exists only with a dev server (not in the online demo). */}
+          <Trans i18nKey={hotTransport ? 'task.checkWithButton' : 'task.check'} components={strong} />
           <CopyableCode text={`npm run check ${exercise.meta.id}`} />
         </li>
         <li>

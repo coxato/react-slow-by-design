@@ -13,6 +13,7 @@ import { NotFound } from './NotFound';
 import { setExerciseDone, useProgress } from './progress';
 import { ThemeSwitch } from './ThemeSwitch';
 import { ReadmePanel } from './ReadmePanel';
+import { RunChecks } from './checks/RunChecks';
 import { endExerciseSession, prepareRun } from './run';
 import styles from './ExercisePage.module.css';
 
@@ -131,6 +132,7 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
           ) : null}
         </span>
         <span className={styles.actions}>
+          <RunChecks exerciseId={meta.id} />
           <label className={styles.done}>
             <input
               type="checkbox"

@@ -4,6 +4,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import babel from '@rolldown/plugin-babel';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { checkRunner } from './scripts/lib/check-runner-plugin.ts';
 
 /**
  * React Compiler
@@ -47,6 +48,8 @@ export default defineConfig({
     },
   },
   plugins: [
+    // "Run checks" button: dev server only (see the file for the security rules).
+    checkRunner(),
     react(),
     babel({
       presets: [
