@@ -356,6 +356,7 @@ The solution names and techniques below are for the builder. In READMEs they app
 
 **1b · A ticking context re-renders the app** (intermediate, 40 min)
 - Scenario: `AppContext` holds `{ user, theme, cartCount, unreadCount, now }`. `now` updates every second for a header clock, and `unreadCount` is polled. Consumers: Header, Sidebar, ProductGrid (300 `ProductCard`s), Footer.
+- As built (2026-12-13): `unreadCount` is not polled (a bell button clears it), to keep the exercise about the clock. No requests.
 - Goals: over 5 clock ticks (fake timers): `ProductCard` = 0, `Sidebar` = 0, `Clock` ≥ 5. Toggling the theme still updates themed components.
 - Solutions: `split-contexts` (+ memoized provider values); `external-store` (fast values in a `useSyncExternalStore` store or a small Redux slice with selectors); `colocate-clock`.
 
@@ -375,7 +376,8 @@ The solution names and techniques below are for the builder. In READMEs they app
 
 **2b · Filtering 20,000 lines makes typing sticky** (intermediate, 40 min, verification: mixed)
 - Scenario: a log viewer filters 20,000 lines on the client and highlights matches. It shows at most 500 matches, so DOM size isn't the issue. Filtering + highlighting runs on every keystroke.
-- Automated goals: the input always shows exactly what was typed; the final list matches the final query.
+- Automated goals: typing `Timeout` → keystroke commits that also render `LogList` = 0 (counted with `onCommit`, a `<Profiler>` in `renderExercise`); the input shows exactly what was typed; the final list matches the final query.
+- As built (2026-12-13): each row parses its message (`simulateWork(0.4)` stands in for a structured-log parser), so the work is spread over 500 components and concurrent rendering can yield. Problem ≈ 440 ms INP with 4× throttling (≈ 270 ms without), solutions ≈ 25 ms. The log messages are realistic per service (2b is their only user).
 - Manual goal (HUD): INP < 200 ms while typing with 4× CPU throttling.
 - Solutions: `deferred-value` (`useDeferredValue` + memoized list); `transition` (`useTransition`); NOTES explain why debounce is a worse fit here (fixed delay vs adapting to the device's speed).
 

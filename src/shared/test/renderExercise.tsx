@@ -2,12 +2,13 @@ import { render, type RenderResult } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 type UserEventOptions = NonNullable<Parameters<typeof userEvent.setup>[0]>;
-import type { ComponentType } from 'react';
+import { Profiler, type ComponentType } from 'react';
 import { MemoryRouter } from 'react-router';
 import { vi } from 'vitest';
 import { apiConfig, type ApiSettings } from '../api/config';
 import { requestLog } from '../api/requestLog';
 import { perfRegistry } from '../perf/registry';
+import { notifyExerciseCommit } from './commits';
 
 export type ExerciseLoader = () => Promise<{ default: ComponentType }>;
 
@@ -38,6 +39,7 @@ export interface RenderExerciseResult extends RenderResult {
 /**
  * Renders an exercise root the way the app does (no StrictMode), inside a
  * MemoryRouter. If fake timers are on when you call it, `user` advances them.
+ * A `<Profiler>` reports each commit to `onCommit` listeners; it never causes a render.
  */
 export async function renderExercise(load: ExerciseLoader, options: RenderExerciseOptions = {}): Promise<RenderExerciseResult> {
   if (options.api) apiConfig.set(options.api);
@@ -49,7 +51,9 @@ export async function renderExercise(load: ExerciseLoader, options: RenderExerci
   });
   const result = render(
     <MemoryRouter initialEntries={[options.path ?? '/']}>
-      <Exercise />
+      <Profiler id="exercise" onRender={notifyExerciseCommit}>
+        <Exercise />
+      </Profiler>
     </MemoryRouter>,
   );
   return {

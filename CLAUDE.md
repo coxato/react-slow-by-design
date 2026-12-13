@@ -44,6 +44,7 @@ Problem realistic and noticeably slow with 4× throttling (HUD numbers in README
 - Testing Library only advances *Jest* fake timers; `src/shared/test/setup.ts` installs a `jest` shim. Without it, `user-event` and `waitFor` hang under `vi.useFakeTimers()`.
 - With fake timers, Node's fetch → MSW pipeline needs real event-loop turns. Use `advanceTime(ms)` (10 ms steps + real yields) and `typeSlowly()`; user-event's `delay` option alone lets no answers land between keys.
 - jsdom has no layout: `mockLayout()` for virtualized lists (verified with TanStack Virtual), `simulateScroll()`, `observeMax()` / `observeCount()`.
+- `onCommit(listener)` (`@shared/test`): `renderExercise` wraps the exercise in a `<Profiler>`; the listener runs once per commit with the tracked names that committed in it, and the DOM as that commit left it. Use it to count *what renders together* (2b: keystroke commits that also render the list). A deferred/transition render is a separate commit.
 - Latency is seeded. Use `latencySeed` in a check when a race must really happen (see 2a), and document why.
 - Vitest sets `process.exitCode = 1` when tests fail; scripts that expect failures exit explicitly.
 - Scripts run with plain `node` (native TypeScript type stripping), not tsx: tsx rewrites `import.meta` in `@vitejs/plugin-react`'s compiler preset and breaks compiled files in `npm run check`. Use `.ts` extensions in script imports and erasable syntax only.

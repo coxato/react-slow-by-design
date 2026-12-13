@@ -53,7 +53,7 @@ Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000
 | 1c | memo that doesn't work, and the React Compiler | 🟡 Intermediate | 45 min | Coming soon |
 | **Module 2** | **Input responsiveness** | | | |
 | [2a](src/exercises/02-input-responsiveness/2a-search-floods-server/README.md) | The search box that floods the server | 🟢 Beginner | 30 min | ✅ Available |
-| 2b | Filtering 20,000 lines makes typing sticky | 🟡 Intermediate | 40 min | Coming soon |
+| [2b](src/exercises/02-input-responsiveness/2b-filter-logs-sticky/README.md) | Filtering 20,000 lines makes typing sticky | 🟡 Intermediate | 40 min | ✅ Available |
 | 2c | Scroll tracking that never stops | 🟡 Intermediate | 40 min | Coming soon |
 | **Module 3** | **Long lists** | | | |
 | [3a](src/exercises/03-long-lists/3a-ten-thousand-rows/README.md) | 10,000 rows in the DOM | 🟢 Beginner | 35 min | ✅ Available |

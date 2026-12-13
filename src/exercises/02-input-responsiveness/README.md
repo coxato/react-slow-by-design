@@ -7,6 +7,7 @@ Typing, scrolling and dragging fire many events per second. If each event starts
 | Id | Exercise | Level | Time |
 | --- | --- | --- | --- |
 | [2a](./2a-search-floods-server/README.md) | The search box that floods the server | 🟢 Beginner | 30 min |
+| [2b](./2b-filter-logs-sticky/README.md) | Filtering 20,000 lines makes typing sticky | 🟡 Intermediate | 40 min |
 
 More exercises in this module are coming soon.
 

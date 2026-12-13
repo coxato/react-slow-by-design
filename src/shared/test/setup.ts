@@ -6,6 +6,7 @@ import { db } from '../api/db';
 import { requestLog } from '../api/requestLog';
 import { perfRegistry } from '../perf/registry';
 import { setSimulatedWorkScale } from '../perf/simulateWork';
+import { resetCommitListeners } from './commits';
 import { restoreLayoutMocks } from './layout';
 import { server } from './server';
 
@@ -30,6 +31,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   restoreLayoutMocks();
+  resetCommitListeners();
   server.resetHandlers();
   vi.useRealTimers();
 });

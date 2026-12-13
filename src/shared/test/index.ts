@@ -5,3 +5,4 @@ export { observeMax, observeCount } from './observeMax';
 export { expectGoal, expectBehaviour, GoalError } from './goals';
 export { server } from './server';
 export { typeSlowly } from './typeSlowly';
+export { onCommit } from './commits';

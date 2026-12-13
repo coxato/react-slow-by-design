@@ -7,6 +7,7 @@ Escribir, hacer scroll y arrastrar disparan muchos eventos por segundo. Si cada 
 | Id | Ejercicio | Nivel | Tiempo |
 | --- | --- | --- | --- |
 | [2a](./2a-search-floods-server/README.es.md) | El buscador que inunda el servidor | 🟢 Principiante | 30 min |
+| [2b](./2b-filter-logs-sticky/README.es.md) | Filtrar 20.000 líneas hace que escribir vaya pesado | 🟡 Intermedio | 40 min |
 
 Pronto habrá más ejercicios en este módulo.
 

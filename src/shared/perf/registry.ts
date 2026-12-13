@@ -6,6 +6,8 @@
  */
 const commitCounts = new Map<string, number>();
 const callCounts = new Map<string, number>();
+/** Names committed since the last `takeCommitNames()`, while a test collects them (null otherwise). */
+let commitNames: string[] | null = null;
 
 export interface PerfSnapshot {
   commits: Record<string, number>;
@@ -19,6 +21,7 @@ function increment(map: Map<string, number>, name: string) {
 export const perfRegistry = {
   recordCommit(name: string) {
     increment(commitCounts, name);
+    commitNames?.push(name);
   },
   recordCall(name: string) {
     increment(callCounts, name);
@@ -30,6 +33,16 @@ export const perfRegistry = {
   /** Calls of functions wrapped with `trackWork(name, fn)`. */
   calls(name: string): number {
     return callCounts.get(name) ?? 0;
+  },
+  /** Tests only: start or stop collecting the names of committed components, commit by commit. */
+  collectCommitNames(collect: boolean) {
+    commitNames = collect ? [] : null;
+  },
+  /** Tests only: the names collected since the last call. */
+  takeCommitNames(): string[] {
+    const names = commitNames ?? [];
+    if (commitNames) commitNames = [];
+    return names;
   },
   reset() {
     commitCounts.clear();
