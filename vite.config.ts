@@ -21,8 +21,11 @@ const base = process.env.BASE_PATH ?? '/';
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { repository: { url: string } };
 const repositoryUrl = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 
+// jsdom with an `Iterator` shim for StackBlitz (see src/shared/test/iterator-shim.ts).
+const JSDOM_ENVIRONMENT = './src/shared/test/jsdom-environment.ts';
+
 const sharedTest = {
-  environment: 'jsdom',
+  environment: JSDOM_ENVIRONMENT,
   setupFiles: ['./src/shared/test/setup.ts'],
   css: { modules: { classNameStrategy: 'non-scoped' as const } },
 };
@@ -70,7 +73,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'startup',
-          environment: 'jsdom',
+          environment: JSDOM_ENVIRONMENT,
           include: ['src/**/*.startup.test.ts'],
         },
       },

@@ -50,14 +50,16 @@ function fileResult(module: TestModule): FileResult {
 function errorText(error: unknown): string {
   const lines: string[] = [];
   let current: unknown = error;
+  // Errors from a worker arrive serialized: plain objects with `message` and `cause`, not Error instances.
   while (current !== undefined && current !== null && lines.length < 5) {
-    lines.push(firstLine(current instanceof Error ? current.message : String(current)));
-    current = current instanceof Error ? current.cause : undefined;
+    const record = typeof current === 'object' ? (current as { message?: unknown; cause?: unknown }) : undefined;
+    lines.push(firstLine(typeof record?.message === 'string' ? record.message : JSON.stringify(current)));
+    current = record?.cause;
   }
   return lines.join('\n    ← ');
 }
 
-async function runOnce(files: string[], projects: string[], pool?: 'threads') {
+async function runOnce(files: string[], projects: string[]) {
   const silentReporter = {};
   const vitest = await startVitest(files, {
     run: true,
@@ -65,7 +67,6 @@ async function runOnce(files: string[], projects: string[], pool?: 'threads') {
     project: projects,
     reporters: [silentReporter],
     passWithNoTests: true,
-    ...(pool ? { pool } : {}),
   });
   const results = vitest.state.getTestModules().map(fileResult);
   // Errors outside any test file, e.g. a worker that could not start.
@@ -78,16 +79,11 @@ async function runOnce(files: string[], projects: string[], pool?: 'threads') {
  * Runs test files with Vitest (quietly) and returns structured results.
  * `projects`: Vitest project names from vite.config.ts (`checks`, `solutions`).
  *
- * When no test file runs at all because Vitest's workers could not start, Vitest only reports it
- * as an "unhandled error". That happens in some online editors (StackBlitz runs Node in the
- * browser), where child processes behave differently: retry once with worker threads, then print
- * the errors instead of hiding them.
+ * When no test file runs at all because Vitest's workers could not start, Vitest reports it only
+ * as an "unhandled error", which the quiet reporter hides: print those errors and their causes.
  */
 export async function runTests(files: string[], projects: string[]): Promise<FileResult[]> {
-  let run = await runOnce(files, projects);
-  if (run.results.length === 0 && run.errors.length > 0) {
-    run = await runOnce(files, projects, 'threads');
-  }
+  const run = await runOnce(files, projects);
   if (run.results.length === 0) {
     for (const error of run.errors) console.error(`Vitest: ${error}`);
     if (run.errors.length > 0) console.error(`(Node ${process.version})`);
