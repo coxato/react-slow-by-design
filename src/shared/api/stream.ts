@@ -31,6 +31,16 @@ export interface PriceStream {
 
 const TICK_MS = 10;
 
+let lastCreated: PriceStream | undefined;
+
+/**
+ * The stream created most recently. Checks use it to compare the screen with
+ * `latest(id)`: an exercise creates its own stream when it mounts.
+ */
+export function lastPriceStream(): PriceStream | undefined {
+  return lastCreated;
+}
+
 /**
  * A fake live price feed. It is timer-based (no real WebSocket), so Vitest
  * fake timers can drive it in tests.
@@ -74,7 +84,7 @@ export function createPriceStream({
     }
   }
 
-  return {
+  const stream: PriceStream = {
     subscribe(callback) {
       subscribers.add(callback);
       if (!timer) timer = setInterval(tick, TICK_MS);
@@ -93,4 +103,6 @@ export function createPriceStream({
       return sent;
     },
   };
+  lastCreated = stream;
+  return stream;
 }

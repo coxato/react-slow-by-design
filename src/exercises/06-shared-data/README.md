@@ -7,8 +7,7 @@ The same piece of server data often shows up in many places at once: a name in a
 | Id | Exercise | Level | Time |
 | --- | --- | --- | --- |
 | [6a](./6a-rename-three-views/README.md) | Rename a user, three views disagree | 🟡 Intermediate | 40 min |
-
-More exercises in this module are coming soon.
+| [6b](./6b-live-prices-freeze/README.md) | Live prices freeze the board | 🔴 Advanced | 60 min |
 
 ## Key ideas
 

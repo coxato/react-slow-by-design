@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { apiConfig, apiFetch, ApiError, createPriceStream, db, requestLog } from './index';
+import { apiConfig, apiFetch, ApiError, createPriceStream, db, lastPriceStream, requestLog } from './index';
 import type { Product } from '../data';
 
 describe('fake API', () => {
@@ -85,6 +85,12 @@ describe('fake API', () => {
     stop();
     expect(messages).toBe(200);
     expect(stream.updatesSent()).toBeGreaterThan(200);
+  });
+
+  it('remembers the last stream created, for checks', () => {
+    createPriceStream({ seed: 1 });
+    const second = createPriceStream({ seed: 2 });
+    expect(lastPriceStream()).toBe(second);
   });
 });
 

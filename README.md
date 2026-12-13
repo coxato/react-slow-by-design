@@ -67,7 +67,7 @@ Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000
 | 5b | Autosave that loses text | 🔴 Advanced | 50 min | Coming soon |
 | **Module 6** | **Shared data and live updates** | | | |
 | [6a](src/exercises/06-shared-data/6a-rename-three-views/README.md) | Rename a user, three views disagree | 🟡 Intermediate | 40 min | ✅ Available |
-| 6b | Live prices freeze the board | 🔴 Advanced | 60 min | Coming soon |
+| [6b](src/exercises/06-shared-data/6b-live-prices-freeze/README.md) | Live prices freeze the board | 🔴 Advanced | 60 min | ✅ Available |
 | **Capstone** | **Slow Shop**: 10 problems, find and fix them by impact | 🔴 Advanced | – | Coming soon |
 
 Exercises are independent. Start anywhere.

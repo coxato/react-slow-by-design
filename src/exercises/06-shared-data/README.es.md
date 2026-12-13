@@ -7,8 +7,7 @@ El mismo dato del servidor suele aparecer en muchos sitios a la vez: un nombre e
 | Id | Ejercicio | Nivel | Tiempo |
 | --- | --- | --- | --- |
 | [6a](./6a-rename-three-views/README.es.md) | Cambias un nombre y tres vistas no se ponen de acuerdo | 🟡 Intermedio | 40 min |
-
-Pronto habrá más ejercicios en este módulo.
+| [6b](./6b-live-prices-freeze/README.es.md) | Los precios en vivo congelan el panel | 🔴 Avanzado | 60 min |
 
 ## Ideas clave
 
