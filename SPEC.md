@@ -468,6 +468,11 @@ Added after Phase 2 started (2026-12-13), at the user's request: practice Redux 
 - Goals: mark one task as priority → `TaskCard` commits ≤ 1; move one task to the next column → ≤ 1; rename a person with 30 tasks → ≤ 30, and all their cards show the new name.
 - Solutions: `redux-entity-adapter` (tasks/members/columns entity slices, `selectById` per card); `normalized-reducer` (same shape in `useReducer`, copy the path, `memo` cards); `zustand` (store per mount, a selector per card).
 
+**7b · Selecting a message re-renders the whole inbox** (intermediate, 45 min)
+- Scenario: a mail client with 1,000 messages already in a Redux Toolkit store with `createEntityAdapter` (normalized). The Inbox shows 400 rows, a folder list with unread counts, bulk actions and a reading pane. `MessageList` selects `selectAll(state).filter(...)` (new array per action) and passes props to every row; `FolderList` builds a new counts object per action. React Redux's dev warning about unstable selectors shows in the console.
+- Goals: select 3 messages → `MessageRow` ≤ 3 and `FolderList` = 0; open one unread message → `MessageRow` ≤ 1, `FolderList` ≤ 1, unread count drops; mark 3 selected as read → `MessageRow` ≤ 3, `FolderList` ≤ 1.
+- Solutions: `memoized-selectors` (ids via `createSelector` + `resultEqualityCheck: shallowEqual`, memoized counts, `memo` rows selecting by id); `zustand` (store per mount, per-row selectors, `useShallow` for derived arrays/objects).
+
 ---
 
 ## 9. Capstone: "Slow Shop" (Phase 3, optional for learners)

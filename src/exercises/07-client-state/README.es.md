@@ -7,6 +7,7 @@ Algunos datos son del navegador: un borrador, una selección, un panel abierto, 
 | Id | Ejercicio | Nivel | Tiempo |
 | --- | --- | --- | --- |
 | [7a](./7a-one-click-whole-board/README.es.md) | Un clic vuelve a renderizar todo el tablero | 🟢 Principiante | 35 min |
+| [7b](./7b-inbox-renders-everything/README.es.md) | Seleccionar un mensaje vuelve a renderizar toda la bandeja | 🟡 Intermedio | 45 min |
 
 ## Ideas clave
 

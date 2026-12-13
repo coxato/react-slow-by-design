@@ -70,6 +70,7 @@ Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000
 | [6b](src/exercises/06-shared-data/6b-live-prices-freeze/README.md) | Live prices freeze the board | 🔴 Advanced | 60 min | ✅ Available |
 | **Module 7** | **Client state** | | | |
 | [7a](src/exercises/07-client-state/7a-one-click-whole-board/README.md) | One click re-renders the whole board | 🟢 Beginner | 35 min | ✅ Available |
+| [7b](src/exercises/07-client-state/7b-inbox-renders-everything/README.md) | Selecting a message re-renders the whole inbox | 🟡 Intermediate | 45 min | ✅ Available |
 | **Capstone** | **Slow Shop**: 10 problems, find and fix them by impact | 🔴 Advanced | – | Coming soon |
 
 Exercises are independent. Start anywhere.

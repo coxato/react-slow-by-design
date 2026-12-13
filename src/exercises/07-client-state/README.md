@@ -7,6 +7,7 @@ Some data belongs to the browser: a draft, a selection, an open panel, a board y
 | Id | Exercise | Level | Time |
 | --- | --- | --- | --- |
 | [7a](./7a-one-click-whole-board/README.md) | One click re-renders the whole board | 🟢 Beginner | 35 min |
+| [7b](./7b-inbox-renders-everything/README.md) | Selecting a message re-renders the whole inbox | 🟡 Intermediate | 45 min |
 
 ## Key ideas
 

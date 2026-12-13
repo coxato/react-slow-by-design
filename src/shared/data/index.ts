@@ -10,3 +10,4 @@ export * from './notes';
 export * from './instruments';
 export * from './dashboard';
 export * from './sprint';
+export * from './mailbox';
