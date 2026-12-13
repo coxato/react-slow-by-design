@@ -46,11 +46,11 @@ function fileResult(module: TestModule): FileResult {
   };
 }
 
-/**
- * Runs test files with Vitest (quietly) and returns structured results.
- * `projects`: Vitest project names from vite.config.ts (`checks`, `solutions`).
- */
-export async function runTests(files: string[], projects: string[]): Promise<FileResult[]> {
+function errorText(error: unknown): string {
+  return firstLine(error instanceof Error ? error.message : String(error));
+}
+
+async function runOnce(files: string[], projects: string[], pool?: 'threads') {
   const silentReporter = {};
   const vitest = await startVitest(files, {
     run: true,
@@ -58,8 +58,31 @@ export async function runTests(files: string[], projects: string[]): Promise<Fil
     project: projects,
     reporters: [silentReporter],
     passWithNoTests: true,
+    ...(pool ? { pool } : {}),
   });
   const results = vitest.state.getTestModules().map(fileResult);
+  // Errors outside any test file, e.g. a worker that could not start.
+  const errors = vitest.state.getUnhandledErrors().map(errorText);
   await vitest.close();
-  return results.sort((a, b) => a.file.localeCompare(b.file));
+  return { results, errors };
+}
+
+/**
+ * Runs test files with Vitest (quietly) and returns structured results.
+ * `projects`: Vitest project names from vite.config.ts (`checks`, `solutions`).
+ *
+ * When no test file runs at all because Vitest's workers could not start, Vitest only reports it
+ * as an "unhandled error". That happens in some online editors (StackBlitz runs Node in the
+ * browser), where child processes behave differently: retry once with worker threads, then print
+ * the errors instead of hiding them.
+ */
+export async function runTests(files: string[], projects: string[]): Promise<FileResult[]> {
+  let run = await runOnce(files, projects);
+  if (run.results.length === 0 && run.errors.length > 0) {
+    run = await runOnce(files, projects, 'threads');
+  }
+  if (run.results.length === 0) {
+    for (const error of run.errors) console.error(`Vitest: ${error}`);
+  }
+  return run.results.sort((a, b) => a.file.localeCompare(b.file));
 }

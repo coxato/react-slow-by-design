@@ -31,7 +31,8 @@ async function checkOne(id: string): Promise<number> {
   console.log(`\n${bold(`${exercise.id} · ${exercise.title}`)}\n${dim('Running the checks against problem/ …')}\n`);
   const [result] = await runTests([checksFile(exercise.dir)], ['checks']);
   if (!result) {
-    console.error(red(`No checks found in ${exercise.relDir}/checks.test.tsx.`));
+    console.error(red(`No checks ran for ${exercise.relDir}/checks.test.tsx.`));
+    console.error(`See Vitest's own output with: ${cyan(`npx vitest run --project checks ${exercise.relDir}`)}`);
     return 1;
   }
 
