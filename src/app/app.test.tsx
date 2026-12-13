@@ -51,15 +51,19 @@ describe('app shell', () => {
     expect(task).toHaveTextContent(`Try it: ${exercise.meta.tryIt.replace(/\*\*|`/g, '')}`);
   });
 
-  it('keeps page re-renders (instructions panel, Done) out of the exercise render counts', async () => {
+  it('keeps page re-renders (instructions panel, Done, theme) out of the exercise render counts', async () => {
     await renderAt('/exercises/1a');
     await screen.findAllByTestId('product-row', {}, { timeout: 10_000 });
     const before = perfRegistry.snapshot().commits;
     fireEvent.click(screen.getByRole('button', { name: 'Hide instructions' }));
     fireEvent.click(screen.getByRole('button', { name: 'Show instructions' }));
-    const done = screen.getByRole('checkbox', { name: 'Done' });
+    const done = screen.getByRole('switch', { name: 'Done' });
     fireEvent.click(done);
+    expect(done).toBeChecked();
     fireEvent.click(done);
+    const theme = screen.getByRole('switch', { name: 'Dark theme' });
+    fireEvent.click(theme);
+    fireEvent.click(theme);
     expect(perfRegistry.snapshot().commits).toEqual(before);
   });
 

@@ -58,11 +58,9 @@
   font-weight: 700;
 }
 
-@media (prefers-color-scheme: dark) {
-  .avatar {
-    background: hsl(var(--hue) 35% 25%);
-    color: hsl(var(--hue) 70% 85%);
-  }
+:global(:root[data-theme='dark']) .avatar {
+  background: hsl(var(--hue) 35% 25%);
+  color: hsl(var(--hue) 70% 85%);
 }
 
 .author {
@@ -123,12 +121,10 @@
   color: #e11d48;
 }
 
-@media (prefers-color-scheme: dark) {
-  .likeButton[aria-pressed='true'] {
-    border-color: #881337;
-    background: #4c0519;
-    color: #fda4af;
-  }
+:global(:root[data-theme='dark']) .likeButton[aria-pressed='true'] {
+  border-color: #881337;
+  background: #4c0519;
+  color: #fda4af;
 }
 
 .likeButton:disabled {

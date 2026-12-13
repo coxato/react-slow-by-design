@@ -16,7 +16,7 @@ En pantalla no pasa nada salvo el reloj, y aun así cada segundo se vuelven a re
 | Commits de `ProductCard` durante 5 tictacs del reloj | 0 | 1500 |
 | Commits de `Sidebar` durante 5 tictacs del reloj | 0 | 5 |
 | Commits de `Clock` durante 5 segundos | ≥ 5 | 5 |
-| Tras **Dark mode**, todas las tarjetas usan el tema oscuro; **Add to cart** actualiza el contador | sí | sí |
+| Tras cambiar **Dark mode**, todas las tarjetas siguen el nuevo tema; **Add to cart** actualiza el contador | sí | sí |
 
 Ejecuta `npm run check 1b` para ver tus números (la salida está en inglés).
 

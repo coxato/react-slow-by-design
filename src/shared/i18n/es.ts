@@ -9,6 +9,11 @@ export const es: Translation = {
   language: {
     label: 'Idioma',
   },
+  theme: {
+    dark: 'Tema oscuro',
+    toLight: 'Cambiar al tema claro',
+    toDark: 'Cambiar al tema oscuro',
+  },
   difficulty: {
     beginner: 'Principiante',
     intermediate: 'Intermedio',

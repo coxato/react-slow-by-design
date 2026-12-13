@@ -16,7 +16,7 @@ Nothing happens on screen except the clock, yet every second the header, the sid
 | `ProductCard` commits during 5 clock ticks | 0 | 1,500 |
 | `Sidebar` commits during 5 clock ticks | 0 | 5 |
 | `Clock` commits during 5 seconds | ≥ 5 | 5 |
-| After **Dark mode**, every card uses the dark theme; **Add to cart** updates the count | yes | yes |
+| After **Dark mode** is switched, every card follows the new theme; **Add to cart** updates the count | yes | yes |
 
 Run `npm run check 1b` to see your numbers.
 

@@ -8,6 +8,11 @@ export const en = {
   language: {
     label: 'Language',
   },
+  theme: {
+    dark: 'Dark theme',
+    toLight: 'Switch to the light theme',
+    toDark: 'Switch to the dark theme',
+  },
   difficulty: {
     beginner: 'Beginner',
     intermediate: 'Intermediate',

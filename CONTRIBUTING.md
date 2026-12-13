@@ -153,7 +153,7 @@ Exactly 3 hints, each giving away a bit more:
 
 ## Definition of done (per exercise)
 
-- [ ] Every control looks like what it does (see *Screen UI*). Check it on a real screen, narrow and wide, in light and dark mode.
+- [ ] Every control looks like what it does (see *Screen UI*). Check it on a real screen, narrow and wide, in dark mode (the default) and light mode. Use the tokens; for a color the tokens don't cover, write the light value and override it with `:global(:root[data-theme='dark']) .rule` (never `prefers-color-scheme`: the theme is the learner's choice).
 - [ ] The problem renders, looks realistic, and its slowness is noticeable in the browser with 4× CPU throttling (expected HUD numbers are in the README).
 - [ ] `npm run lint` and `npm run typecheck` pass with no disable comments in `problem/` or `solutions/` (inline ESLint config is ignored there anyway).
 - [ ] `npm run check <id>` fails on the problem, with measured-vs-goal messages.

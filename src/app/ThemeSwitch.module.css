@@ -1,0 +1,88 @@
+/* A track with a sun (left) and a moon (right); the thumb covers the one that is not active. */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.switch:hover {
+  border-color: var(--color-accent);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--color-accent-soft);
+}
+
+.sun,
+.moon {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    stroke 250ms ease,
+    fill 250ms ease,
+    transform 400ms ease;
+}
+
+.sun {
+  stroke: var(--color-text-muted);
+}
+
+.moon {
+  stroke: var(--color-text-muted);
+}
+
+/* Light: the sun sits on the thumb and glows. */
+.switch[aria-checked='false'] .sun {
+  stroke: #d97706;
+  fill: #fde68a;
+  transform: rotate(90deg);
+}
+
+/* Dark: the moon sits on the thumb. */
+.switch[aria-checked='true'] .moon {
+  stroke: var(--color-accent);
+  fill: var(--color-accent);
+  transform: rotate(-20deg);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1), 0 0 0 1px var(--color-border);
+  transition: transform 250ms cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+
+.switch[aria-checked='true'] .thumb {
+  transform: translateX(26px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .sun,
+  .moon,
+  .thumb {
+    transition: none;
+  }
+}

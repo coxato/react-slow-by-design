@@ -1,6 +1,8 @@
-/* Design tokens. Light by default, dark via prefers-color-scheme. */
+/*
+ * Design tokens. Dark by default; light when <html data-theme="light"> (see shared/theme.ts).
+ * The theme is the learner's choice, not the operating system's.
+ */
 :root {
-  color-scheme: light dark;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
@@ -23,6 +25,43 @@
   --text-lg: 16px;
   --text-xl: 20px;
   --text-2xl: 28px;
+
+  --focus-ring: 0 0 0 3px rgb(79 70 229 / 0.35);
+}
+
+/* Dark: the default. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0f0f12;
+  --color-surface: #18181c;
+  --color-surface-2: #212127;
+  --color-border: #2c2c34;
+  --color-border-strong: #3d3d48;
+  --color-text: #ececf1;
+  --color-text-muted: #a1a1ad;
+  --color-accent: #8b85ff;
+  --color-accent-hover: #a29dff;
+  --color-accent-soft: #24223f;
+  --color-on-accent: #0f0f12;
+  --color-success: #4ade80;
+  --color-success-soft: #14271c;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #2c2312;
+  --color-danger: #f87171;
+  --color-danger-soft: #2e1616;
+  --color-info: #38bdf8;
+  --color-info-soft: #10263a;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.4);
+  --shadow-3: 0 12px 32px rgb(0 0 0 / 0.6);
+
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 
   --color-bg: #f7f7f8;
   --color-surface: #ffffff;
@@ -47,34 +86,4 @@
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-2: 0 4px 12px rgb(0 0 0 / 0.08);
   --shadow-3: 0 12px 32px rgb(0 0 0 / 0.18);
-
-  --focus-ring: 0 0 0 3px rgb(79 70 229 / 0.35);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0f0f12;
-    --color-surface: #18181c;
-    --color-surface-2: #212127;
-    --color-border: #2c2c34;
-    --color-border-strong: #3d3d48;
-    --color-text: #ececf1;
-    --color-text-muted: #a1a1ad;
-    --color-accent: #8b85ff;
-    --color-accent-hover: #a29dff;
-    --color-accent-soft: #24223f;
-    --color-on-accent: #0f0f12;
-    --color-success: #4ade80;
-    --color-success-soft: #14271c;
-    --color-warning: #fbbf24;
-    --color-warning-soft: #2c2312;
-    --color-danger: #f87171;
-    --color-danger-soft: #2e1616;
-    --color-info: #38bdf8;
-    --color-info-soft: #10263a;
-
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.4);
-    --shadow-3: 0 12px 32px rgb(0 0 0 / 0.6);
-  }
 }

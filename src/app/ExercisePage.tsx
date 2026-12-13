@@ -8,9 +8,10 @@ import { hudBridge } from '@shared/hud/bridge';
 import { readStorage, writeStorage } from '@shared/storage';
 import { findExercise, PROBLEM_VERSION, versionsOf, type ExerciseEntry } from './catalog';
 import { ExerciseErrorBoundary } from './ExerciseErrorBoundary';
-import { LanguageSwitch } from './LanguageSwitch';
+import { LanguageSelect } from './LanguageSelect';
 import { NotFound } from './NotFound';
 import { setExerciseDone, useProgress } from './progress';
+import { ThemeSwitch } from './ThemeSwitch';
 import { ReadmePanel } from './ReadmePanel';
 import { endExerciseSession, prepareRun } from './run';
 import styles from './ExercisePage.module.css';
@@ -131,13 +132,20 @@ function ExerciseView({ exercise }: { exercise: ExerciseEntry }) {
         </span>
         <span className={styles.actions}>
           <label className={styles.done}>
-            <input type="checkbox" checked={isDone} onChange={(event) => setExerciseDone(meta.id, event.target.checked)} />
+            <input
+              type="checkbox"
+              role="switch"
+              className={styles.doneSwitch}
+              checked={isDone}
+              onChange={(event) => setExerciseDone(meta.id, event.target.checked)}
+            />
             {t('exercise.done')}
           </label>
           <button type="button" className={styles.panelToggle} onClick={togglePanel} aria-expanded={panelOpen}>
             {panelOpen ? t('exercise.hideInstructions') : t('exercise.showInstructions')}
           </button>
-          <LanguageSwitch />
+          <ThemeSwitch />
+          <LanguageSelect />
         </span>
       </header>
 

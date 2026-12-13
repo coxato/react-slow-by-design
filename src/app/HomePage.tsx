@@ -4,7 +4,8 @@ import { Badge } from '@shared/ui';
 import { DIFFICULTY_ICON, exerciseTexts } from '@shared/exercise';
 import { useLanguage, type Language } from '@shared/i18n';
 import { modules, type ModuleEntry } from './catalog';
-import { LanguageSwitch } from './LanguageSwitch';
+import { LanguageSelect } from './LanguageSelect';
+import { ThemeSwitch } from './ThemeSwitch';
 import { useProgress } from './progress';
 import { REPOSITORY_URL } from './repo';
 import styles from './HomePage.module.css';
@@ -25,7 +26,10 @@ export function HomePage() {
       <header className={styles.hero}>
         <div className={styles.topBar}>
           <p className={styles.eyebrow}>React Slow by Design</p>
-          <LanguageSwitch />
+          <span className={styles.settings}>
+            <ThemeSwitch />
+            <LanguageSelect />
+          </span>
         </div>
         <h1 className={styles.title}>{t('home.title')}</h1>
         <p className={styles.lead}>

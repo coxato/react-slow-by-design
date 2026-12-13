@@ -102,10 +102,8 @@
   font-size: 96px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .art {
-    background: linear-gradient(var(--angle), hsl(var(--hue) 35% 28%), hsl(var(--hue) 30% 18%));
-  }
+:global(:root[data-theme='dark']) .art {
+  background: linear-gradient(var(--angle), hsl(var(--hue) 35% 28%), hsl(var(--hue) 30% 18%));
 }
 
 /* Product page ------------------------------------------------------------ */

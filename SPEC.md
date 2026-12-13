@@ -64,7 +64,7 @@ Use the latest stable version of each at scaffold time and pin exact versions in
 | README panel | `react-markdown` + `rehype-raw` | So `<details>` blocks stay collapsible in the app |
 | Compiler | `babel-plugin-react-compiler` | How it plugs into Vite depends on the `@vitejs/plugin-react` major version (newer versions moved Babel to a separate plugin). Follow the current React Compiler + Vite docs. |
 | Lint | ESLint (flat config) + `eslint-plugin-react-hooks` (latest) + typescript-eslint | |
-| Styling | CSS Modules + one global tokens file (CSS variables) | No UI framework. Light + dark via `prefers-color-scheme` |
+| Styling | CSS Modules + one global tokens file (CSS variables) | No UI framework. Dark by default; a sun/moon switch in the page headers picks light (`<html data-theme>`, remembered in localStorage) |
 | Scripts | TypeScript run with `tsx` | |
 
 There is one `package.json` for everything, including libraries used only by solutions.

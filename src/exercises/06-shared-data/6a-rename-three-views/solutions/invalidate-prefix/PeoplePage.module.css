@@ -208,11 +208,9 @@
   font-weight: 700;
 }
 
-@media (prefers-color-scheme: dark) {
-  .avatar {
-    background: hsl(var(--hue) 35% 25%);
-    color: hsl(var(--hue) 70% 85%);
-  }
+:global(:root[data-theme='dark']) .avatar {
+  background: hsl(var(--hue) 35% 25%);
+  color: hsl(var(--hue) 70% 85%);
 }
 
 .small {

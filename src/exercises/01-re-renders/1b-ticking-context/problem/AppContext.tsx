@@ -18,7 +18,7 @@ const AppContext = createContext<AppState | null>(null);
 const USER = { name: 'Ana Ruiz' };
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
   const [cartCount, setCartCount] = useState(0);
   const [unreadCount, setUnreadCount] = useState(3);
   const [now, setNow] = useState(() => new Date());

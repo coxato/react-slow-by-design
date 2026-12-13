@@ -25,10 +25,12 @@ export function defineChecks(load: ExerciseLoader) {
 
     it('the theme switch and the cart still work', async () => {
       const { user } = await renderExercise(load);
+      const before = screen.getAllByTestId('product-card')[0].getAttribute('data-theme');
+      const expected = before === 'dark' ? 'light' : 'dark';
       await user.click(screen.getByRole('button', { name: 'Dark mode' }));
       const cards = screen.getAllByTestId('product-card');
-      const dark = cards.filter((card) => card.getAttribute('data-theme') === 'dark').length;
-      expectBehaviour('Cards in the dark theme after switching', dark === cards.length, String(dark), String(cards.length));
+      const switched = cards.filter((card) => card.getAttribute('data-theme') === expected).length;
+      expectBehaviour(`Cards in the ${expected} theme after switching`, switched === cards.length, String(switched), String(cards.length));
 
       await user.click(screen.getAllByRole('button', { name: /^Add .+ to cart$/ })[0]);
       const count = screen.getByTestId('cart-count').textContent;

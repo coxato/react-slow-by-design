@@ -25,9 +25,12 @@ describe('language switch', () => {
   it('starts in English and translates the home page to Spanish', () => {
     renderApp('/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Every screen here is slow on purpose.');
-    expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true');
+    const select = screen.getByRole('combobox', { name: 'Language' });
+    expect(select).toHaveValue('en');
+    expect(within(select).getAllByRole('option').map((option) => option.textContent)).toEqual(['English', 'Español']);
 
-    fireEvent.click(screen.getByRole('button', { name: 'ES' }));
+    fireEvent.change(select, { target: { value: 'es' } });
+    expect(screen.getByRole('combobox', { name: 'Idioma' })).toHaveValue('es');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aquí todas las pantallas son lentas a propósito.');
     expect(screen.getByText('Escribir vuelve a renderizar toda la tabla')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Módulo 3\s+Listas largas/ })).toBeInTheDocument();
@@ -44,7 +47,7 @@ describe('language switch', () => {
     await within(panel).findByRole('heading', { name: 'Your goal' });
     const before = perfRegistry.snapshot().commits;
 
-    fireEvent.click(screen.getByRole('button', { name: 'ES' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), { target: { value: 'es' } });
     const spanishPanel = await screen.findByRole('complementary', { name: 'Instrucciones' });
     await within(spanishPanel).findByRole('heading', { name: 'Tu objetivo' });
     expect(within(spanishPanel).queryByText(/no están traducidas/)).toBeNull();
