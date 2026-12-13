@@ -63,7 +63,7 @@ Goals are numbers, not "make it faster": `ProductRow commits while typing: 20000
 | 4b | A spinner on every click | 🟡 Intermediate | 40 min | Coming soon |
 | 4c | A background refetch re-renders every widget | 🟡 Intermediate | 40 min | Coming soon |
 | **Module 5** | **Mutations and perceived speed** | | | |
-| 5a | The Like button that waits for the server | 🟡 Intermediate | 40 min | Coming soon |
+| [5a](src/exercises/05-mutations/5a-like-waits-for-server/README.md) | The Like button that waits for the server | 🟡 Intermediate | 40 min | ✅ Available |
 | 5b | Autosave that loses text | 🔴 Advanced | 50 min | Coming soon |
 | **Module 6** | **Shared data and live updates** | | | |
 | 6a | Rename a user, three views disagree | 🟡 Intermediate | 40 min | Coming soon |
