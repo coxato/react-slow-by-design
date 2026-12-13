@@ -52,6 +52,16 @@ src/exercises/<NN-module>/<id>-<slug>/
 - **Imports:** use `@shared/...` for shared code (`@shared/perf`, `@shared/api`, `@shared/ui`, `@shared/data`, `@shared/test`).
 - **Exercise API routes** in `handlers.ts` must use paths no other exercise uses (e.g. `/ex-5b/...`).
 
+### Screen UI: controls look like what they do
+
+Learners must understand the screen in seconds. If a control can be mistaken for something else, they test the wrong thing and never feel the problem. Before you open a PR, look at every screen and ask: *what would someone think this does?*
+
+- **Forms create or save data.** Make it a classic form: a title that says what submitting does ("Add a new product"), labels above inputs, fields stacked in a column, and the buttons at the bottom. Never put form fields in one row: a row of inputs above a list reads as a filter bar.
+- **Search finds or filters what is already there.** Magnifier icon, `type="search"`, and results that change as you type ("Showing 20 of 134 results for …").
+- **Filters and sorting** sit right next to the thing they change, and the current state is visible (↑/↓, a selected chip).
+- **Actions** are buttons with a verb ("Add product", "Archive"). Clickable things look clickable.
+- **Keep screen code plain.** Style each screen in its own CSS module with the basic `@shared/ui` pieces. Don't add UI abstractions or a component library: learners should spend their time on the slow components, not on reading UI code, and a UI kit adds renders of its own.
+
 ### The contract
 
 Each README lists what the checks rely on, under **Contract (don't change these)**:
@@ -143,6 +153,7 @@ Exactly 3 hints, each giving away a bit more:
 
 ## Definition of done (per exercise)
 
+- [ ] Every control looks like what it does (see *Screen UI*). Check it on a real screen, narrow and wide, in light and dark mode.
 - [ ] The problem renders, looks realistic, and its slowness is noticeable in the browser with 4× CPU throttling (expected HUD numbers are in the README).
 - [ ] `npm run lint` and `npm run typecheck` pass with no disable comments in `problem/` or `solutions/` (inline ESLint config is ignored there anyway).
 - [ ] `npm run check <id>` fails on the problem, with measured-vs-goal messages.

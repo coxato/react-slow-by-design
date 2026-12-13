@@ -33,6 +33,8 @@ export function QuickAddForm({ name, price, onNameChange, onPriceChange, onSubmi
           inputMode="decimal"
           placeholder="0.00"
         />
+      </div>
+      <div className={styles.formActions}>
         <Button type="submit" variant="primary" disabled={isSaving}>
           {isSaving ? 'Adding…' : 'Add product'}
         </Button>

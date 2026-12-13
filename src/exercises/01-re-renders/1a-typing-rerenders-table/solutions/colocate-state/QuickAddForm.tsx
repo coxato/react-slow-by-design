@@ -43,6 +43,8 @@ export function QuickAddForm() {
       <div className={styles.formFields}>
         <Input label="Product name" value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Studio Desk Lamp" />
         <Input label="Price" value={price} onChange={(event) => setPrice(event.target.value)} inputMode="decimal" placeholder="0.00" />
+      </div>
+      <div className={styles.formActions}>
         <Button type="submit" variant="primary" disabled={addProduct.isPending}>
           {addProduct.isPending ? 'Adding…' : 'Add product'}
         </Button>
