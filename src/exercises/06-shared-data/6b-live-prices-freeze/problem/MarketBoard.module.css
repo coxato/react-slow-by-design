@@ -33,6 +33,13 @@
 
 .liveControls {
   display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.liveStatus {
+  display: flex;
   align-items: center;
   gap: var(--space-3);
 }
@@ -201,5 +208,54 @@
 }
 
 .flat {
+  color: var(--color-text-muted);
+}
+
+/* Feed speed ------------------------------------------------------------- */
+
+.speed {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.speedLegend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.speedOptions {
+  display: inline-flex;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+
+.speedOption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 32px;
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.speedOption + .speedOption {
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.speedOption:has(input:checked) {
+  background: var(--color-accent-soft);
+  font-weight: 600;
+}
+
+.speedRate {
+  font-size: var(--text-xs);
+  font-weight: 400;
   color: var(--color-text-muted);
 }

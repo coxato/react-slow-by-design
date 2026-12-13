@@ -27,6 +27,8 @@ export interface PriceStream {
   latest(id: string): number;
   /** Total number of price updates sent so far. */
   updatesSent(): number;
+  /** Changes the speed while the stream runs (about this many messages per second). */
+  setMessagesPerSecond(messagesPerSecond: number): void;
 }
 
 const TICK_MS = 10;
@@ -55,7 +57,7 @@ export function createPriceStream({
   const prices = new Map(instruments.map((instrument) => [instrument.id, instrument.price]));
   const ids = instruments.map((instrument) => instrument.id);
   const subscribers = new Set<(message: PriceMessage) => void>();
-  const messagesPerTick = (messagesPerSecond * TICK_MS) / 1000;
+  let messagesPerTick = (messagesPerSecond * TICK_MS) / 1000;
   let timer: ReturnType<typeof setInterval> | undefined;
   let carry = 0;
   let seq = 0;
@@ -101,6 +103,9 @@ export function createPriceStream({
     },
     updatesSent() {
       return sent;
+    },
+    setMessagesPerSecond(next) {
+      messagesPerTick = (next * TICK_MS) / 1000;
     },
   };
   lastCreated = stream;

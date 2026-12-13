@@ -3,11 +3,11 @@
 
 ## Contexto
 
-La mesa de trading vigila 2000 instrumentos en un solo panel, con dos widgets de resumen arriba: los que más se mueven y un resumen por sector. Los precios llegan de un feed en vivo: unos 200 mensajes por segundo, cada uno con entre 1 y 10 precios nuevos. La primera versión se hizo con unos pocos instrumentos de prueba e iba al instante. Con el feed real, al panel le cuesta seguir el ritmo.
+La mesa de trading vigila 2000 instrumentos en un solo panel, con dos widgets de resumen arriba: los que más se mueven y un resumen por sector. Los precios llegan de un feed en vivo: en el mundo real, unos 200 mensajes por segundo, cada uno con entre 1 y 10 precios nuevos. El control **Feed speed** te deja frenarlo a **Slow** (5 por segundo, el valor por defecto) o **Medium** (40) mientras lo estudias. La primera versión se hizo con unos pocos instrumentos de prueba e iba al instante. Con el feed real, al panel le cuesta seguir el ritmo.
 
 ## Síntoma
 
-Deja correr los precios e intenta hacer scroll en la tabla, o pulsa **Pause live prices**: en una máquina más lenta, las dos cosas van con retraso. Cada precio que cambia en cualquier sitio hace que todo el panel se vuelva a renderizar, unas 100 veces por segundo.
+En **Slow**, el panel parece ir bien, pero el HUD dice la verdad: cada mensaje renderiza las 2000 filas y los dos widgets, aunque solo cambiaron unos pocos precios. Cambia a **Real world**: son unos 100 renders completos por segundo. Intenta hacer scroll en la tabla o pulsa **Pause live prices**: en una máquina más lenta, las dos cosas van con retraso.
 
 Las 2000 filas se quedan en la página a propósito: virtualizar la tabla no forma parte de este ejercicio, y no cambiaría los números de abajo.
 
@@ -15,22 +15,22 @@ Las 2000 filas se quedan en la página a propósito: virtualizar la tabla no for
 
 | Comprobación | Objetivo | Hoy en el problema |
 | --- | --- | --- |
-| Commits de `InstrumentRow` durante 1 s de precios en vivo | ≤ el número de actualizaciones de precio (unas 1050) | 200.000 |
+| Commits de `InstrumentRow` durante 1 s a velocidad **Real world** | ≤ el número de actualizaciones de precio (unas 1090) | 200.000 |
 | Commits de `TopMovers` durante 1 s | ≤ 70 (más o menos uno por frame) | 100 |
 | Commits de `SectorTotals` durante 1 s | ≤ 70 | 100 |
 | Filas con un precio desfasado tras **Pause live prices** | 0 | 0 |
 
-Ejecuta `npm run check 6b` para ver tus números (la salida está en inglés).
+Las comprobaciones siempre ejecutan el feed a velocidad **Real world**, diga lo que diga el control. Ejecuta `npm run check 6b` para ver tus números (la salida está en inglés).
 
 ## Cómo medir
 
-En el HUD, pulsa **Reiniciar** y deja correr los precios unos segundos. En **Commits de render**, compara `InstrumentRow` con el número de filas (2000), y los widgets con el número de segundos. Activa **Resaltar renders** para ver qué se renderiza.
+Empieza en **Slow**. En el HUD, pulsa **Reiniciar** y mira **Commits de render**: compara `InstrumentRow` con el número de filas (2000), y los widgets con el número de mensajes. Activa **Resaltar renders** para ver qué se renderiza. Después cambia a **Real world**.
 
 <details>
 <summary>Opcional · Más formas de medir</summary>
 
-- **Perfila un segundo.** En DevTools → Performance, graba un segundo de precios en vivo. Mira cuántas tareas largas hay, y cuánto de cada una es React renderizando filas cuyo precio no cambió.
-- **Nótalo.** Con los precios corriendo, haz scroll en la tabla y pulsa **Pause live prices**. Después pausa primero y haz lo mismo. Con **4× CPU throttling**, la diferencia salta a la vista.
+- **Perfila un segundo.** A velocidad **Real world**, en DevTools → Performance, graba un segundo de precios en vivo. Mira cuántas tareas largas hay, y cuánto de cada una es React renderizando filas cuyo precio no cambió.
+- **Nótalo.** A velocidad **Real world**, haz scroll en la tabla y pulsa **Pause live prices**. Después pausa primero y haz lo mismo. Con **4× CPU throttling**, la diferencia salta a la vista.
 
 </details>
 
@@ -42,7 +42,7 @@ Las comprobaciones dependen de unos pocos nombres del código. Cada uno lleva al
 <summary>En qué se basan las comprobaciones</summary>
 
 - `problem/index.tsx` exporta por defecto la raíz del ejercicio.
-- El feed se crea con `createPriceStream()` de `@shared/api` cuando se monta el ejercicio. Mantén sus opciones por defecto.
+- El feed se crea con `createPriceStream()` de `@shared/api` cuando se monta el ejercicio. Las comprobaciones ponen ellas mismas su velocidad a 200 mensajes por segundo; el control **Feed speed** puedes mantenerlo o cambiarlo.
 - Cada fila llama a `useRenderTracker('InstrumentRow')`; los widgets llaman a `useRenderTracker('TopMovers')` y `useRenderTracker('SectorTotals')`.
 - Cada fila tiene `data-testid="instrument-row"` y `data-instrument-id`, con el precio (dos decimales, como `1,234.56`) en `data-testid="instrument-price"`.
 - El botón llamado **Pause live prices** detiene el feed. Después, cada fila tiene que mostrar el último precio del feed.
@@ -67,7 +67,7 @@ Las comprobaciones dependen de unos pocos nombres del código. Cada uno lleva al
 <details>
 <summary>Pista 1 · Dónde mirar</summary>
 
-Mira `InstrumentRow` en **Commits de render**: crece de 2000 en 2000. Después lee el `useEffect` de `MarketBoard.tsx`: ¿qué hace cada mensaje, y qué componentes leen el resultado?
+En **Slow**, mira `InstrumentRow` en **Commits de render**: crece en 2000 con cada mensaje. Después lee el `useEffect` de `MarketBoard.tsx`: ¿qué hace cada mensaje, y qué componentes leen el resultado?
 
 </details>
 

@@ -87,6 +87,17 @@ describe('fake API', () => {
     expect(stream.updatesSent()).toBeGreaterThan(200);
   });
 
+  it('changes speed while running', () => {
+    vi.useFakeTimers();
+    const stream = createPriceStream({ seed: 1, messagesPerSecond: 200 });
+    let messages = 0;
+    const stop = stream.subscribe(() => messages++);
+    stream.setMessagesPerSecond(5);
+    vi.advanceTimersByTime(1000);
+    stop();
+    expect(messages).toBe(5);
+  });
+
   it('remembers the last stream created, for checks', () => {
     createPriceStream({ seed: 1 });
     const second = createPriceStream({ seed: 2 });

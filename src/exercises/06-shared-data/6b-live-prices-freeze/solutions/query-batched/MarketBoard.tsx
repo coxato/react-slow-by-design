@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Spinner } from '@shared/ui';
 import { instrumentsKey, type PriceStream } from './api';
+import { FeedSpeedControl, MESSAGES_PER_SECOND, type FeedSpeed } from './FeedSpeed';
 import { InstrumentTable } from './InstrumentTable';
 import { applyPrices, instrumentsQuery, type InstrumentBoard } from './queries';
 import { SectorTotals } from './SectorTotals';
@@ -15,6 +16,11 @@ export function MarketBoard({ stream }: { stream: PriceStream }) {
   // Only the count: the board itself doesn't re-render when prices change.
   const instruments = useQuery({ ...instrumentsQuery, select: countInstruments });
   const [live, setLive] = useState(true);
+  const [speed, setSpeed] = useState<FeedSpeed>('slow');
+
+  useEffect(() => {
+    stream.setMessagesPerSecond(MESSAGES_PER_SECOND[speed]);
+  }, [stream, speed]);
   const loaded = instruments.isSuccess;
 
   useEffect(() => {
@@ -49,14 +55,17 @@ export function MarketBoard({ stream }: { stream: PriceStream }) {
           <p className={styles.subtitle}>2,000 instruments, priced live.</p>
         </div>
         <div className={styles.liveControls}>
-          <span className={live ? styles.liveOn : styles.liveOff}>
-            <span className={styles.liveDot} aria-hidden="true" />
-            {live ? 'Live' : 'Paused'}
-          </span>
-          {/* Keep: the checks stop the feed with the button named "Pause live prices". */}
-          <button type="button" className={styles.pauseButton} onClick={() => setLive(!live)}>
-            {live ? 'Pause live prices' : 'Resume live prices'}
-          </button>
+          <FeedSpeedControl value={speed} onChange={setSpeed} />
+          <div className={styles.liveStatus}>
+            <span className={live ? styles.liveOn : styles.liveOff}>
+              <span className={styles.liveDot} aria-hidden="true" />
+              {live ? 'Live' : 'Paused'}
+            </span>
+            {/* Keep: the checks stop the feed with the button named "Pause live prices". */}
+            <button type="button" className={styles.pauseButton} onClick={() => setLive(!live)}>
+              {live ? 'Pause live prices' : 'Resume live prices'}
+            </button>
+          </div>
         </div>
       </header>
 

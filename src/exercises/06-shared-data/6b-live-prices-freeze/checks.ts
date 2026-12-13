@@ -4,12 +4,14 @@ import { lastPriceStream } from '@shared/api';
 import { advanceTime, expectGoal, renderExercise, type ExerciseLoader } from '@shared/test';
 
 const STREAM_MS = 1000;
+const REAL_WORLD_MESSAGES_PER_SECOND = 200;
 /** About one render per frame: 60 frames in a second, plus a little slack. */
 const WIDGET_MAX_COMMITS = 70;
 
 /**
  * 6b · Checks. They rely only on the contract in the README:
  * - the feed comes from `createPriceStream()` in `@shared/api`, created when the exercise mounts
+ *   (the checks set it to real-world speed themselves: 200 messages a second)
  * - `useRenderTracker('InstrumentRow')`, `useRenderTracker('TopMovers')`, `useRenderTracker('SectorTotals')`
  * - each row has `data-testid="instrument-row"`, `data-instrument-id`, and the price in `data-testid="instrument-price"`
  * - the button named "Pause live prices" stops the feed
@@ -33,6 +35,9 @@ export function defineChecks(load: ExerciseLoader) {
       await advanceTime(500);
       const stream = lastPriceStream();
       if (!stream) throw new Error('No price stream: create it with createPriceStream() from @shared/api.');
+      // Measure at real-world speed, whatever the screen's speed control says.
+      stream.setMessagesPerSecond(REAL_WORLD_MESSAGES_PER_SECOND);
+      await advanceTime(100);
 
       perf.reset();
       const sentBefore = stream.updatesSent();
@@ -60,17 +65,17 @@ export function defineChecks(load: ExerciseLoader) {
   describe('6b · Live prices freeze the board', () => {
     it('rows render only when their own price changes', async () => {
       const { rowCommits, updates } = await measureStream();
-      expectGoal(`InstrumentRow commits during 1 s of live prices (${updates} price updates)`, rowCommits).toBeAtMost(updates);
+      expectGoal(`InstrumentRow commits during 1 s of real-world prices (${updates} price updates)`, rowCommits).toBeAtMost(updates);
     });
 
     it('Top movers renders at most about once per frame', async () => {
       const { topMovers } = await measureStream();
-      expectGoal('TopMovers commits during 1 s of live prices', topMovers).toBeAtMost(WIDGET_MAX_COMMITS);
+      expectGoal('TopMovers commits during 1 s of real-world prices', topMovers).toBeAtMost(WIDGET_MAX_COMMITS);
     });
 
     it('Sectors renders at most about once per frame', async () => {
       const { sectorTotals } = await measureStream();
-      expectGoal('SectorTotals commits during 1 s of live prices', sectorTotals).toBeAtMost(WIDGET_MAX_COMMITS);
+      expectGoal('SectorTotals commits during 1 s of real-world prices', sectorTotals).toBeAtMost(WIDGET_MAX_COMMITS);
     });
 
     it('after pausing, every row shows the latest price', async () => {

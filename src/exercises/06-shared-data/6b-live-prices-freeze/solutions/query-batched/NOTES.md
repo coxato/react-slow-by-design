@@ -12,8 +12,8 @@
 
 ## Why it passes
 
-- **Rows:** a row's `select` returns the same object unless that instrument changed, so TanStack Query doesn't re-render it. Several updates to one row in the same frame become one render. Result: 1,035 row commits for 1,058 updates.
-- **Widgets:** the cache changes at most once per frame (~62 times a second), so a widget renders at most once per frame. `TopMovers` renders even less (16): TanStack Query compares `select` results structurally, and skips the render when the top five are the same as before.
+- **Rows:** a row's `select` returns the same object unless that instrument changed, so TanStack Query doesn't re-render it. Several updates to one row in the same frame become one render. Result: 1,058 row commits for 1,090 updates.
+- **Widgets:** the cache changes at most once per frame (~62 times a second), so a widget renders at most once per frame. `TopMovers` renders even less (22): TanStack Query compares `select` results structurally, and skips the render when the top five are the same as before.
 - **Correct prices:** nothing is dropped. The buffer keeps the latest price per instrument, and pausing flushes it.
 
 ## Trade-offs
@@ -31,9 +31,9 @@ When TanStack Query already loads the data and the live updates belong to the sa
 
 | Measure | Problem | This solution |
 | --- | --- | --- |
-| `InstrumentRow` commits in 1 s (1,058 updates) | 200,000 | 1,035 |
-| `TopMovers` commits in 1 s | 100 | 16 |
+| `InstrumentRow` commits in 1 s (1,090 updates) | 200,000 | 1,058 |
+| `TopMovers` commits in 1 s | 100 | 22 |
 | `SectorTotals` commits in 1 s | 100 | 62 |
 | Rows with an outdated price after pausing | 0 | 0 |
 
-Counts come from `npm run check 6b` (fake timers, ~62 frames per second).
+Counts come from `npm run check 6b`: 1 s at real-world speed (200 messages a second), fake timers, ~62 frames per second. The **Feed speed** control (default **Slow**) only changes the screen, not the checks.

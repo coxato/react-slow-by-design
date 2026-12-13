@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Spinner } from '@shared/ui';
 import { fetchInstruments, instrumentsKey, type PriceStream, type PriceUpdate } from './api';
+import { FeedSpeedControl, MESSAGES_PER_SECOND, type FeedSpeed } from './FeedSpeed';
 import { InstrumentTable } from './InstrumentTable';
 import { SectorTotals } from './SectorTotals';
 import { pricesUpdated, selectLoaded, snapshotLoaded, useAppDispatch, useAppSelector } from './store';
@@ -19,6 +20,11 @@ export function MarketBoard({ stream }: { stream: PriceStream }) {
 
   const loaded = useAppSelector(selectLoaded);
   const [live, setLive] = useState(true);
+  const [speed, setSpeed] = useState<FeedSpeed>('slow');
+
+  useEffect(() => {
+    stream.setMessagesPerSecond(MESSAGES_PER_SECOND[speed]);
+  }, [stream, speed]);
 
   useEffect(() => {
     if (!live || !loaded) return;
@@ -51,14 +57,17 @@ export function MarketBoard({ stream }: { stream: PriceStream }) {
           <p className={styles.subtitle}>2,000 instruments, priced live.</p>
         </div>
         <div className={styles.liveControls}>
-          <span className={live ? styles.liveOn : styles.liveOff}>
-            <span className={styles.liveDot} aria-hidden="true" />
-            {live ? 'Live' : 'Paused'}
-          </span>
-          {/* Keep: the checks stop the feed with the button named "Pause live prices". */}
-          <button type="button" className={styles.pauseButton} onClick={() => setLive(!live)}>
-            {live ? 'Pause live prices' : 'Resume live prices'}
-          </button>
+          <FeedSpeedControl value={speed} onChange={setSpeed} />
+          <div className={styles.liveStatus}>
+            <span className={live ? styles.liveOn : styles.liveOff}>
+              <span className={styles.liveDot} aria-hidden="true" />
+              {live ? 'Live' : 'Paused'}
+            </span>
+            {/* Keep: the checks stop the feed with the button named "Pause live prices". */}
+            <button type="button" className={styles.pauseButton} onClick={() => setLive(!live)}>
+              {live ? 'Pause live prices' : 'Resume live prices'}
+            </button>
+          </div>
         </div>
       </header>
 

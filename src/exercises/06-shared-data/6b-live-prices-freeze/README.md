@@ -3,11 +3,11 @@
 
 ## Scenario
 
-The trading desk watches 2,000 instruments on one board, with two summary widgets on top: the biggest movers and a per-sector summary. Prices come from a live feed: about 200 messages a second, each with 1 to 10 new prices. The first version was built with a handful of test instruments and felt instant. With the real feed, the board struggles to keep up.
+The trading desk watches 2,000 instruments on one board, with two summary widgets on top: the biggest movers and a per-sector summary. Prices come from a live feed: in the real world, about 200 messages a second, each with 1 to 10 new prices. The **Feed speed** control lets you slow it down to **Slow** (5 a second, the default) or **Medium** (40) while you study it. The first version was built with a handful of test instruments and felt instant. With the real feed, the board struggles to keep up.
 
 ## Symptom
 
-Let the prices run and try to scroll the table, or click **Pause live prices**: on a slower machine, both lag. Every price that changes anywhere makes the whole board render again, about 100 times a second.
+At **Slow**, the board looks fine, but the HUD tells the truth: each message renders all 2,000 rows and both widgets, even though only a few prices changed. Switch to **Real world**: that's about 100 full renders a second. Try to scroll the table or click **Pause live prices**: on a slower machine, both lag.
 
 All 2,000 rows stay on the page on purpose: virtualizing the table is not part of this exercise, and it wouldn't change the numbers below.
 
@@ -15,22 +15,22 @@ All 2,000 rows stay on the page on purpose: virtualizing the table is not part o
 
 | Check | Goal | Problem today |
 | --- | --- | --- |
-| `InstrumentRow` commits during 1 s of live prices | ≤ the number of price updates (about 1,050) | 200,000 |
+| `InstrumentRow` commits during 1 s at **Real world** speed | ≤ the number of price updates (about 1,090) | 200,000 |
 | `TopMovers` commits during 1 s | ≤ 70 (about one per frame) | 100 |
 | `SectorTotals` commits during 1 s | ≤ 70 | 100 |
 | Rows with an outdated price after **Pause live prices** | 0 | 0 |
 
-Run `npm run check 6b` to see your numbers.
+The checks always run the feed at **Real world** speed, whatever the control says. Run `npm run check 6b` to see your numbers.
 
 ## How to measure
 
-In the HUD, click **Reset** and let the prices run for a few seconds. Under **Render commits**, compare `InstrumentRow` with the number of rows (2,000), and the widgets with the number of seconds. Turn on **Highlight renders** to see what renders.
+Start at **Slow**. In the HUD, click **Reset** and watch **Render commits**: compare `InstrumentRow` with the number of rows (2,000), and the widgets with the number of messages. Turn on **Highlight renders** to see what renders. Then switch to **Real world**.
 
 <details>
 <summary>Optional · More ways to measure</summary>
 
-- **Profile one second.** In DevTools → Performance, record a second of live prices. Look at how many long tasks there are, and how much of each one is React rendering rows whose price didn't change.
-- **Feel it.** With the prices running, scroll the table and click **Pause live prices**. Then pause first, and do the same. With **4× CPU throttling**, the difference is hard to miss.
+- **Profile one second.** At **Real world** speed, in DevTools → Performance, record a second of live prices. Look at how many long tasks there are, and how much of each one is React rendering rows whose price didn't change.
+- **Feel it.** At **Real world** speed, scroll the table and click **Pause live prices**. Then pause first, and do the same. With **4× CPU throttling**, the difference is hard to miss.
 
 </details>
 
@@ -42,7 +42,7 @@ The checks rely on a few names in the code. Each one has a `Keep:` comment next 
 <summary>What the checks rely on</summary>
 
 - `problem/index.tsx` default-exports the exercise root.
-- The feed is created with `createPriceStream()` from `@shared/api` when the exercise mounts. Keep its default options.
+- The feed is created with `createPriceStream()` from `@shared/api` when the exercise mounts. The checks set its speed to 200 messages a second themselves; the **Feed speed** control is yours to keep or change.
 - Each row calls `useRenderTracker('InstrumentRow')`; the widgets call `useRenderTracker('TopMovers')` and `useRenderTracker('SectorTotals')`.
 - Each row has `data-testid="instrument-row"` and `data-instrument-id`, with the price (two decimals, like `1,234.56`) in `data-testid="instrument-price"`.
 - The button named **Pause live prices** stops the feed. After it, every row must show the feed's latest price.
@@ -67,7 +67,7 @@ The checks rely on a few names in the code. Each one has a `Keep:` comment next 
 <details>
 <summary>Hint 1 · Where to look</summary>
 
-Watch `InstrumentRow` under **Render commits**: it grows by 2,000 at a time. Then read the `useEffect` in `MarketBoard.tsx`: what does each message do, and which components read the result?
+At **Slow**, watch `InstrumentRow` under **Render commits**: it grows by 2,000 with every message. Then read the `useEffect` in `MarketBoard.tsx`: what does each message do, and which components read the result?
 
 </details>
 

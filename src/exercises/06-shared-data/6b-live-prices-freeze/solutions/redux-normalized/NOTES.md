@@ -12,8 +12,8 @@
 
 ## Why it passes
 
-- **Rows:** `useSelector` re-renders a row only when its selected entity is a new object, which only happens when its price changed. Result: 1,047 row commits for 1,058 updates.
-- **Widgets:** the store changes at most once per frame. `createSelector` recomputes only then, so each widget renders ~62 times a second.
+- **Rows:** `useSelector` re-renders a row only when its selected entity is a new object, which only happens when its price changed. Result: 1,082 row commits for 1,090 updates.
+- **Widgets:** the store changes at most once per frame. `createSelector` recomputes only then, so each widget renders ~63 times a second.
 - **Correct prices:** the latest price per instrument is kept in the buffer and flushed on pause.
 
 ## Isn't this "copying query data into Redux"?
@@ -25,7 +25,7 @@ No, and the difference matters. The anti-pattern (6a) keeps *two* live copies: t
 - ✅ Targeted subscriptions: each `useSelector` compares one value. It scales to many more rows and many views of the same entities (a watchlist, a chart, an order ticket) that all stay in sync.
 - ✅ Every update is a plain action: easy to log, replay and test, with Redux DevTools showing each batch.
 - ⚠️ More moving parts: a store, a slice, selectors, a provider, and a handover from the query.
-- ⚠️ Reselect returns new arrays when it recomputes, so `TopMovers` renders every frame (62), even when the top five didn't change (the TanStack Query solution: 16). Pass `memoizeOptions: { resultEqualityCheck }` to `createSelector` to skip equal results.
+- ⚠️ Reselect returns new arrays when it recomputes, so `TopMovers` renders every frame (63), even when the top five didn't change (the TanStack Query solution: 22). Pass `memoizeOptions: { resultEqualityCheck }` to `createSelector` to skip equal results.
 - ⚠️ Refetching the snapshot (say, after reconnecting) is now your job: dispatch `snapshotLoaded` again.
 
 ## When to choose it
@@ -36,9 +36,9 @@ When live entities never stop changing and many parts of the app read them. Or w
 
 | Measure | Problem | This solution |
 | --- | --- | --- |
-| `InstrumentRow` commits in 1 s (1,058 updates) | 200,000 | 1,047 |
-| `TopMovers` commits in 1 s | 100 | 62 |
-| `SectorTotals` commits in 1 s | 100 | 62 |
+| `InstrumentRow` commits in 1 s (1,090 updates) | 200,000 | 1,082 |
+| `TopMovers` commits in 1 s | 100 | 63 |
+| `SectorTotals` commits in 1 s | 100 | 63 |
 | Rows with an outdated price after pausing | 0 | 0 |
 
-Counts come from `npm run check 6b` (fake timers, ~62 frames per second).
+Counts come from `npm run check 6b`: 1 s at real-world speed (200 messages a second), fake timers, ~62 frames per second. The **Feed speed** control (default **Slow**) only changes the screen, not the checks.
